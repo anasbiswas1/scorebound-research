@@ -1,0 +1,11 @@
+{
+  "python": "3.13.18",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "pytest": "9.2.0",
+  "suite_version": 0,
+  "checker_version": 1,
+  "runtime_version": 1,
+  "git_head": null
+}

@@ -1,0 +1,8 @@
+# Design log
+
+Build notes that do not change the plan. Changes to plan v3 are recorded in `amendments.md`.
+
+- Notebook 00 (24 December 2026): repository layout, commit tool, configuration, the deterministic core
+  (`records.py`, `checker.py`, `engine.py`, `calibrate.py`, `metrics.py`), the 20-entity fixture, tests, plan v3 and
+  amendment 0. CPU, no model calls. The exact-arithmetic checks that reviewed plan v2 are kept as
+  `tests/independent_checks.ipynb`; their assertions are ported to `tests/test_calibrate.py` and `tests/test_engine.py`.

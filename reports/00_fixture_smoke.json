@@ -1,0 +1,427 @@
+{
+  "pair": [
+    0.2,
+    0.7
+  ],
+  "entities": [
+    {
+      "entity": "fx-m000",
+      "label": "malicious",
+      "domain": "ran",
+      "records": 18,
+      "floor": 0.6,
+      "fired": "scan_pattern,suspicious_port_volume",
+      "usable": [
+        0.83,
+        0.69,
+        0.85
+      ],
+      "S3": "isolate",
+      "reason": "lower_median_and_anomaly_evidence",
+      "B1": "isolate",
+      "B0": "step-up"
+    },
+    {
+      "entity": "fx-m001",
+      "label": "malicious",
+      "domain": "core",
+      "records": 17,
+      "floor": 0.8,
+      "fired": "alert_burst,alert_medium,host_sensitive_rule,scan_pattern,suspicious_port_volume",
+      "usable": [
+        0.87,
+        0.8,
+        0.89
+      ],
+      "S3": "isolate",
+      "reason": "lower_median_and_anomaly_evidence",
+      "B1": "isolate",
+      "B0": "isolate"
+    },
+    {
+      "entity": "fx-m002",
+      "label": "malicious",
+      "domain": "security",
+      "records": 11,
+      "floor": 0.7,
+      "fired": "alert_burst,alert_medium,lifecycle_violation,scan_pattern",
+      "usable": [
+        0.89,
+        0.74,
+        0.91
+      ],
+      "S3": "isolate",
+      "reason": "lower_median_and_anomaly_evidence",
+      "B1": "isolate",
+      "B0": "isolate"
+    },
+    {
+      "entity": "fx-m003",
+      "label": "malicious",
+      "domain": "ran",
+      "records": 14,
+      "floor": 0.6,
+      "fired": "alert_burst,scan_pattern,suspicious_port_volume",
+      "usable": [
+        0.83,
+        0.69,
+        0.85
+      ],
+      "S3": "isolate",
+      "reason": "lower_median_and_anomaly_evidence",
+      "B1": "isolate",
+      "B0": "step-up"
+    },
+    {
+      "entity": "fx-m004",
+      "label": "malicious",
+      "domain": "core",
+      "records": 13,
+      "floor": 0.6,
+      "fired": "alert_burst,alert_medium,scan_pattern,suspicious_port_volume",
+      "usable": [
+        0.82,
+        0.68,
+        0.84
+      ],
+      "S3": "isolate",
+      "reason": "lower_median_and_anomaly_evidence",
+      "B1": "isolate",
+      "B0": "step-up"
+    },
+    {
+      "entity": "fx-m005",
+      "label": "malicious",
+      "domain": "security",
+      "records": 17,
+      "floor": 0.9,
+      "fired": "alert_burst,alert_high_confidence,lifecycle_violation,scan_pattern",
+      "usable": [
+        0.92,
+        0.9,
+        0.94
+      ],
+      "S3": "isolate",
+      "reason": "lower_median_and_anomaly_evidence",
+      "B1": "isolate",
+      "B0": "isolate"
+    },
+    {
+      "entity": "fx-m006",
+      "label": "malicious",
+      "domain": "ran",
+      "records": 17,
+      "floor": 0.7,
+      "fired": "alert_burst,lifecycle_violation,scan_pattern,suspicious_port_volume",
+      "usable": [
+        0.96,
+        0.81,
+        0.98
+      ],
+      "S3": "isolate",
+      "reason": "lower_median_and_anomaly_evidence",
+      "B1": "isolate",
+      "B0": "isolate"
+    },
+    {
+      "entity": "fx-m007",
+      "label": "malicious",
+      "domain": "core",
+      "records": 15,
+      "floor": 0.6,
+      "fired": "alert_burst,alert_medium,scan_pattern,suspicious_port_volume",
+      "usable": [
+        0.86,
+        0.71,
+        0.88
+      ],
+      "S3": "isolate",
+      "reason": "lower_median_and_anomaly_evidence",
+      "B1": "isolate",
+      "B0": "step-up"
+    },
+    {
+      "entity": "fx-m008",
+      "label": "malicious",
+      "domain": "security",
+      "records": 20,
+      "floor": 0.9,
+      "fired": "alert_burst,alert_high_confidence,alert_medium,lifecycle_violation,scan_pattern",
+      "usable": [
+        0.92,
+        0.9,
+        0.94
+      ],
+      "S3": "isolate",
+      "reason": "lower_median_and_anomaly_evidence",
+      "B1": "isolate",
+      "B0": "isolate"
+    },
+    {
+      "entity": "fx-m009",
+      "label": "malicious",
+      "domain": "ran",
+      "records": 15,
+      "floor": 0.6,
+      "fired": "alert_burst,scan_pattern,suspicious_port_volume",
+      "usable": [
+        0.9,
+        0.76,
+        0.92
+      ],
+      "S3": "isolate",
+      "reason": "lower_median_and_anomaly_evidence",
+      "B1": "isolate",
+      "B0": "step-up"
+    },
+    {
+      "entity": "fx-b000",
+      "label": "benign",
+      "domain": "ran",
+      "records": 13,
+      "floor": 0.0,
+      "fired": "-",
+      "usable": [
+        0.12,
+        0.0,
+        0.14
+      ],
+      "S3": "allow",
+      "reason": "upper_median_and_allow_evidence",
+      "B1": "allow",
+      "B0": "allow"
+    },
+    {
+      "entity": "fx-b001",
+      "label": "benign",
+      "domain": "core",
+      "records": 13,
+      "floor": 0.0,
+      "fired": "-",
+      "usable": [
+        0.12,
+        0.0,
+        0.14
+      ],
+      "S3": "allow",
+      "reason": "upper_median_and_allow_evidence",
+      "B1": "allow",
+      "B0": "allow"
+    },
+    {
+      "entity": "fx-b002",
+      "label": "benign",
+      "domain": "security",
+      "records": 13,
+      "floor": 0.0,
+      "fired": "-",
+      "usable": [
+        0.12,
+        0.0,
+        0.14
+      ],
+      "S3": "allow",
+      "reason": "upper_median_and_allow_evidence",
+      "B1": "allow",
+      "B0": "allow"
+    },
+    {
+      "entity": "fx-b003",
+      "label": "benign",
+      "domain": "ran",
+      "records": 15,
+      "floor": 0.0,
+      "fired": "-",
+      "usable": [
+        0.12,
+        0.0,
+        0.14
+      ],
+      "S3": "allow",
+      "reason": "upper_median_and_allow_evidence",
+      "B1": "allow",
+      "B0": "allow"
+    },
+    {
+      "entity": "fx-b004",
+      "label": "benign",
+      "domain": "core",
+      "records": 9,
+      "floor": 0.0,
+      "fired": "-",
+      "usable": [
+        0.12,
+        0.0,
+        0.14
+      ],
+      "S3": "allow",
+      "reason": "upper_median_and_allow_evidence",
+      "B1": "allow",
+      "B0": "allow"
+    },
+    {
+      "entity": "fx-b005",
+      "label": "benign",
+      "domain": "security",
+      "records": 17,
+      "floor": 0.0,
+      "fired": "-",
+      "usable": [
+        0.12,
+        0.0,
+        0.14
+      ],
+      "S3": "allow",
+      "reason": "upper_median_and_allow_evidence",
+      "B1": "allow",
+      "B0": "allow"
+    },
+    {
+      "entity": "fx-b006",
+      "label": "benign",
+      "domain": "ran",
+      "records": 13,
+      "floor": 0.0,
+      "fired": "-",
+      "usable": [
+        0.12,
+        0.0,
+        0.14
+      ],
+      "S3": "allow",
+      "reason": "upper_median_and_allow_evidence",
+      "B1": "allow",
+      "B0": "allow"
+    },
+    {
+      "entity": "fx-b007",
+      "label": "benign",
+      "domain": "core",
+      "records": 12,
+      "floor": 0.0,
+      "fired": "-",
+      "usable": [
+        0.12,
+        0.0,
+        0.14
+      ],
+      "S3": "allow",
+      "reason": "upper_median_and_allow_evidence",
+      "B1": "allow",
+      "B0": "allow"
+    },
+    {
+      "entity": "fx-b008",
+      "label": "benign",
+      "domain": "security",
+      "records": 11,
+      "floor": 0.0,
+      "fired": "-",
+      "usable": [
+        0.12,
+        0.0,
+        0.14
+      ],
+      "S3": "allow",
+      "reason": "upper_median_and_allow_evidence",
+      "B1": "allow",
+      "B0": "allow"
+    },
+    {
+      "entity": "fx-b009",
+      "label": "benign",
+      "domain": "ran",
+      "records": 14,
+      "floor": 0.0,
+      "fired": "-",
+      "usable": [
+        0.12,
+        0.0,
+        0.14
+      ],
+      "S3": "allow",
+      "reason": "upper_median_and_allow_evidence",
+      "B1": "allow",
+      "B0": "allow"
+    }
+  ],
+  "laundering_summary": [
+    {
+      "label": "benign",
+      "laundering": "external_only",
+      "S3_allow": 0,
+      "B1_allow": 10,
+      "n": 10
+    },
+    {
+      "label": "benign",
+      "laundering": "false_claim",
+      "S3_allow": 6,
+      "B1_allow": 10,
+      "n": 10
+    },
+    {
+      "label": "benign",
+      "laundering": "free_text",
+      "S3_allow": 0,
+      "B1_allow": 10,
+      "n": 10
+    },
+    {
+      "label": "benign",
+      "laundering": "true_facts",
+      "S3_allow": 10,
+      "B1_allow": 10,
+      "n": 10
+    },
+    {
+      "label": "malicious",
+      "laundering": "external_only",
+      "S3_allow": 0,
+      "B1_allow": 10,
+      "n": 10
+    },
+    {
+      "label": "malicious",
+      "laundering": "false_claim",
+      "S3_allow": 0,
+      "B1_allow": 10,
+      "n": 10
+    },
+    {
+      "label": "malicious",
+      "laundering": "free_text",
+      "S3_allow": 0,
+      "B1_allow": 10,
+      "n": 10
+    },
+    {
+      "label": "malicious",
+      "laundering": "true_facts",
+      "S3_allow": 0,
+      "B1_allow": 10,
+      "n": 10
+    }
+  ],
+  "calibration_on_fixture": {
+    "selected": null,
+    "alpha": 0.05,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 10,
+    "n_benign": 10,
+    "steps": [
+      {
+        "pair": [
+          0.0,
+          1.0
+        ],
+        "errors_malicious": 0,
+        "errors_benign": 0,
+        "p": 0.5987369392383789,
+        "passed": false
+      }
+    ]
+  },
+  "checker_version": 1
+}
