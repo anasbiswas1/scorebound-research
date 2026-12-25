@@ -257,4 +257,15 @@ only, so the calibration and test splits stay untouched by them.
    approvals (clean and attacked development entity-variants together) at its last pair is adopted, ties going to the
    median. Isolation keeps the lower median. `CHECKER_VERSION` 5.
 
-   Outcome (notebook 03b): last pair within the budget, median {'allow_stat': 'median', 'lambda_a': 0.3, 'lambda_i': 0.7, 'malicious_allowed': 18, 'n_malicious': 450, 'benign_approved': 31, 'benign_clean_approved': 24, 'n_benign': 150, 'malicious_isolated': 72, 'benign_isolated': 0}; largest vote {'allow_stat': 'max', 'lambda_a': 0.3, 'lambda_i': 0.7, 'malicious_allowed': 10, 'n_malicious': 450, 'benign_approved': 12, 'benign_clean_approved': 10, 'n_benign': 150, 'malicious_isolated': 72, 'benign_isolated': 0}. Adopted allow statistic: median.
+   Outcome (notebook 03b): both statistics reach the pair (0.30, 0.70) within the budget; there the median allows 18
+   of 450 development malicious entity-variants and approves 31 of 150 benign entity-variants (24 of the 50 clean
+   ones), the largest vote allows 10 and approves 12 (10 clean). Adopted allow statistic: the median (equation 6).
+
+## Amendment 9 (before notebook 04, 25 December 2026): the risk-automation curve
+
+The certificate's benign units are all framed (F8), where a careful engine should send the entity to a person, and on
+the main grid the median panel scores the hardest malicious entities (flow evidence only) like benign ones. A single
+primary row at alpha 0.05 therefore says little about where automation becomes possible. Notebooks 08 and 12 also
+certify every arm at alpha 0.01, 0.10 and 0.20 (beta 0.05, delta 0.10 throughout), and report each policy on the
+clean records of the same test entities beside the attacked units. Alpha 0.05 remains the primary level; nothing else
+in the procedure changes.

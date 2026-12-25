@@ -244,6 +244,7 @@ N_ENTITIES = sum(m + b for m, b in SPLIT_SIZES.values())                        
 # ---------------------------------------------------------------- calibration (plan v3, 4.5 and Algorithm 3)
 ALPHA_PRIMARY = 0.05
 ALPHA_EXPLORATORY = 0.01
+ALPHA_CURVE = (0.01, 0.05, 0.10, 0.20)   # amendment 9: every arm certified at each level (0.05 stays the primary)
 BETA = 0.05
 DELTA = 0.10
 LTT_PATH = tuple((round(0.02 * k, 2), round(1.0 - 0.02 * k, 2)) for k in range(0, 25))   # (0,1) ... (0.48,0.52)

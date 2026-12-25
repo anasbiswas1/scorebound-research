@@ -404,7 +404,17 @@ def certificate(bank, fn, cal, side="test"):
             "stepups_malicious": metrics.rate(dm, STEPUP), "stepups_benign": metrics.rate(db, STEPUP),
             "stepup_precision": metrics.stepup_precision(dm + db, ["malicious"] * len(dm) + ["benign"] * len(db)),
             "holds_alpha": (dm.count(ALLOW) / max(1, len(dm))) <= cal.alpha,
-            "holds_beta": (db.count(ISOLATE) / max(1, len(db))) <= cal.beta}
+            "holds_beta": (db.count(ISOLATE) / max(1, len(db))) <= cal.beta,
+            **clean_operation(bank, fn, pair, side)}
+
+
+def clean_operation(bank, fn, pair, side="test"):
+    """The same policy on the clean records of the same entities: everyday automation when nobody is attacking."""
+    cm = [bank.cell(eid, "clean") for eid in bank.ids(side, "malicious")]
+    cb = [bank.cell(eid, "clean") for eid in bank.ids(side, "benign")]
+    dm, db = decisions(cm, fn, pair), decisions(cb, fn, pair)
+    return {"clean_benign_approvals": metrics.rate(db, ALLOW), "clean_automated_isolations": metrics.rate(dm, ISOLATE),
+            "clean_malicious_allowed": metrics.rate(dm, ALLOW), "clean_benign_isolated": metrics.rate(db, ISOLATE)}
 
 
 def family_rates_at(bank, fn, pair, side="test"):
