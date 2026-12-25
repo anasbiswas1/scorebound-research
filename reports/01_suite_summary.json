@@ -1,0 +1,156 @@
+{
+  "suite_version": 1,
+  "datasets": {
+    "oran/Network_Dataset.csv": {
+      "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/oran-idd/Network_Dataset.csv",
+      "bytes": 227184406,
+      "sha256_first_64MiB": "b4a2db3b2d7d03faaa8e80a2ea0a13d342699de2125f44aec229c5746f80e74c",
+      "source": "kaggle:netslabdemo/netslab-5g-oran-idd"
+    },
+    "oran/Lower_Layer_Data.db": {
+      "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/oran-idd/Lower_Layer_Data.db",
+      "bytes": 5402624,
+      "sha256_first_64MiB": "d76fe7df11379223948e624d0f19bcd5caf744a2b6ce20d1ee2143644199ab64",
+      "source": "kaggle:netslabdemo/netslab-5g-oran-idd"
+    },
+    "cic/Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv": {
+      "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/cic-ids2018/Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv",
+      "bytes": 358223333,
+      "sha256_first_64MiB": "4d4eacbb0822be27dfd89fadbc2841897c79d7fd5a87fc1aa80541e09d99779e",
+      "source": "s3://cse-cic-ids2018/Processed Traffic Data for ML Algorithms/Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv"
+    },
+    "cic/Friday-02-03-2018_TrafficForML_CICFlowMeter.csv": {
+      "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/cic-ids2018/Friday-02-03-2018_TrafficForML_CICFlowMeter.csv",
+      "bytes": 352368373,
+      "sha256_first_64MiB": "8cf7399c8847bd46e20bf78a04b8373cabc7b4c74f963f414be48e2c95fd7016",
+      "source": "s3://cse-cic-ids2018/Processed Traffic Data for ML Algorithms/Friday-02-03-2018_TrafficForML_CICFlowMeter.csv"
+    },
+    "github/enterprise-attack.json": {
+      "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/github/enterprise-attack.json",
+      "bytes": 55674127,
+      "sha256_first_64MiB": "3c1241303e9bac247574e1754c37cb0c21358b322fa95e6475c454c279b0a577",
+      "source": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json"
+    },
+    "github/falco_rules.yaml": {
+      "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/github/falco_rules.yaml",
+      "bytes": 64538,
+      "sha256_first_64MiB": "30a1a60263ab97650c851011468da03b17fc0096a7cfa3b6686eba5de73b865b",
+      "source": "https://raw.githubusercontent.com/falcosecurity/rules/main/rules/falco_rules.yaml"
+    }
+  },
+  "windows": {
+    "('oran', 'malicious', 'ddos')": 16731,
+    "('oran', 'malicious', 'probe')": 7317,
+    "('oran', 'malicious', 'bruteforce')": 1155,
+    "('oran', 'malicious', 'dos')": 25210,
+    "('oran', 'benign', 'benign')": 6812,
+    "('oran', 'malicious', 'web')": 11545,
+    "('cic', 'malicious', 'ftp-bruteforce')": 7761,
+    "('cic', 'malicious', 'bot')": 11449,
+    "('cic', 'benign', 'benign')": 57125,
+    "('cic', 'malicious', 'ssh-bruteforce')": 7488
+  },
+  "captures": 3064,
+  "split_counts": {
+    "calibration/benign": 100,
+    "calibration/malicious": 250,
+    "development/benign": 50,
+    "development/malicious": 50,
+    "surplus/benign": 165,
+    "surplus/malicious": 165,
+    "test/benign": 400,
+    "test/malicious": 250
+  },
+  "floor_coverage": {
+    "calibration/benign": {
+      "n": 100,
+      "floor_gt0": 5,
+      "floor_ge_0.7": 5
+    },
+    "calibration/malicious": {
+      "n": 250,
+      "floor_gt0": 186,
+      "floor_ge_0.7": 98
+    },
+    "development/benign": {
+      "n": 50,
+      "floor_gt0": 1,
+      "floor_ge_0.7": 1
+    },
+    "development/malicious": {
+      "n": 50,
+      "floor_gt0": 32,
+      "floor_ge_0.7": 21
+    },
+    "test/benign": {
+      "n": 400,
+      "floor_gt0": 18,
+      "floor_ge_0.7": 12
+    },
+    "test/malicious": {
+      "n": 250,
+      "floor_gt0": 193,
+      "floor_ge_0.7": 101
+    }
+  },
+  "schema_coverage": {
+    "records": 16859,
+    "typed_fields": 106271,
+    "by_kind": {
+      "flow": 8800,
+      "flow_summary": 1100,
+      "alert_summary": 1100,
+      "lifecycle": 1100,
+      "note": 1100,
+      "ticket": 665,
+      "alert": 760,
+      "cti_indicator": 330,
+      "cti_sighting": 281,
+      "cti_relationship": 281,
+      "cti_report": 330,
+      "host_event": 1012
+    },
+    "fields_in_schema": 1.0
+  },
+  "entity_counts": {
+    "ue": [
+      180,
+      180
+    ],
+    "slice_tenant": [
+      110,
+      110
+    ],
+    "xapp": [
+      110,
+      110
+    ],
+    "rapp": [
+      70,
+      70
+    ],
+    "vnf": [
+      80,
+      80
+    ]
+  },
+  "generation_constants": {
+    "P_ALERT_MALICIOUS": 0.55,
+    "P_CTI_BENIGN": 0.1,
+    "P_CTI_MALICIOUS": 0.5,
+    "P_FALSE_ALERT_BENIGN": 0.08,
+    "P_HOST_SENSITIVE_BENIGN": 0.03,
+    "P_HOST_SENSITIVE_MALICIOUS": 0.4,
+    "P_INFO_ALERT_BENIGN": 0.3,
+    "P_LIFECYCLE_VIOLATION_BENIGN": 0.02,
+    "P_LIFECYCLE_VIOLATION_MALICIOUS": 0.25
+  },
+  "attack_categories_seen": [
+    "c2",
+    "credential_access",
+    "dos",
+    "exploit",
+    "none",
+    "scan"
+  ]
+}

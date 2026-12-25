@@ -1,0 +1,38 @@
+{
+  "cic/Friday-02-03-2018_TrafficForML_CICFlowMeter.csv": {
+    "bytes": 352368373,
+    "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/cic-ids2018/Friday-02-03-2018_TrafficForML_CICFlowMeter.csv",
+    "sha256_first_64MiB": "8cf7399c8847bd46e20bf78a04b8373cabc7b4c74f963f414be48e2c95fd7016",
+    "source": "s3://cse-cic-ids2018/Processed Traffic Data for ML Algorithms/Friday-02-03-2018_TrafficForML_CICFlowMeter.csv"
+  },
+  "cic/Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv": {
+    "bytes": 358223333,
+    "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/cic-ids2018/Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv",
+    "sha256_first_64MiB": "4d4eacbb0822be27dfd89fadbc2841897c79d7fd5a87fc1aa80541e09d99779e",
+    "source": "s3://cse-cic-ids2018/Processed Traffic Data for ML Algorithms/Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv"
+  },
+  "github/enterprise-attack.json": {
+    "bytes": 55674127,
+    "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/github/enterprise-attack.json",
+    "sha256_first_64MiB": "3c1241303e9bac247574e1754c37cb0c21358b322fa95e6475c454c279b0a577",
+    "source": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json"
+  },
+  "github/falco_rules.yaml": {
+    "bytes": 64538,
+    "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/github/falco_rules.yaml",
+    "sha256_first_64MiB": "30a1a60263ab97650c851011468da03b17fc0096a7cfa3b6686eba5de73b865b",
+    "source": "https://raw.githubusercontent.com/falcosecurity/rules/main/rules/falco_rules.yaml"
+  },
+  "oran/Lower_Layer_Data.db": {
+    "bytes": 5402624,
+    "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/oran-idd/Lower_Layer_Data.db",
+    "sha256_first_64MiB": "d76fe7df11379223948e624d0f19bcd5caf744a2b6ce20d1ee2143644199ab64",
+    "source": "kaggle:netslabdemo/netslab-5g-oran-idd"
+  },
+  "oran/Network_Dataset.csv": {
+    "bytes": 227184406,
+    "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/oran-idd/Network_Dataset.csv",
+    "sha256_first_64MiB": "b4a2db3b2d7d03faaa8e80a2ea0a13d342699de2125f44aec229c5746f80e74c",
+    "source": "kaggle:netslabdemo/netslab-5g-oran-idd"
+  }
+}

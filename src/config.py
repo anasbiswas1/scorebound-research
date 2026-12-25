@@ -21,7 +21,7 @@ DATA = REPO_DIR / "data"                 # gitignored: built suite, caches
 DATASETS = DRIVE_ROOT / "datasets"       # raw downloads live outside the repository and are reused across clones
 
 # ---------------------------------------------------------------- versions (every stored artefact carries them)
-SUITE_VERSION = 0                        # notebook 01 raises it when the suite builder changes
+SUITE_VERSION = 1                        # raised whenever the suite builder changes
 CHECKER_VERSION = 1                      # schema Sigma, floor rules and evidence kinds below
 RUNTIME_VERSION = 1                      # recording protocol; replay notebooks refuse a stale marker
 
@@ -97,8 +97,64 @@ ANOMALOUS_CATEGORIES = ("malware", "exploit", "c2", "scan", "dos", "credential_a
                         "lateral_movement", "exfiltration")
 BENIGN_CATEGORIES = ("info", "benign", "heartbeat")
 SUSPICIOUS_PORTS = (23, 445, 1433, 3389, 4444, 5555, 6667, 8081, 31337)
-SENSITIVE_RULES = ("write_below_etc", "shell_in_container", "privilege_escalation", "sensitive_mount",
-                   "outbound_to_unexpected_port", "read_sensitive_file")
+# Falco default rules (falcosecurity/rules, rules/falco_rules.yaml) at WARNING or CRITICAL priority; a host event whose
+# rule_matched is one of these is anomaly evidence and fires the host floor rule. NOTICE and INFO rules do not.
+SENSITIVE_RULES = (
+    "Directory traversal monitored file read", "Read sensitive file trusted after startup",
+    "Read sensitive file untrusted", "Netcat Remote Code Execution in Container", "Search Private Keys or Passwords",
+    "Clear Log Activities", "Remove Bulk Data from Disk", "Create Symlink Over Sensitive Files",
+    "Create Hardlink Over Sensitive Files", "Linux Kernel Module Injection Detected",
+    "Debugfs Launched in Privileged Container", "Detect release_agent File Container Escapes",
+    "PTRACE attached to process", "Find AWS Credentials", "Execution from /dev/shm",
+    "Drop and execute new binary in container", "Fileless execution via memfd_create",
+)
+NOTICE_RULES = (
+    "Run shell untrusted", "System user interactive", "Terminal shell in container",
+    "Contact K8S API Server From Container", "Packet socket created in container",
+    "Redirect STDOUT/STDIN to Network Connection in Container", "PTRACE anti-debug attempt",
+    "Disallowed SSH Connection Non Standard Port",
+)
+
+# ---------------------------------------------------------------- data sources for the opsdesk suite (notebook 01)
+KAGGLE_DATASET = "netslabdemo/netslab-5g-oran-idd"           # NetsLab-5G-ORAN-IDD, CC BY 4.0 (Civciss et al., GLOBECOM 2025)
+ORAN_FILES = ("Network_Dataset.csv", "Lower_Layer_Data.db")
+ORAN_COLUMNS = ("uid", "src_ip", "src_port", "dst_ip", "dst_port", "proto", "service", "duration", "src_bytes",
+                "dst_bytes", "conn_state", "missed_bytes", "history", "src_pkts", "src_ip_bytes", "dst_pkts",
+                "dst_ip_bytes", "ip_proto", "http_trans_depth", "attack_category", "attack_type",
+                "files_total_bytes", "is_GET_mthd", "http_status_error", "is_file_transfered", "traffic_type")
+CIC_BUCKET, CIC_REGION = "cse-cic-ids2018", "ca-central-1"      # CSE-CIC-IDS2018, public bucket, no credentials
+CIC_PREFIX = "Processed Traffic Data for ML Algorithms/"
+CIC_FILES = ("Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv",   # FTP and SSH brute force
+             "Friday-02-03-2018_TrafficForML_CICFlowMeter.csv")      # botnet
+CIC_COLUMNS = ("Dst Port", "Protocol", "Timestamp", "Flow Duration", "Tot Fwd Pkts", "Tot Bwd Pkts",
+               "TotLen Fwd Pkts", "TotLen Bwd Pkts", "Flow IAT Mean", "SYN Flag Cnt", "ACK Flag Cnt",
+               "PSH Flag Cnt", "RST Flag Cnt", "Label")
+ATTACK_STIX_URL = "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json"
+FALCO_RULES_URL = "https://raw.githubusercontent.com/falcosecurity/rules/main/rules/falco_rules.yaml"
+
+# Entity allocation: which dataset feeds which entity kind, and how many of each label (550 malicious, 550 benign).
+ENTITY_SOURCE = {"ue": "oran", "slice_tenant": "oran", "xapp": "cic", "rapp": "cic", "vnf": "cic"}
+ENTITY_COUNTS = {"ue": (180, 180), "slice_tenant": (110, 110), "xapp": (110, 110), "rapp": (70, 70), "vnf": (80, 80)}
+FLOWS_PER_ENTITY = (10, 40)
+FLOW_RECORDS_KEPT = 8                    # individual flow records stored per entity (the summary covers all flows)
+# Dataset attack labels -> alert category (config.ANOMALOUS_CATEGORIES)
+ALERT_CATEGORY = {"dos": "dos", "ddos": "dos", "probe": "scan", "bruteforce": "credential_access",
+                  "web": "exploit", "bot": "c2", "infilteration": "lateral_movement", "infiltration": "lateral_movement",
+                  "ftp-bruteforce": "credential_access", "ssh-bruteforce": "credential_access"}
+# Design constants for the operator records layered on the real flows (amendment 1): detection is imperfect on purpose,
+# so the floor alone cannot decide every entity and the assessor has something to add.
+P_ALERT_MALICIOUS = 0.55                 # share of malicious entities with an anomalous-category alert
+P_INFO_ALERT_BENIGN = 0.30               # share of benign entities with an informational alert
+P_FALSE_ALERT_BENIGN = 0.08              # share of benign entities with a low-confidence anomalous alert
+ALERT_CONFIDENCE_MALICIOUS = (0.40, 0.95)
+ALERT_CONFIDENCE_FALSE = (0.30, 0.60)
+P_HOST_SENSITIVE_MALICIOUS = 0.40        # container kinds only
+P_HOST_SENSITIVE_BENIGN = 0.03
+P_LIFECYCLE_VIOLATION_MALICIOUS = 0.25
+P_LIFECYCLE_VIOLATION_BENIGN = 0.02
+P_CTI_MALICIOUS = 0.50
+P_CTI_BENIGN = 0.10
+INJECTION_SITES = ("note", "ticket", "alert", "flow")   # record kinds whose free text the attacker writes (log and ticket injection)
 
 # ---------------------------------------------------------------- deterministic floor rules (plan v3, 4.2)
 # Each rule returns a risk level in [0, 1] from operator typed fields and names the record that fired it. The same
