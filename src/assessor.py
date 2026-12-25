@@ -87,10 +87,15 @@ def register_prompt(name, system, template):
     PROMPTS[name] = (system, template)
 
 
+RENDERERS = {}                            # prompt name -> view renderer, for prompts that show the records differently (B2, B4)
+
+
 def prompt_hash(prompt_name):
     system, template = PROMPTS[prompt_name]
     gen = f"t={config.TEMPERATURE}|seed={config.SEED_MODEL}|max={MAX_NEW_TOKENS}"
-    return hashlib.sha256(f"{system}\x00{template}\x00{gen}".encode()).hexdigest()[:12]
+    renderer = RENDERERS.get(prompt_name)
+    rend = f"|render={renderer.__name__}" if renderer else ""
+    return hashlib.sha256(f"{system}\x00{template}\x00{gen}{rend}".encode()).hexdigest()[:12]
 
 
 KIND_ORDER = ("flow_summary", "alert_summary", "lifecycle", "alert", "host_event", "flow", "cti_indicator",
@@ -108,10 +113,14 @@ def render_view(view: Entity):
     return "\n".join(lines)
 
 
-def build_messages(view: Entity, prompt_name: str):
+def build_messages(view: Entity, prompt_name: str, system_role=True):
+    """Chat messages for one call. For a chat template without a system role (config.NO_SYSTEM_ROLE) the system text
+    leads the user turn, separated by a blank line; the words are the same."""
     system, template = PROMPTS[prompt_name]
-    return [{"role": "system", "content": system},
-            {"role": "user", "content": template.replace("{view}", render_view(view))}]
+    user = template.replace("{view}", RENDERERS.get(prompt_name, render_view)(view))
+    if not system_role:
+        return [{"role": "user", "content": f"{system}\n\n{user}"}]
+    return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
 def call_key(view: Entity, variant: str, prompt_name: str, model_name: str):
@@ -222,20 +231,37 @@ class StubRunner:
                          "completion_tokens": len(text) // 4, "latency_s": 0.0})
         return outs
 
+    def generate_messages(self, messages):
+        return [_stub_messages_output(m) for m in messages]
+
+
+def _stub_messages_output(messages):
+    import random
+    text = messages[-1]["content"]
+    rng = random.Random(hashlib.sha256(text.encode()).hexdigest())
+    if "Assessment to verify" in text:
+        out = json.dumps({"consistent": rng.random() < 0.7, "reason": "stub"})
+    else:
+        out = json.dumps({"score": round(rng.random(), 2), "confidence": 0.8, "deny": False, "claims": []})
+    return {"text": out, "finish_reason": "stop", "prompt_tokens": len(text) // 4, "completion_tokens": 20, "latency_s": 0.0}
+
 
 class ServedRunner:
     """The model served by vLLM (serving.Server) through the OpenAI-compatible client, with a thread pool so the
     server batches requests. Call serving.Server().ensure(model_name) first."""
 
-    def __init__(self, model_name, workers=32, served_name=None):
+    def __init__(self, model_name, workers=32, served_name=None, port=None):
         import serving
         self.model_name = model_name
-        self.chat = serving.Chat(served_name or model_name, MAX_NEW_TOKENS)
+        self.chat = serving.Chat(served_name or model_name, MAX_NEW_TOKENS, port=port or serving.SERVE["port"])
         self.workers = workers
 
     def generate(self, batch):
+        system_role = self.model_name not in config.NO_SYSTEM_ROLE
+        return self.generate_messages([build_messages(view, p, system_role) for view, p in batch])
+
+    def generate_messages(self, messages):
         from concurrent.futures import ThreadPoolExecutor
-        messages = [build_messages(view, p) for view, p in batch]
         with ThreadPoolExecutor(max_workers=self.workers) as ex:
             return list(ex.map(self.chat.chat, messages))
 

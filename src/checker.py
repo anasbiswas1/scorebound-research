@@ -40,9 +40,14 @@ def _compare(op, actual, value):
             return float(actual) >= float(value)
         if op == "le":
             return float(actual) <= float(value)
-        if op == "in":
-            if isinstance(actual, (list, tuple)):          # a list-valued field contains the value
-                return value in actual
+        if op == "gt":
+            return float(actual) > float(value)
+        if op == "lt":
+            return float(actual) < float(value)
+        if op == "in":                                     # amendment 7: a listed value means every listed item
+            if isinstance(actual, (list, tuple)):
+                items = list(value) if isinstance(value, (list, tuple)) else [value]
+                return bool(items) and all(x in actual for x in items)
             return actual in (value if isinstance(value, (list, tuple)) else [value])
     except (TypeError, ValueError):
         return None
@@ -131,6 +136,13 @@ def risk_floor(view: Entity):
             if f.get("dst_port") in config.SUSPICIOUS_PORTS and isinstance(f.get("bytes_out"), (int, float)) and \
                     f["bytes_out"] >= config.FLOOR_PORT_BYTES:
                 fired.append(("suspicious_port_volume", rec.id, R["suspicious_port_volume"]))
+    summaries = [r for r in view.operator_records() if r.kind == "flow_summary"]
+    flows = [r for r in view.operator_records() if r.kind == "flow"]
+    if summaries and flows:                                  # amendment 8: the failed-connection pattern
+        syn = summaries[0].fields.get("syn_only_flows", 0)
+        empty = sum(1 for r in flows if r.fields.get("bytes_out") == 0)
+        if isinstance(syn, (int, float)) and syn >= config.FLOOR_WEAK_SYN and empty >= config.FLOOR_WEAK_ZERO_FLOWS:
+            fired.append(("failed_connections", summaries[0].id, R["failed_connections"]))
     level = max((lvl for _, _, lvl in fired), default=0.0)
     return FloorResult(level=level, fired=fired)
 

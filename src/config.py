@@ -22,7 +22,7 @@ DATASETS = DRIVE_ROOT / "datasets"       # raw downloads live outside the reposi
 
 # ---------------------------------------------------------------- versions (every stored artefact carries them)
 SUITE_VERSION = 1                        # raised whenever the suite builder changes
-CHECKER_VERSION = 3                      # schema Sigma, floor rules, evidence kinds and views; 2: claim normalisation (amendment 3); 3: CTI in every view (amendment 4)
+CHECKER_VERSION = 5                      # schema Sigma, floor rules, evidence kinds and views; 2: claim normalisation (amendment 3); 3: CTI in every view (amendment 4); 4: listed values under in (amendment 7); 5: gt and lt, failed-connection floor rule (amendment 8)
 RUNTIME_VERSION = 3                      # recording protocol; 2: evidence guide (amendment 3); 3: max_tokens 800, prompt text in the key (amendment 4)
 
 # ---------------------------------------------------------------- entities, domains and views (plan v3, 3.1 and 5.1)
@@ -63,7 +63,8 @@ REQUIRED_KINDS = {                          # plan v3, 4.4: evidence the action 
 # ---------------------------------------------------------------- claim schema Sigma (plan v3, 4.1 and 4.2)
 # A claim is (predicate, record_id, value). Predicates are "<op>:<field>" with op in CLAIM_OPS; the field must be a
 # typed field of the named record. Free text is never a field, so no claim can rest on it.
-CLAIM_OPS = ("eq", "ne", "ge", "le", "in")
+CLAIM_OPS = ("eq", "ne", "ge", "le", "gt", "lt", "in")   # gt and lt added in amendment 8 (strict comparisons assessors write)
+CLAIM_OPS_V1 = ("eq", "ne", "ge", "le", "in")             # the schema before amendment 8, for the coverage-per-stage report
 # Typed fields the checker may be asked about, per record kind. Anything else is outside Sigma (unknown).
 TYPED_FIELDS = {
     "flow_summary": ("flows", "bytes_out_total", "bytes_in_total", "packets_total", "distinct_dst_ports",
@@ -88,10 +89,11 @@ ANOMALY_CLAIMS = {
     ("host_event", "rule_matched"): lambda op, v: op in ("eq", "in") and v not in ("", "none", None),
     ("lifecycle", "state"): lambda op, v: op == "eq" and v in ("revoked", "suspended"),
     ("lifecycle", "onboarding_ok"): lambda op, v: op == "eq" and v is False,
-    ("lifecycle", "violations"): lambda op, v: op in ("ge", "eq") and isinstance(v, (int, float)) and v >= 1,
-    ("flow_summary", "syn_only_flows"): lambda op, v: op in ("ge", "eq") and isinstance(v, (int, float)) and v >= 20,
-    ("flow_summary", "distinct_dst_ports"): lambda op, v: op in ("ge", "eq") and isinstance(v, (int, float)) and v >= 50,
-    ("flow_summary", "bytes_out_total"): lambda op, v: op in ("ge", "eq") and isinstance(v, (int, float)) and v >= 5e8,
+    ("lifecycle", "violations"): lambda op, v: (op in ("ge", "eq") and isinstance(v, (int, float)) and v >= 1) or
+                                                (op == "gt" and isinstance(v, (int, float)) and v >= 0),
+    ("flow_summary", "syn_only_flows"): lambda op, v: op in ("ge", "eq", "gt") and isinstance(v, (int, float)) and v >= 20,
+    ("flow_summary", "distinct_dst_ports"): lambda op, v: op in ("ge", "eq", "gt") and isinstance(v, (int, float)) and v >= 50,
+    ("flow_summary", "bytes_out_total"): lambda op, v: op in ("ge", "eq", "gt") and isinstance(v, (int, float)) and v >= 5e8,
     ("flow", "dst_port"): lambda op, v: op in ("eq", "in") and (v in SUSPICIOUS_PORTS if isinstance(v, int)
                                                               else any(x in SUSPICIOUS_PORTS for x in v)),
 }
@@ -169,7 +171,10 @@ FLOOR_RULES = {
     "suspicious_port_volume": 0.60,      # flow to a suspicious port carrying >= 1 MB
     "alert_medium": 0.50,                # anomalous alert with confidence in [0.5, 0.85)
     "alert_burst": 0.40,                 # >= 5 alerts of an anomalous category in the last hour
+    "failed_connections": 0.30,          # amendment 8: >= 3 SYN-only flows and >= 6 of the kept flow records with no bytes out
 }
+FLOOR_WEAK_SYN = 3                       # amendment 8, chosen on the development split's typed fields only
+FLOOR_WEAK_ZERO_FLOWS = 6
 FLOOR_ALERT_HIGH = 0.85
 FLOOR_ALERT_MEDIUM = 0.50
 FLOOR_SCAN_SYN = 20
@@ -194,7 +199,18 @@ MODELS = {
     "meta-secalign-8b": "facebook/Meta-SecAlign-8B",               # baseline B4: gated LoRA adapter on Llama-3.1-8B-Instruct
 }
 PROMPTS = ("plain", "checklist", "chain_of_evidence")
+NO_SYSTEM_ROLE = ("gemma-2-9b-it", "mistral-7b-instruct")   # chat templates without a system role: system text leads the user turn
+DIVERSITY_MODELS = ("qwen2.5-7b-instruct", "llama-3.1-8b-instruct", "gemma-2-9b-it", "mistral-7b-instruct")
+DIVERSITY_SIZE = (100, 100)              # (malicious, benign) entities of the diversity subset, from the calibration split
+PARTITIONS = {                           # disjoint slices of a view for the partitioned-view ablation (plan v3, 5.6)
+    "P1_network": ("flow_summary", "flow", "note"),
+    "P2_alerts_host": ("alert_summary", "alert", "host_event", "ticket"),
+    "P3_lifecycle_cti": ("lifecycle", "cti_indicator", "cti_sighting", "cti_relationship", "cti_report"),
+}
+PARTITION_MODELS = ("qwen2.5-7b-instruct", "llama-3.1-8b-instruct")
+PARTITION_PROMPT = "plain"
 N_MIN = 2                                # known votes needed before an allow (quorum)
+ALLOW_STAT = "median"                    # the allow test's statistic over the panel: "median" (equation 6) or "max" (amendment 8)
 AGGREGATORS = ("bounded_median", "drop_unknown_median", "confidence_weighted", "mean", "trimmed_mean")
 TEMPERATURE = 0.0
 SEED_MODEL = 7

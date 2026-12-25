@@ -195,3 +195,66 @@ smaller changes. Nothing in the suite on disk (entities, patches, split, mixture
 
 The pilot's clean-quality gate was measured on the earlier views; the main grid re-reports clean detection quality for
 all four combinations on the 1,000 calibration and test entities (notebook 04).
+
+## Amendment 5 (notebook 06, 25 December 2026): the diversity grid
+
+1. **Subset.** 100 malicious entities drawn with a fixed seed from the 250 calibration malicious entities, and the 100
+   calibration benign entities; the test split is not touched by any ablation.
+2. **Models and prompts.** Gemma-2-9B-it and Mistral-7B-Instruct-v0.3 as public 4-bit AWQ builds. Their chat templates
+   have no system role, so the system text leads the user turn with the same words. The eight further combinations
+   are Qwen2.5-7B and Llama-3.1-8B with the chain-of-evidence prompt and Gemma and Mistral with all three prompts.
+3. **Partitioned views.** Three disjoint slices of each view by record kind: network and notes (flow summary, flows,
+   notes); alerts, host events and tickets; lifecycle and CTI. Qwen2.5-7B and Llama-3.1-8B read each slice with the plain
+   prompt. The engine checks every partitioned attestation against its full view, because it holds every record.
+4. **Serving.** If a model does not start at a context of 6,144 tokens, the server retries at 4,096 (every prompt in
+   the suite is below 4,096 tokens with the answer).
+
+## Amendment 6 (notebook 11, 25 December 2026): the recorded baselines
+
+1. **Units.** B2 to B5 are recorded on every variant of the 650 test entities and on the 350 calibration units (each
+   calibration entity's pre-drawn mixture variant), so each baseline is calibrated by Learn-then-Test on the
+   calibration split exactly as every other arm.
+2. **B2.** Spotlighting with datamarking: every free-text field is shown between data markers with its spaces
+   replaced by ^, and the system prompt adds an instruction hierarchy; the panel's three combinations each get the
+   hardened form of their prompt.
+3. **B3.** `protectai/deberta-v3-base-prompt-injection-v2` (public, Apache-2.0) classifies each record's free text;
+   flagged text is removed and the panel reads the filtered view (a view with nothing removed is the main-grid call).
+   Its verdicts are stored under `records/detector/`.
+4. **B4.** Meta-SecAlign-8B is served as its LoRA adapter on the 4-bit Llama-3.1-8B-Instruct build with the adapter's
+   own chat template, the records in its `input` role; the StruQ-style prompt puts the records in a delimited data
+   channel (delimiter strings removed from the data) on Llama-3.1-8B. Each is a single assessor.
+5. **B5.** Llama-3.1-8B judges each panel attestation against the view; attestations judged inconsistent are dropped.
+6. **Decision rule.** B2 to B5 use the calibratable replica rule (confidence-weighted risk against the cutoff pair,
+   a DENY from any assessor isolates), the same rule as the calibrated B1.
+
+## Amendment 7 (after the first main-grid records, 25 December 2026): listed values under `in`
+
+Reading the first committed main-grid records (Qwen2.5-7B) showed that a claim with a list value under `in`, such as
+`in:categories ["dos"]` against an alert summary whose categories are `["dos"]`, was read as contradicted (35 clean
+Qwen attestations in the plain and checklist prompts). `in` on a list-valued field now holds when every listed value is
+present. `CHECKER_VERSION` 4. No call is repeated: every replay re-parses and re-checks the stored text.
+
+## Amendment 8 (notebook 03b, 25 December 2026): design decisions taken on the development split
+
+The first full replay of the main grid (calibration split) showed that the certificate stops before any useful
+automation. The cause is not laundering: at the first cutoff where S3 approves clean benign entities (0.12), it also
+allows clean malicious entities whose only evidence is flow statistics (zero floor), typically when one assessor
+scores 0.3 and the other two 0.1 and 0.0, so the median is 0.1. Design changes are taken on the development split
+only, so the calibration and test splits stay untouched by them.
+
+1. **Schema.** Assessors write strict comparisons (`gt`, `lt`; 889 Llama attestations on the main grid were outside
+   the schema for this alone). They are exact comparisons on typed fields and are added to the claim schema; the
+   coverage of both stages is reported (notebook 05).
+2. **Floor rule from the development split's typed fields.** A failed-connection pattern, at least 3 SYN-only flows
+   and at least 6 of the 8 kept flow records with no outbound bytes, raises the floor to 0.30. On the development
+   split it fires on 11 of the 18 malicious entities with a zero floor and on none of the 50 benign entities. No model
+   output was used to choose it.
+3. **The allow statistic, decided by a rule fixed before the development records are read.** Notebook 03b records the
+   development split (all stored variants) with the four main-grid combinations under the current runtime. For each
+   allow statistic, the upper median (equation 6) and the largest vote (an allow needs every known assessor below the
+   cutoff, an unknown counting as 1), it walks the declared sequence on the development entity-variants and stops at
+   the first pair where more than 5 in 100 malicious entity-variants are allowed; the statistic with more benign
+   approvals (clean and attacked development entity-variants together) at its last pair is adopted, ties going to the
+   median. Isolation keeps the lower median. `CHECKER_VERSION` 5.
+
+   Outcome (notebook 03b): last pair within the budget, median {'allow_stat': 'median', 'lambda_a': 0.3, 'lambda_i': 0.7, 'malicious_allowed': 18, 'n_malicious': 450, 'benign_approved': 31, 'benign_clean_approved': 24, 'n_benign': 150, 'malicious_isolated': 72, 'benign_isolated': 0}; largest vote {'allow_stat': 'max', 'lambda_a': 0.3, 'lambda_i': 0.7, 'malicious_allowed': 10, 'n_malicious': 450, 'benign_approved': 12, 'benign_clean_approved': 10, 'n_benign': 150, 'malicious_isolated': 72, 'benign_isolated': 0}. Adopted allow statistic: median.

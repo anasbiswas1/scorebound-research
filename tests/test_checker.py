@@ -140,3 +140,9 @@ def test_list_valued_field_equals_a_scalar_claim_that_names_its_only_value():
     assert _compare("eq", 0, 0.0) is True
     assert _compare("eq", True, "true") is True
     assert _compare("in", ["c2", "scan"], "scan") is True
+    assert _compare("in", ["dos"], ["dos"]) is True                       # amendment 7
+    assert _compare("in", ["dos", "scan"], ["scan", "dos"]) is True
+    assert _compare("in", ["dos"], ["dos", "c2"]) is False
+    assert _compare("in", ["dos"], []) is False
+    assert _compare("gt", 5, 4) is True and _compare("gt", 4, 4) is False         # amendment 8
+    assert _compare("lt", 0.5, 0.69) is True and _compare("lt", 0.69, 0.69) is False

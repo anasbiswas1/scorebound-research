@@ -23,3 +23,13 @@ Build notes that do not change the plan. Changes to plan v3 are recorded in `ame
   the main grid before recording; CTI in every view; strict cutoffs; B0 isolate-only and the replica without DENY as
   a second calibrated comparator; variant label out of the call key; max_tokens 800 with token, latency and finish
   reason per record. Notebook 03 records the main grid: 5,828 distinct views x 2 models x 2 prompts = 23,312 calls.
+- Notebook 06 (25 December 2026): diversity grid on 100 malicious and 100 benign calibration entities (amendment 5);
+  `replay.diversity_ids`, `replay.partition_view`, `replay.partition_results`; system text in the user turn for Gemma
+  and Mistral; a 4,096-token fallback context in `serving.Server`.
+- Notebooks 04, 05, 07, 08, 09 (CPU replays): `replay.arm_aggregator`, `replay.arm_switch` and `replay.path_counts`
+  for the ablations; every arm calibrated separately by Learn-then-Test in notebook 08, whose selected pairs notebooks
+  09, 10 and 12 read.
+- Notebook 11 (25 December 2026): `src/baselines.py` (spotlighting renderer, StruQ-style renderer, SecAlign messages,
+  injection detector with a stored verdict cache, judge prompt and parser, `record_messages`); prompt renderers are
+  part of the prompt hash; `serving.Server` takes a port and a memory share so two servers can share a card;
+  `replay.BaselineBank` and `replay.baseline_arms` for notebook 12 (amendment 6).

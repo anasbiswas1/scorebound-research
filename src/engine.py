@@ -17,13 +17,16 @@ ALLOW, STEPUP, ISOLATE = "allow", "step-up", "isolate"
 
 
 # ---------------------------------------------------------------- aggregation
-def bounded_median(usables, floor_level):
-    """Equation 6: (lower median, upper median, number of known votes) over the full panel."""
+def bounded_median(usables, floor_level, allow_stat=None):
+    """Equation 6: (lower median, upper statistic, number of known votes) over the full panel. The upper statistic is
+    the upper median, or with allow_stat "max" the largest vote (an allow needs every assessor to agree); unknowns
+    count as 1 in both, so revealing them can only lower it (amendment 8)."""
     known = [u for u in usables if u is not None]
     if not usables:
         return None, None, 0
     lower = median([floor_level if u is None else u for u in usables])
-    upper = median([1.0 if u is None else u for u in usables])
+    filled = [1.0 if u is None else u for u in usables]
+    upper = max(filled) if (allow_stat or config.ALLOW_STAT) == "max" else median(filled)
     return lower, upper, len(known)
 
 
@@ -67,10 +70,10 @@ class Decision:
     results: list = field(default_factory=list)                # CheckResult per assessor
 
 
-def decide(results, floor: FloorResult, lambda_a, lambda_i, n_min=config.N_MIN):
+def decide(results, floor: FloorResult, lambda_a, lambda_i, n_min=config.N_MIN, allow_stat=None):
     """Algorithm 2 on checked attestations. results: list of CheckResult in panel order."""
-    usables = [r.usable if r.bound else None for r in results]
-    lower, upper, n_known = bounded_median(usables, floor.level)
+    usables = [r.usable if (r is not None and r.bound) else None for r in results]
+    lower, upper, n_known = bounded_median(usables, floor.level, allow_stat)
     dec = Decision(action=STEPUP, lower=lower, upper=upper, n_known=n_known, floor=floor.level, reason="", results=results)
     if lower is None:
         dec.reason = "no_votes"

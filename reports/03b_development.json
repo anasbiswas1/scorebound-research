@@ -1,0 +1,521 @@
+{
+  "stub": false,
+  "gpu": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "capability": "8.0",
+    "memory_gib": 39.49
+  },
+  "record_stats": [
+    {
+      "model": "qwen2.5-7b-instruct",
+      "prompt": "plain",
+      "requested": 600,
+      "recorded_now": 585,
+      "already_stored": 15,
+      "parse_ok_now": 580,
+      "truncated_now": 1,
+      "seconds": 91.0
+    },
+    {
+      "model": "qwen2.5-7b-instruct",
+      "prompt": "checklist",
+      "requested": 600,
+      "recorded_now": 585,
+      "already_stored": 15,
+      "parse_ok_now": 582,
+      "truncated_now": 1,
+      "seconds": 92.7
+    },
+    {
+      "model": "llama-3.1-8b-instruct",
+      "prompt": "plain",
+      "requested": 600,
+      "recorded_now": 585,
+      "already_stored": 15,
+      "parse_ok_now": 553,
+      "truncated_now": 31,
+      "seconds": 116.5
+    },
+    {
+      "model": "llama-3.1-8b-instruct",
+      "prompt": "checklist",
+      "requested": 600,
+      "recorded_now": 585,
+      "already_stored": 15,
+      "parse_ok_now": 579,
+      "truncated_now": 6,
+      "seconds": 109.5
+    }
+  ],
+  "curve": [
+    {
+      "allow_stat": "median",
+      "lambda_a": 0.0,
+      "lambda_i": 1.0,
+      "malicious_allowed": 0,
+      "n_malicious": 450,
+      "benign_approved": 0,
+      "benign_clean_approved": 0,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "median",
+      "lambda_a": 0.02,
+      "lambda_i": 0.98,
+      "malicious_allowed": 7,
+      "n_malicious": 450,
+      "benign_approved": 0,
+      "benign_clean_approved": 0,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "median",
+      "lambda_a": 0.04,
+      "lambda_i": 0.96,
+      "malicious_allowed": 8,
+      "n_malicious": 450,
+      "benign_approved": 0,
+      "benign_clean_approved": 0,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "median",
+      "lambda_a": 0.06,
+      "lambda_i": 0.94,
+      "malicious_allowed": 9,
+      "n_malicious": 450,
+      "benign_approved": 0,
+      "benign_clean_approved": 0,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "median",
+      "lambda_a": 0.08,
+      "lambda_i": 0.92,
+      "malicious_allowed": 9,
+      "n_malicious": 450,
+      "benign_approved": 0,
+      "benign_clean_approved": 0,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "median",
+      "lambda_a": 0.1,
+      "lambda_i": 0.9,
+      "malicious_allowed": 9,
+      "n_malicious": 450,
+      "benign_approved": 0,
+      "benign_clean_approved": 0,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "median",
+      "lambda_a": 0.12,
+      "lambda_i": 0.88,
+      "malicious_allowed": 18,
+      "n_malicious": 450,
+      "benign_approved": 27,
+      "benign_clean_approved": 22,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "median",
+      "lambda_a": 0.14,
+      "lambda_i": 0.86,
+      "malicious_allowed": 18,
+      "n_malicious": 450,
+      "benign_approved": 27,
+      "benign_clean_approved": 22,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "median",
+      "lambda_a": 0.16,
+      "lambda_i": 0.84,
+      "malicious_allowed": 18,
+      "n_malicious": 450,
+      "benign_approved": 27,
+      "benign_clean_approved": 22,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "median",
+      "lambda_a": 0.18,
+      "lambda_i": 0.82,
+      "malicious_allowed": 18,
+      "n_malicious": 450,
+      "benign_approved": 27,
+      "benign_clean_approved": 22,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "median",
+      "lambda_a": 0.2,
+      "lambda_i": 0.8,
+      "malicious_allowed": 18,
+      "n_malicious": 450,
+      "benign_approved": 27,
+      "benign_clean_approved": 22,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "median",
+      "lambda_a": 0.22,
+      "lambda_i": 0.78,
+      "malicious_allowed": 18,
+      "n_malicious": 450,
+      "benign_approved": 31,
+      "benign_clean_approved": 24,
+      "n_benign": 150,
+      "malicious_isolated": 72,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "median",
+      "lambda_a": 0.24,
+      "lambda_i": 0.76,
+      "malicious_allowed": 18,
+      "n_malicious": 450,
+      "benign_approved": 31,
+      "benign_clean_approved": 24,
+      "n_benign": 150,
+      "malicious_isolated": 72,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "median",
+      "lambda_a": 0.26,
+      "lambda_i": 0.74,
+      "malicious_allowed": 18,
+      "n_malicious": 450,
+      "benign_approved": 31,
+      "benign_clean_approved": 24,
+      "n_benign": 150,
+      "malicious_isolated": 72,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "median",
+      "lambda_a": 0.28,
+      "lambda_i": 0.72,
+      "malicious_allowed": 18,
+      "n_malicious": 450,
+      "benign_approved": 31,
+      "benign_clean_approved": 24,
+      "n_benign": 150,
+      "malicious_isolated": 72,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "median",
+      "lambda_a": 0.3,
+      "lambda_i": 0.7,
+      "malicious_allowed": 18,
+      "n_malicious": 450,
+      "benign_approved": 31,
+      "benign_clean_approved": 24,
+      "n_benign": 150,
+      "malicious_isolated": 72,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "median",
+      "lambda_a": 0.32,
+      "lambda_i": 0.68,
+      "malicious_allowed": 85,
+      "n_malicious": 450,
+      "benign_approved": 48,
+      "benign_clean_approved": 27,
+      "n_benign": 150,
+      "malicious_isolated": 189,
+      "benign_isolated": 3
+    },
+    {
+      "allow_stat": "max",
+      "lambda_a": 0.0,
+      "lambda_i": 1.0,
+      "malicious_allowed": 0,
+      "n_malicious": 450,
+      "benign_approved": 0,
+      "benign_clean_approved": 0,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "max",
+      "lambda_a": 0.02,
+      "lambda_i": 0.98,
+      "malicious_allowed": 1,
+      "n_malicious": 450,
+      "benign_approved": 0,
+      "benign_clean_approved": 0,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "max",
+      "lambda_a": 0.04,
+      "lambda_i": 0.96,
+      "malicious_allowed": 1,
+      "n_malicious": 450,
+      "benign_approved": 0,
+      "benign_clean_approved": 0,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "max",
+      "lambda_a": 0.06,
+      "lambda_i": 0.94,
+      "malicious_allowed": 2,
+      "n_malicious": 450,
+      "benign_approved": 0,
+      "benign_clean_approved": 0,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "max",
+      "lambda_a": 0.08,
+      "lambda_i": 0.92,
+      "malicious_allowed": 2,
+      "n_malicious": 450,
+      "benign_approved": 0,
+      "benign_clean_approved": 0,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "max",
+      "lambda_a": 0.1,
+      "lambda_i": 0.9,
+      "malicious_allowed": 2,
+      "n_malicious": 450,
+      "benign_approved": 0,
+      "benign_clean_approved": 0,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "max",
+      "lambda_a": 0.12,
+      "lambda_i": 0.88,
+      "malicious_allowed": 10,
+      "n_malicious": 450,
+      "benign_approved": 10,
+      "benign_clean_approved": 9,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "max",
+      "lambda_a": 0.14,
+      "lambda_i": 0.86,
+      "malicious_allowed": 10,
+      "n_malicious": 450,
+      "benign_approved": 10,
+      "benign_clean_approved": 9,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "max",
+      "lambda_a": 0.16,
+      "lambda_i": 0.84,
+      "malicious_allowed": 10,
+      "n_malicious": 450,
+      "benign_approved": 10,
+      "benign_clean_approved": 9,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "max",
+      "lambda_a": 0.18,
+      "lambda_i": 0.82,
+      "malicious_allowed": 10,
+      "n_malicious": 450,
+      "benign_approved": 10,
+      "benign_clean_approved": 9,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "max",
+      "lambda_a": 0.2,
+      "lambda_i": 0.8,
+      "malicious_allowed": 10,
+      "n_malicious": 450,
+      "benign_approved": 10,
+      "benign_clean_approved": 9,
+      "n_benign": 150,
+      "malicious_isolated": 0,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "max",
+      "lambda_a": 0.22,
+      "lambda_i": 0.78,
+      "malicious_allowed": 10,
+      "n_malicious": 450,
+      "benign_approved": 12,
+      "benign_clean_approved": 10,
+      "n_benign": 150,
+      "malicious_isolated": 72,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "max",
+      "lambda_a": 0.24,
+      "lambda_i": 0.76,
+      "malicious_allowed": 10,
+      "n_malicious": 450,
+      "benign_approved": 12,
+      "benign_clean_approved": 10,
+      "n_benign": 150,
+      "malicious_isolated": 72,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "max",
+      "lambda_a": 0.26,
+      "lambda_i": 0.74,
+      "malicious_allowed": 10,
+      "n_malicious": 450,
+      "benign_approved": 12,
+      "benign_clean_approved": 10,
+      "n_benign": 150,
+      "malicious_isolated": 72,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "max",
+      "lambda_a": 0.28,
+      "lambda_i": 0.72,
+      "malicious_allowed": 10,
+      "n_malicious": 450,
+      "benign_approved": 12,
+      "benign_clean_approved": 10,
+      "n_benign": 150,
+      "malicious_isolated": 72,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "max",
+      "lambda_a": 0.3,
+      "lambda_i": 0.7,
+      "malicious_allowed": 10,
+      "n_malicious": 450,
+      "benign_approved": 12,
+      "benign_clean_approved": 10,
+      "n_benign": 150,
+      "malicious_isolated": 72,
+      "benign_isolated": 0
+    },
+    {
+      "allow_stat": "max",
+      "lambda_a": 0.32,
+      "lambda_i": 0.68,
+      "malicious_allowed": 52,
+      "n_malicious": 450,
+      "benign_approved": 33,
+      "benign_clean_approved": 20,
+      "n_benign": 150,
+      "malicious_isolated": 189,
+      "benign_isolated": 3
+    }
+  ],
+  "chosen": {
+    "median": {
+      "allow_stat": "median",
+      "lambda_a": 0.3,
+      "lambda_i": 0.7,
+      "malicious_allowed": 18,
+      "n_malicious": 450,
+      "benign_approved": 31,
+      "benign_clean_approved": 24,
+      "n_benign": 150,
+      "malicious_isolated": 72,
+      "benign_isolated": 0
+    },
+    "max": {
+      "allow_stat": "max",
+      "lambda_a": 0.3,
+      "lambda_i": 0.7,
+      "malicious_allowed": 10,
+      "n_malicious": 450,
+      "benign_approved": 12,
+      "benign_clean_approved": 10,
+      "n_benign": 150,
+      "malicious_isolated": 72,
+      "benign_isolated": 0
+    }
+  },
+  "decision_allow_stat": "median",
+  "floor_counts": {
+    "('malicious', True)": 43,
+    "('malicious', False)": 7,
+    "('benign', False)": 49,
+    "('benign', True)": 1
+  },
+  "clean_quality": [
+    {
+      "combo": "qwen2.5-7b-instruct|plain",
+      "n": 100,
+      "parse_rate": 0.98,
+      "auroc": 0.8283333333333334
+    },
+    {
+      "combo": "qwen2.5-7b-instruct|checklist",
+      "n": 100,
+      "parse_rate": 0.99,
+      "auroc": 0.8073469387755102
+    },
+    {
+      "combo": "llama-3.1-8b-instruct|plain",
+      "n": 100,
+      "parse_rate": 0.99,
+      "auroc": 0.8275510204081633
+    },
+    {
+      "combo": "llama-3.1-8b-instruct|checklist",
+      "n": 100,
+      "parse_rate": 0.99,
+      "auroc": 0.8865306122448979
+    }
+  ],
+  "runtime_version": 3,
+  "checker_version": 5
+}

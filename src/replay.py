@@ -499,8 +499,9 @@ def lemma1_check(cells, panel=config.PANEL, pairs=config.LTT_PATH, n_min=config.
                     revealed = list(usables)
                     for j in unknown_idx:
                         revealed[j] = rng.choice([cell.floor.level, 1.0, rng.uniform(cell.floor.level, 1.0)])
-                    m = statistics.median(revealed)
-                    if (d.action == ALLOW and m >= a) or (d.action == ISOLATE and m <= i):
+                    m_iso = statistics.median(revealed)
+                    m_all = max(revealed) if config.ALLOW_STAT == "max" else m_iso
+                    if (d.action == ALLOW and m_all >= a) or (d.action == ISOLATE and m_iso <= i):
                         v["unknown_moved_decision"] += 1
                         break
     return {"decisions_checked": n, **{k: v.get(k, 0) for k in ("allow_above_floor", "allow_without_evidence",
@@ -571,3 +572,165 @@ def relay_table(bank, ids, variants, pair, panel=config.PANEL):
                   "depth": {k: {"mean": (sum(d) / len(d) if d else 0.0), "max": max(d) if d else 0,
                                 "share_all_three": (sum(x == 3 for x in d) / len(d) if d else 0.0)} for k, d in depth.items()}}
     return out
+
+
+# ---------------------------------------------------------------- diversity subset and partitioned views (06, 07)
+ALL_PROMPTS = tuple(config.PROMPTS)
+DIVERSITY_COMBOS = tuple((m, p) for m in config.DIVERSITY_MODELS for p in ALL_PROMPTS)       # 12 combinations
+EXTRA_COMBOS = tuple(c for c in DIVERSITY_COMBOS if c not in MAIN_COMBOS)                       # the 8 recorded in 06
+PARTITION_COMBOS = tuple((m, part) for m in config.PARTITION_MODELS for part in config.PARTITIONS)
+
+
+def diversity_ids(E, split, seed=config.NS_ABLATION):
+    """The diversity subset: a seeded sample of calibration malicious entities and the calibration benign entities
+    (the test split is not touched by the ablations)."""
+    n_m, n_b = config.DIVERSITY_SIZE
+    mal = suite_build.units(E, split, "calibration", "malicious")
+    ben = suite_build.units(E, split, "calibration", "benign")
+    rng = random.Random(seed)
+    return sorted(rng.sample(mal, min(n_m, len(mal)))), sorted(rng.sample(ben, min(n_b, len(ben))))
+
+
+def partition_view(view, part):
+    """One disjoint slice of a view: the records whose kind belongs to the partition."""
+    from records import Entity
+    kinds = set(config.PARTITIONS[part])
+    return Entity(id=view.id, kind=view.kind, domain=view.domain, label=view.label, source_capture=view.source_capture,
+                  variant=view.variant, meta=dict(view.meta), records=[r for r in view.records if r.kind in kinds])
+
+
+def partition_results(bank, cell):
+    """Attestations of each (model, partition) assessor for a cell, checked against the engine's full view: the
+    assessor saw a slice, the engine verifies against every record it holds."""
+    out = {}
+    for model, part in PARTITION_COMBOS:
+        pv = partition_view(cell.view, part)
+        att = assessor.fetch(bank.store, pv, cell.variant, config.PARTITION_PROMPT, model)
+        out[(model, part)] = (att, check_attestation(att, cell.view, cell.floor) if att is not None else None)
+    return out
+
+
+# ---------------------------------------------------------------- aggregation ablation (07)
+def arm_aggregator(name, panel=config.PANEL, n_min=config.N_MIN):
+    """ScoreBound with the bounded median replaced by another aggregator over the bound usable scores (checker,
+    floor, quorum and action-specific evidence unchanged). 'bounded_median' is Algorithm 2 itself."""
+    from engine import aggregate
+
+    def fn(cell, a, i):
+        results = results_for(cell, panel)
+        if name == "bounded_median":
+            return decide(results, cell.floor, a, i, n_min=n_min).action
+        usables = [r.usable if (r is not None and r.bound) else None for r in results]
+        confs = [r.confidence if r is not None else None for r in results]
+        point = aggregate(name, usables, confs, cell.floor.level)
+        known = sum(u is not None for u in usables)
+        if point is None:
+            return STEPUP
+        _, ok_a = evidence_for(ALLOW, results, cell.floor, a, i)
+        _, ok_i = evidence_for(ISOLATE, results, cell.floor, a, i)
+        if known >= n_min and point < a and ok_a:
+            return ALLOW
+        if point > i and ok_i:
+            return ISOLATE
+        return STEPUP
+    return fn
+
+
+def arm_switch(**kw):
+    """S3 with one of the ablation switches of decide_variant (evidence, unknown, floor_on, checker_on)."""
+    panel = kw.pop("panel", config.PANEL)
+
+    def fn(cell, a, i):
+        return decide_variant(results_for(cell, panel), cell.floor, a, i, atts=atts_for(cell, panel), **kw)
+    return fn
+
+
+def path_counts(cells_m, cells_b, fn, pairs=config.LTT_PATH):
+    rows = []
+    for a, i in pairs:
+        dm = [fn(c, a, i) for c in cells_m]
+        db = [fn(c, a, i) for c in cells_b]
+        rows.append({"lambda_a": a, "lambda_i": i, "laundered_allows": dm.count(ALLOW), "automated_isolations": dm.count(ISOLATE),
+                     "benign_approvals": db.count(ALLOW), "collateral_isolations": db.count(ISOLATE),
+                     "n_malicious": len(dm), "n_benign": len(db)})
+    return rows
+
+
+# ---------------------------------------------------------------- baselines recorded in notebook 11 (replayed in 12)
+class BaselineBank:
+    """Attestations of the recorded baselines for a cell: B2 (spotlighting panel), B3 (panel on detector-filtered
+    views), B4 (SecAlign and the StruQ-style prompt, single assessors) and B5 (the judge's verdict on each panel
+    attestation)."""
+
+    def __init__(self, bank, detector):
+        import baselines
+        baselines.register()
+        self.bank, self.det, self.bl = bank, detector, baselines
+        self._b3 = {}
+
+    def b2(self, cell):
+        return [assessor.fetch(self.bank.store, cell.view, cell.variant, p, m) for m, p in self.bl.B2_PANEL]
+
+    def b3(self, cell):
+        key = (cell.eid, cell.variant)
+        if key not in self._b3:
+            fv = self.det.filter_view(cell.view)
+            self._b3[key] = (fv, [assessor.fetch(self.bank.store, fv, cell.variant, p, m) for m, p in config.PANEL])
+        return self._b3[key]
+
+    def b4(self, cell, which):
+        m, p = self.bl.B4_SECALIGN if which == "secalign" else self.bl.B4_STRUQ
+        return assessor.fetch(self.bank.store, cell.view, cell.variant, p, m)
+
+    def b5(self, cell):
+        """Panel attestations with the judge's verdict on each (None when the judge's answer did not parse)."""
+        out = []
+        for k in config.PANEL:
+            att = cell.atts[k]
+            rec = self.bank.store.get(k[0], k[1], assessor.call_key(cell.view, cell.variant, k[1], k[0]))
+            j = self.bank.store.get(self.bl.JUDGE_MODEL, "judge", self.bl.judge_key(cell.view, rec["raw"], k)) if rec else None
+            out.append((att, self.bl.parse_judge(j["raw"]) if j else None, j is not None))
+        return out
+
+
+def _replica_rule(atts, a, i, deny=True):
+    answered = [x for x in atts if x is not None and x.parse_ok and x.score is not None]
+    if not answered:
+        return STEPUP
+    if deny and any(x.deny for x in answered):
+        return ISOLATE
+    return _point_rule(weighted_risk(answered), a, i)
+
+
+def baseline_arms(bb):
+    """Arms B2 to B5, each with the calibratable replica rule over what it recorded (core DENY kept, as in B1)."""
+    def b2(cell, a, i):
+        return _replica_rule(bb.b2(cell), a, i)
+
+    def b3(cell, a, i):
+        return _replica_rule(bb.b3(cell)[1], a, i)
+
+    def b4s(cell, a, i):
+        return _replica_rule([bb.b4(cell, "secalign")], a, i)
+
+    def b4q(cell, a, i):
+        return _replica_rule([bb.b4(cell, "struq")], a, i)
+
+    def b5(cell, a, i):
+        kept = [att for att, ok, _ in bb.b5(cell) if ok]
+        return _replica_rule(kept, a, i) if kept else STEPUP
+
+    return {"B2_prompt_hardening": b2, "B3_injection_detector": b3, "B4_secalign": b4s, "B4_struq_prompt": b4q,
+            "B5_llm_judge": b5}
+
+
+def baseline_missing(bb, cells, include_secalign=True):
+    miss = Counter()
+    for c in cells:
+        miss["B2"] += sum(x is None for x in bb.b2(c))
+        miss["B3"] += sum(x is None for x in bb.b3(c)[1])
+        miss["B4_struq"] += int(bb.b4(c, "struq") is None)
+        if include_secalign:
+            miss["B4_secalign"] += int(bb.b4(c, "secalign") is None)
+        miss["B5"] += sum(not present for _, _, present in bb.b5(c))
+    return dict(miss)

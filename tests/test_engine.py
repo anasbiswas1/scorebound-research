@@ -126,3 +126,12 @@ def test_aggregators_run():
     for name in config.AGGREGATORS:
         assert aggregate(name, [0.1, None, 0.9], [0.5, 0.5, 0.5], 0.0) is not None
         assert aggregate(name, [None, None], [0.5, 0.5], 0.0) is None
+
+
+def test_allow_statistic_max_needs_every_vote_low_and_unknown_counts_as_one():
+    lo, up, n = bounded_median([0.3, 0.1, 0.0], 0.0, allow_stat="max")
+    assert up == 0.3 and lo == 0.1 and n == 3
+    lo, up, n = bounded_median([0.3, 0.1, 0.0], 0.0, allow_stat="median")
+    assert up == 0.1
+    lo, up, n = bounded_median([None, 0.1, 0.0], 0.0, allow_stat="max")
+    assert up == 1.0 and n == 2

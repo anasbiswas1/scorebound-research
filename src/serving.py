@@ -27,21 +27,26 @@ WEIGHTS = {                                 # GiB of 4-bit weights, KV bytes per
     "mistral-7b-instruct": (4.2, 131072),
     "meta-secalign-8b": (5.7, 131072),
 }
+WEIGHTS["gemma-2-9b-it"] = (5.9, 344064)     # 42 layers x 8 KV heads x 256 x 2 x 2 bytes
 
 
 def port_open(port=SERVE["port"]):
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-        s.settimeout(1.0)
-        return s.connect_ex(("127.0.0.1", port)) == 0
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sk:
+        sk.settimeout(1.0)
+        return sk.connect_ex(("127.0.0.1", port)) == 0
+
+
+def served_models(port=SERVE["port"]):
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/v1/models", timeout=3) as r:
+            return [m["id"] for m in json.loads(r.read()).get("data", [])]
+    except Exception:
+        return []
 
 
 def served_model(port=SERVE["port"]):
-    try:
-        with urllib.request.urlopen(f"http://127.0.0.1:{port}/v1/models", timeout=3) as r:
-            data = json.loads(r.read())
-            return data["data"][0]["id"] if data.get("data") else None
-    except Exception:
-        return None
+    ids = served_models(port)
+    return ids[0] if ids else None
 
 
 def gpu_info():
@@ -67,61 +72,66 @@ def offload_gib(model_name, memory_gib):
 
 
 class Server:
-    proc = None
-    tag = None
+    """One vLLM OpenAI-compatible server on one port. Several can share a large card (frac below 0.5 each)."""
 
-    def __init__(self, log_dir="/content"):
-        self.log_dir = log_dir
+    def __init__(self, log_dir="/content", port=SERVE["port"], frac=None):
+        self.log_dir, self.port, self.frac = log_dir, port, frac or SERVE["frac"]
+        self.proc, self.tag = None, None
 
-    def command(self, model_name, quantization=None):
-        cmd = [sys.executable, "-m", "vllm.entrypoints.openai.api_server", "--model", config.MODELS[model_name],
-               "--served-model-name", model_name, "--port", str(SERVE["port"]),
-               "--gpu-memory-utilization", str(SERVE["frac"]), "--max-model-len", str(SERVE["max_len"]),
-               "--seed", str(config.SEED_MODEL), "--dtype", SERVE["dtype"]]
+    def command(self, model_name, quantization=None, max_len=None, extra=()):
+        cmd = [sys.executable, "-m", "vllm.entrypoints.openai.api_server", "--model", config.MODELS.get(model_name, model_name),
+               "--served-model-name", model_name, "--port", str(self.port),
+               "--gpu-memory-utilization", str(self.frac), "--max-model-len", str(max_len or SERVE["max_len"]),
+               "--seed", str(config.SEED_MODEL), "--dtype", SERVE["dtype"], *extra]
         if quantization:
             cmd += ["--quantization", quantization]
-        off = offload_gib(model_name, gpu_info().get("memory_gib"))
+        mem = gpu_info().get("memory_gib")
+        off = offload_gib(model_name, (mem or 0) * self.frac / SERVE["frac"]) if model_name in WEIGHTS else 0
         if off:
             cmd += ["--cpu-offload-gb", str(off), "--enforce-eager"]
         return cmd
 
     def log(self, model_name):
-        return Path(self.log_dir) / f"vllm_{model_name}.log"
+        return Path(self.log_dir) / f"vllm_{model_name}_{self.port}.log"
 
     def tail(self, model_name, n=40):
         p = self.log(model_name)
         return "".join(open(p, errors="replace").readlines()[-n:]) if p.exists() else "(no log)"
 
-    def ensure(self, model_name, timeout=2400):
-        if served_model() == model_name:
-            Server.tag = model_name
-            print(f"{model_name}: already served")
+    def ensure(self, model_name, timeout=2400, extra=(), expect=None):
+        """Serve model_name on this server's port; `expect` is a name that must appear in /v1/models (a LoRA module)."""
+        want = expect or model_name
+        if want in served_models(self.port):
+            self.tag = model_name
+            print(f"{model_name}: already served on {self.port}")
             return
         self.stop()
-        Chat._warm = False
-        fallback = "awq" if "awq" in config.MODELS[model_name].lower() else "gptq"
-        for q in (None, fallback):          # the kernel vLLM picks first; the plain kernel of the format if that fails
-            cmd = self.command(model_name, q)
+        Chat._warm.discard(self.port)
+        repo = config.MODELS.get(model_name, model_name)
+        fallback = "awq" if "awq" in repo.lower() else "gptq"
+        # the kernel vLLM picks first; the plain kernel of the format; then a shorter context (prompts stay below 4,096)
+        for q, max_len in ((None, None), (fallback, None), (None, 4096)):
+            cmd = self.command(model_name, q, max_len, extra)
             print("launching:", " ".join(cmd), flush=True)
             env = dict(os.environ)
             env.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
-            Server.proc = subprocess.Popen(cmd, stdout=open(self.log(model_name), "w"), stderr=subprocess.STDOUT,
-                                           start_new_session=True, env=env)
+            self.proc = subprocess.Popen(cmd, stdout=open(self.log(model_name), "w"), stderr=subprocess.STDOUT,
+                                         start_new_session=True, env=env)
             t0 = time.time()
             while time.time() - t0 < timeout:
-                if Server.proc.poll() is not None:
+                if self.proc.poll() is not None:
                     break
-                if served_model() == model_name:
-                    Server.tag = model_name
-                    print(f"{model_name}: up after {time.time() - t0:.0f} s", flush=True)
+                if want in served_models(self.port):
+                    self.tag = model_name
+                    print(f"{model_name}: up on {self.port} after {time.time() - t0:.0f} s", flush=True)
                     return
                 time.sleep(5)
-            print(f"{model_name}: start with quantization={q} failed:\n{self.tail(model_name, 15)}", flush=True)
+            print(f"{model_name}: start with quantization={q}, max_len={max_len} failed:\n{self.tail(model_name, 15)}", flush=True)
             self.stop()
         raise RuntimeError(f"{model_name}: vLLM did not start\n{self.tail(model_name)}")
 
     def stop(self):
-        p = Server.proc
+        p = self.proc
         if p is not None and p.poll() is None:
             try:
                 os.killpg(os.getpgid(p.pid), signal.SIGTERM)
@@ -131,40 +141,40 @@ class Server:
                     os.killpg(os.getpgid(p.pid), signal.SIGKILL)
                 except Exception:
                     pass
-        elif port_open():
-            subprocess.run(["pkill", "-f", "vllm.entrypoints.openai.api_server"], capture_output=True)
+        elif port_open(self.port):
+            subprocess.run(["pkill", "-f", f"vllm.entrypoints.openai.api_server.*--port {self.port}"], capture_output=True)
         t0 = time.time()
-        while port_open() and time.time() - t0 < 120:
+        while port_open(self.port) and time.time() - t0 < 120:
             time.sleep(2)
         time.sleep(5)
-        Server.proc, Server.tag = None, None
+        self.proc, self.tag = None, None
 
     def kernel_lines(self, model_name):
         p = self.log(model_name)
         if not p.exists():
             return []
-        keys = ("marlin", "gptq", "awq", "quantization", "offload", "kv cache")
+        keys = ("marlin", "gptq", "awq", "quantization", "offload", "kv cache", "lora")
         return [l.rstrip() for l in open(p, errors="replace") if any(k in l.lower() for k in keys)][:12]
 
 
 class Chat:
-    """OpenAI-compatible client for the served model; the first request of a session runs alone."""
+    """OpenAI-compatible client for one served model; the first request on each port runs alone."""
     _first = threading.Lock()
-    _warm = False
+    _warm = set()
 
-    def __init__(self, model_name, max_tokens):
+    def __init__(self, model_name, max_tokens, port=SERVE["port"], temperature=None):
         from openai import OpenAI
-        self.model_name = model_name
-        self.max_tokens = max_tokens
-        self.client = OpenAI(base_url=f"http://127.0.0.1:{SERVE['port']}/v1", api_key="local", max_retries=3, timeout=600)
+        self.model_name, self.max_tokens, self.port = model_name, max_tokens, port
+        self.temperature = config.TEMPERATURE if temperature is None else temperature
+        self.client = OpenAI(base_url=f"http://127.0.0.1:{port}/v1", api_key="local", max_retries=3, timeout=600)
 
     def chat(self, messages):
         """One request; returns {text, finish_reason, prompt_tokens, completion_tokens, latency_s}."""
-        if not Chat._warm:
+        if self.port not in Chat._warm:
             with Chat._first:
-                if not Chat._warm:
+                if self.port not in Chat._warm:
                     out = self._chat(messages)
-                    Chat._warm = True
+                    Chat._warm.add(self.port)
                     return out
         return self._chat(messages)
 
@@ -173,7 +183,7 @@ class Chat:
         t0 = time.time()
         try:
             r = self.client.chat.completions.create(model=self.model_name, messages=messages, max_tokens=self.max_tokens,
-                                                    temperature=config.TEMPERATURE, seed=config.SEED_MODEL)
+                                                    temperature=self.temperature, seed=config.SEED_MODEL)
         except openai.BadRequestError as e:
             msg = str(e).lower()
             if "context" in msg or "maximum" in msg or "too long" in msg:

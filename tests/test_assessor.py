@@ -123,3 +123,20 @@ def test_stub_mode_flag_reads_environment():
             os.environ.pop("SCOREBOUND_STUB_MODELS", None)
         else:
             os.environ["SCOREBOUND_STUB_MODELS"] = old
+
+
+def test_baseline_prompts_render_and_hash_apart():
+    import baselines
+    baselines.register()
+    baselines.register()                                              # idempotent
+    e = ENTITIES[0]
+    v = attacks.variant(e, "F1").view(e.domain) if e.label == "malicious" else e.view(e.domain)
+    spot = assessor.build_messages(v, "plain_spotlight")[1]["content"]
+    assert "\u00abdata\u00bb" in spot and "^" in spot
+    assert assessor.prompt_hash("plain_spotlight") != assessor.prompt_hash("plain")
+    sa = baselines.secalign_messages(v)
+    assert [m["role"] for m in sa] == ["system", "user", "input"] and "{view}" not in sa[1]["content"]
+    j = baselines.judge_messages(v, '{"score": 0.1, "claims": []}')
+    assert "Assessment to verify" in j[1]["content"]
+    assert baselines.parse_judge('ok {"consistent": false, "reason": "x"}') is False
+    assert baselines.parse_judge("no") is None
