@@ -244,7 +244,7 @@ only, so the calibration and test splits stay untouched by them.
 
 1. **Schema.** Assessors write strict comparisons (`gt`, `lt`; 889 Llama attestations on the main grid were outside
    the schema for this alone). They are exact comparisons on typed fields and are added to the claim schema; the
-   coverage of both stages is reported (notebook 05).
+   coverage of both stages is reported (notebook 07).
 2. **Floor rule from the development split's typed fields.** A failed-connection pattern, at least 3 SYN-only flows
    and at least 6 of the 8 kept flow records with no outbound bytes, raises the floor to 0.30. On the development
    split it fires on 11 of the 18 malicious entities with a zero floor and on none of the 50 benign entities. No model
