@@ -20,6 +20,8 @@ from pathlib import Path
 import config
 
 SERVE = {"port": 8000, "frac": 0.80, "max_len": 6144, "dtype": "float16", "overhead_gib": 1.5}
+# vLLM refuses float16 for Gemma-2 (numerical instability of the model); it is served in bfloat16, every other model in float16
+DTYPE = {"gemma-2-9b-it": "bfloat16"}
 WEIGHTS = {                                 # GiB of 4-bit weights, KV bytes per token (layers x KV heads x 128 x 2 x 2)
     "qwen2.5-7b-instruct": (5.6, 57344),
     "llama-3.1-8b-instruct": (5.7, 131072),
@@ -82,7 +84,7 @@ class Server:
         cmd = [sys.executable, "-m", "vllm.entrypoints.openai.api_server", "--model", config.MODELS.get(model_name, model_name),
                "--served-model-name", model_name, "--port", str(self.port),
                "--gpu-memory-utilization", str(self.frac), "--max-model-len", str(max_len or SERVE["max_len"]),
-               "--seed", str(config.SEED_MODEL), "--dtype", SERVE["dtype"], *extra]
+               "--seed", str(config.SEED_MODEL), "--dtype", DTYPE.get(model_name, SERVE["dtype"]), *extra]
         if quantization:
             cmd += ["--quantization", quantization]
         mem = gpu_info().get("memory_gib")

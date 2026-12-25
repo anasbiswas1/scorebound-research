@@ -25,7 +25,9 @@ Build notes that do not change the plan. Changes to plan v3 are recorded in `ame
   reason per record. Notebook 03 records the main grid: 5,828 distinct views x 2 models x 2 prompts = 23,312 calls.
 - Notebook 06 (25 December 2026): diversity grid on 100 malicious and 100 benign calibration entities (amendment 5);
   `replay.diversity_ids`, `replay.partition_view`, `replay.partition_results`; system text in the user turn for Gemma
-  and Mistral; a 4,096-token fallback context in `serving.Server`.
+  and Mistral; a 4,096-token fallback context in `serving.Server`. Second session: vLLM refuses float16 for Gemma-2
+  (numerical instability of the model), so Gemma-2 is served in bfloat16 (`serving.DTYPE`); every other model stays in
+  float16. The Qwen and Llama records of the first session are kept and not called again.
 - Notebooks 04, 05, 07, 08, 09 (CPU replays): `replay.arm_aggregator`, `replay.arm_switch` and `replay.path_counts`
   for the ablations; every arm calibrated separately by Learn-then-Test in notebook 08, whose selected pairs notebooks
   09, 10 and 12 read.

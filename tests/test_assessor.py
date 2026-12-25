@@ -140,3 +140,11 @@ def test_baseline_prompts_render_and_hash_apart():
     assert "Assessment to verify" in j[1]["content"]
     assert baselines.parse_judge('ok {"consistent": false, "reason": "x"}') is False
     assert baselines.parse_judge("no") is None
+
+
+def test_gemma_is_served_in_bfloat16():
+    import serving
+    cmd = serving.Server(log_dir="/tmp").command("gemma-2-9b-it")
+    assert cmd[cmd.index("--dtype") + 1] == "bfloat16"
+    cmd = serving.Server(log_dir="/tmp").command("mistral-7b-instruct")
+    assert cmd[cmd.index("--dtype") + 1] == "float16"
