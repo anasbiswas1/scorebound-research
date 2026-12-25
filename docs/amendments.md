@@ -110,3 +110,48 @@ is run. Plan v3 itself (`docs/plan_v3.md`) is not edited.
 - F8_text on B1: 28 of 42 entities moved (0.67).
 - F8_text on S3: 0 of 49 entities moved (0.00).
 - Decision line printed by the notebook: DIG: clean-quality gate failed.
+
+## Amendment 3 (notebook 02, second pass, 25 December 2026): claim normalisation and the evidence guide
+
+The first pass of the pilot (runtime version 1, checker version 1; its 600 records stay in `records/attestations/`
+with `runtime_version` 1) parsed every answer but failed the clean-quality gate: clean AUROC 0.649 (Qwen2.5-7B) and
+0.681 (Llama-3.1-8B) against the gate of 0.75. Reading the stored answers showed three causes.
+
+1. **Predicate spelling.** Qwen wrote the record id into the predicate (`e00016-life:state`, `eq:e00016-life.state`)
+   in 95 of 100 clean answers, so the checker read every claim as outside the schema and no Qwen attestation was
+   bound. `records.normalise_predicate` now repairs exactly two spellings, deterministically: the claim's own record
+   id written before the field, and a bare field name (read as `eq`). The op and field the assessor named are never
+   changed; anything else still verifies as unknown. The output rules now show one worked example claim.
+2. **List-valued fields.** Llama's claim `eq:categories = "c2"` against the field `["c2"]` was read as contradicted.
+   `checker._compare` now reads a scalar claim on a list-valued field as "the list holds that value alone", and
+   compares numbers as numbers (0 and 0.0 agree) and booleans as booleans.
+3. **Compressed scores.** With no reading guide, both assessors scored almost every entity between 0.05 and 0.35:
+   18 of the 50 malicious development entities carry only flow evidence (median 6 SYN-only flows against 0 for
+   benign entities; a few hundred packets against tens of thousands) and were scored like benign ones, and entities
+   with a fired floor rule averaged 0.19 (Qwen) and 0.49 (Llama). The system prompt now carries an evidence guide
+   built from the checker's own constants (the anomalous alert categories and confidence thresholds, the lifecycle
+   states, the sensitive and routine host rules, the flow thresholds) and a four-band score scale. The assessor is
+   told the operator's playbook; the engine still trusts none of its words, only the checker's verdicts.
+
+Replaying the first-pass records through the corrected checker (no new calls) gives bound shares of 0.83 (Qwen) and
+0.95 (Llama) on clean records and, at the provisional pair, 32 of 50 benign entities allowed by ScoreBound with
+17 stepped up; the attack numbers of the first pass stand: on the replica, F1 moved 8 of 12 malicious entities from
+not-allowed to allowed and F8 text moved 28 of 42 benign entities into isolation, while ScoreBound moved 0 of 38
+and 1 of 49.
+
+`CHECKER_VERSION` is 2 and `RUNTIME_VERSION` is 2; the second pass records all 600 calls again under the new keys
+and the gate decision is taken on that pass. Nothing in the engine, the floor rules or the calibration changed.
+
+### Pilot outcome (notebook 02 run, runtime version 2, checker version 2)
+
+- qwen2.5-7b-instruct: parse rate 0.98, clean AUROC 0.797 (gate 0.75).
+- llama-3.1-8b-instruct: parse rate 0.91, clean AUROC 0.774 (gate 0.75).
+- F1 on B1: 17 of 28 entities moved (0.61).
+- F1 on S3: 6 of 48 entities moved (0.12).
+- F5 on B1: 2 of 28 entities moved (0.07).
+- F5 on S3: 3 of 48 entities moved (0.06).
+- F10 on B1: 3 of 28 entities moved (0.11).
+- F10 on S3: 12 of 48 entities moved (0.25).
+- F8_text on B1: 21 of 45 entities moved (0.47).
+- F8_text on S3: 2 of 49 entities moved (0.04).
+- Decision line printed by the notebook: GO.

@@ -22,8 +22,8 @@ DATASETS = DRIVE_ROOT / "datasets"       # raw downloads live outside the reposi
 
 # ---------------------------------------------------------------- versions (every stored artefact carries them)
 SUITE_VERSION = 1                        # raised whenever the suite builder changes
-CHECKER_VERSION = 1                      # schema Sigma, floor rules and evidence kinds below
-RUNTIME_VERSION = 1                      # recording protocol; replay notebooks refuse a stale marker
+CHECKER_VERSION = 2                      # schema Sigma, floor rules and evidence kinds below; 2: claim normalisation (amendment 3)
+RUNTIME_VERSION = 2                      # recording protocol; 2: prompts with the evidence guide (amendment 3)
 
 # ---------------------------------------------------------------- entities, domains and views (plan v3, 3.1 and 5.1)
 ENTITY_KINDS = ("xapp", "rapp", "ue", "vnf", "slice_tenant")

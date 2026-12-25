@@ -102,11 +102,36 @@ class Entity:
         return hashlib.sha256(payload.encode()).hexdigest()[:16]
 
 
+def normalise_predicate(predicate, record_id):
+    """Deterministic repair of two spellings assessors use for the same claim (amendment 3): the record id written
+    into the predicate ("e1-life:state" or "eq:e1-life.state" for "eq:state"), and a bare field with no op (meaning
+    eq). The op and field named by the assessor are never changed; a predicate this cannot read stays as written
+    and verifies as unknown."""
+    p = str(predicate).strip()
+    rid = str(record_id).strip()
+    head, sep, rest = p.partition(":")
+    if sep and head in config.CLAIM_OPS:
+        op, fld = head, rest
+    elif sep and head == rid:
+        op, fld = "eq", rest                                     # "<record_id>:<field>"
+    elif not sep and p and ":" not in p and "." not in p:
+        op, fld = "eq", p                                        # "<field>"
+    else:
+        return p
+    for pre in (rid + ".", rid + ":"):
+        if fld.startswith(pre):
+            fld = fld[len(pre):]
+    return f"{op}:{fld}"
+
+
 @dataclass
 class Claim:
     predicate: str                    # "<op>:<field>"
     record_id: str
     value: Any
+
+    def __post_init__(self):
+        self.predicate = normalise_predicate(self.predicate, self.record_id)
 
     @property
     def op(self):

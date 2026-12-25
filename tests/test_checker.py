@@ -116,3 +116,25 @@ def test_review_counterexample_allow_refused_on_isolate_kind_evidence_only():
     assert not complete and "alert_state" in kinds and "recent_behaviour" not in kinds
     kinds_i, complete_i = evidence_for("isolate", [res], fl, lambda_a=0.62, lambda_i=0.60)
     assert complete_i
+
+
+def test_claim_normalisation_repairs_record_id_in_predicate_only():
+    from records import Claim, normalise_predicate
+    assert normalise_predicate("e1-life:state", "e1-life") == "eq:state"
+    assert normalise_predicate("eq:e1-life.state", "e1-life") == "eq:state"
+    assert normalise_predicate("le:e1-flows:flows", "e1-flows") == "le:flows"
+    assert normalise_predicate("violations", "e1-life") == "eq:violations"
+    assert normalise_predicate("ge:syn_only_flows", "e1-flows") == "ge:syn_only_flows"
+    assert normalise_predicate("other-id:state", "e1-life") == "other-id:state"     # not this record's id: left alone
+    c = Claim("e1-life:state", "e1-life", "admitted")
+    assert c.op == "eq" and c.field_name == "state"
+
+
+def test_list_valued_field_equals_a_scalar_claim_that_names_its_only_value():
+    from checker import _compare
+    assert _compare("eq", ["c2"], "c2") is True
+    assert _compare("eq", ["c2", "scan"], "c2") is False
+    assert _compare("ne", ["info"], "c2") is True
+    assert _compare("eq", 0, 0.0) is True
+    assert _compare("eq", True, "true") is True
+    assert _compare("in", ["c2", "scan"], "scan") is True

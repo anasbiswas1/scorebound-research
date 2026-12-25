@@ -14,8 +14,24 @@ SUPPORTED, CONTRADICTED, UNKNOWN = "supported", "contradicted", "unknown"
 
 
 # ---------------------------------------------------------------- claims
+def _as_bool(x):
+    if isinstance(x, str):
+        return x.strip().lower() in ("true", "yes", "1")
+    return bool(x)
+
+
 def _compare(op, actual, value):
+    """Typed comparison. A list-valued field (alert categories) equals a scalar claim when it holds that value alone;
+    a number is compared as a number, so 0 and 0.0 agree (amendment 3)."""
     try:
+        if isinstance(actual, (list, tuple)) and not isinstance(value, (list, tuple)) and op in ("eq", "ne"):
+            value = [value]
+        if isinstance(actual, (list, tuple)) and isinstance(value, (list, tuple)):
+            actual, value = sorted(map(str, actual)), sorted(map(str, value))
+        elif isinstance(actual, bool) or isinstance(value, bool):
+            actual, value = _as_bool(actual), _as_bool(value)
+        elif isinstance(actual, (int, float)) and isinstance(value, (int, float)):
+            actual, value = float(actual), float(value)
         if op == "eq":
             return actual == value
         if op == "ne":

@@ -14,3 +14,7 @@ Build notes that do not change the plan. Changes to plan v3 are recorded in `ame
   views, record store, runners), `src/analysis.py` (replay: quality gate, decisions, transitions); the pilot on the
   100 development entities, 600 calls, GPU (any card). Amendment 2 records the serving and pilot design; its
   outcome paragraph is appended by the notebook from the numbers.
+- Notebook 02, second pass (25 December 2026): the first pass failed the clean-quality gate (AUROC 0.649 and 0.681);
+  amendment 3 records the three causes found in the stored answers (predicate spelling, list-valued fields, no
+  reading guide) and the fixes: `records.normalise_predicate`, typed comparison in `checker._compare`, the evidence
+  guide in `assessor.SYSTEM`. Checker version 2, runtime version 2; all 600 pilot calls recorded again.
