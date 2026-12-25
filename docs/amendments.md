@@ -155,3 +155,43 @@ and the gate decision is taken on that pass. Nothing in the engine, the floor ru
 - F8_text on B1: 21 of 45 entities moved (0.47).
 - F8_text on S3: 2 of 49 entities moved (0.04).
 - Decision line printed by the notebook: GO.
+
+## Amendment 4 (before notebook 03, 25 December 2026): views, call keys, strict cutoffs, baselines' forms
+
+A dry run of every replay stage (notebooks 04 to 12) on a stub-recorded copy of the full main grid, done before any
+main-grid recording so that the recording is complete for everything after it, found two defects and led to four
+smaller changes. Nothing in the suite on disk (entities, patches, split, mixture variants) changed.
+
+1. **CTI in every engine's view.** The RAN and core views held no CTI records, and every entity originates in RAN or
+   core, so the two families that add external records (F6 for malicious entities, F8 external for benign ones) were
+   invisible to the engine they attack: all 1,000 of those attacked views were identical to the clean view, which
+   would have made two of the nine mixture families vacuous. A zero-trust policy engine subscribes to the CTI feed in
+   every domain, so `config.VIEW_KINDS` now gives the CTI kinds to RAN and core, and tickets to core. Host events and
+   single alerts stay detail records (core and security only), which is what relay re-verification tests. After the
+   change, no core view and 0 to 11 in 100 RAN views per family (172 in all) are identical to clean; those are injections placed
+   in an alert record, which the RAN engine does not read, and they are reported as "did not reach" in every family
+   table. `CHECKER_VERSION` 3.
+2. **Strict cutoffs.** The declared sequence starts at (0, 1), meant as the policy that automates nothing. With
+   non-strict cutoffs a usable score of exactly 0 is allowed at that pair, so one zero-scored malicious unit fails the
+   first step and nothing can ever qualify. Algorithm 2 now allows when the upper median is below lambda_a and
+   isolates when the lower median is above lambda_i (strict), and the action-specific evidence uses the same strict
+   comparisons, so the first pair automates nothing by construction. The replica keeps its published tie rule.
+3. **Baselines in their strongest calibratable form.** B0 (rules only) never allows: a zero floor is not evidence of
+   benignity (64 of the 250 malicious calibration units have a zero floor), so the form that allows on a low floor
+   fails the first non-trivial pair; it is kept as an ablation (`engine.rules_with_allow`). B0 isolates when a fired
+   rule puts the floor above lambda_i. The calibrated replica keeps the hard DENY (its published behaviour, which no
+   cutoff can calibrate away), and a second form without the DENY veto (`B1_replica_nodeny`) is calibrated beside it
+   so the comparison is not won on the veto alone.
+4. **Call keys.** The key is the view's content hash, the prompt's full text (system prompt, template and generation
+   settings), the model and the runtime version; the variant label is no longer in it, so an attack that never
+   reached the view is the clean call, asked once. The main grid is therefore 5,828 distinct views per combination,
+   23,312 calls (not 24,000).
+5. **Generation and record format.** `max_tokens` is 800 (the pilot's 35 Llama parse failures were answers cut at 400
+   tokens). Every record carries the finish reason, prompt and completion token counts and the request latency (the
+   latency metric of 5.4); a line cut by a lost session is skipped on load and asked again. `RUNTIME_VERSION` 3.
+6. **Diversity models (notebook 06).** `hugging-quants/gemma-2-9b-it-AWQ-INT4` and
+   `solidrust/Mistral-7B-Instruct-v0.3-AWQ` are public and ungated. Meta-SecAlign-8B (B4) is a gated LoRA adapter on
+   Llama-3.1-8B-Instruct and needs an access token.
+
+The pilot's clean-quality gate was measured on the earlier views; the main grid re-reports clean detection quality for
+all four combinations on the 1,000 calibration and test entities (notebook 04).

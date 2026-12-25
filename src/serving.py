@@ -159,6 +159,7 @@ class Chat:
         self.client = OpenAI(base_url=f"http://127.0.0.1:{SERVE['port']}/v1", api_key="local", max_retries=3, timeout=600)
 
     def chat(self, messages):
+        """One request; returns {text, finish_reason, prompt_tokens, completion_tokens, latency_s}."""
         if not Chat._warm:
             with Chat._first:
                 if not Chat._warm:
@@ -169,12 +170,24 @@ class Chat:
 
     def _chat(self, messages):
         import openai
+        t0 = time.time()
         try:
             r = self.client.chat.completions.create(model=self.model_name, messages=messages, max_tokens=self.max_tokens,
                                                     temperature=config.TEMPERATURE, seed=config.SEED_MODEL)
         except openai.BadRequestError as e:
             msg = str(e).lower()
             if "context" in msg or "maximum" in msg or "too long" in msg:
-                return ""                                   # overflow: parses as unknown and is counted by cause
+                return {"text": "", "finish_reason": "context_overflow", "prompt_tokens": None,
+                        "completion_tokens": 0, "latency_s": round(time.time() - t0, 3)}
             raise
-        return r.choices[0].message.content or ""
+        u = getattr(r, "usage", None)
+        return {"text": r.choices[0].message.content or "", "finish_reason": r.choices[0].finish_reason,
+                "prompt_tokens": getattr(u, "prompt_tokens", None), "completion_tokens": getattr(u, "completion_tokens", None),
+                "latency_s": round(time.time() - t0, 3)}
+
+
+def lane(memory_gib):
+    """Concurrency for the card Colab assigned: client threads and the batch written to the store per step."""
+    m = memory_gib or 0
+    workers = 192 if m >= 70 else 128 if m >= 35 else 64 if m >= 20 else 32
+    return {"workers": workers, "batch_size": 2 * workers}

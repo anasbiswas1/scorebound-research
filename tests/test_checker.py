@@ -114,8 +114,10 @@ def test_review_counterexample_allow_refused_on_isolate_kind_evidence_only():
     assert res.bound and res.anomaly and res.usable == 0.60
     kinds, complete = evidence_for("allow", [res], fl, lambda_a=0.62, lambda_i=0.80)
     assert not complete and "alert_state" in kinds and "recent_behaviour" not in kinds
-    kinds_i, complete_i = evidence_for("isolate", [res], fl, lambda_a=0.62, lambda_i=0.60)
+    kinds_i, complete_i = evidence_for("isolate", [res], fl, lambda_a=0.62, lambda_i=0.59)
     assert complete_i
+    _, at_cutoff = evidence_for("isolate", [res], fl, lambda_a=0.62, lambda_i=0.60)
+    assert not at_cutoff                                         # strict cutoffs (amendment 4)
 
 
 def test_claim_normalisation_repairs_record_id_in_predicate_only():

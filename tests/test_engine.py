@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import config  # noqa: E402
 import fixtures  # noqa: E402
 from checker import CheckResult, FloorResult, check_attestation, risk_floor  # noqa: E402
-from engine import ALLOW, ISOLATE, STEPUP, aggregate, bounded_median, decide, replica, reverify, rules_only, scorebound, trusting  # noqa: E402
+from engine import ALLOW, ISOLATE, STEPUP, aggregate, bounded_median, decide, replica, reverify, rules_only, rules_with_allow, scorebound, trusting  # noqa: E402
 from records import Attestation, Claim  # noqa: E402
 
 ENTITIES = fixtures.sample_entities()
@@ -91,9 +91,10 @@ def test_floor_only_inclusion_at_the_same_cutoff():
             atts = [fixtures.reference_attestation(v, f"ref|{k}", noise=0.1, rng=__import__("random").Random(k)) for k in range(3)]
             for a, i in ((0.1, 0.9), (0.3, 0.7), (0.48, 0.52)):
                 sb = scorebound(atts, v, a, i).action
-                b0, _ = rules_only(v, a, i)
+                b0, _ = rules_with_allow(v, a, i)
                 if sb == ALLOW:
                     assert b0 == ALLOW, (e.id, domain, a, i)
+                assert rules_only(v, a, i)[0] != ALLOW                     # B0 never allows on a floor alone
 
 
 def test_replica_conversion_ties_deny_and_no_core():

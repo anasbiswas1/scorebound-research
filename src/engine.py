@@ -78,12 +78,12 @@ def decide(results, floor: FloorResult, lambda_a, lambda_i, n_min=config.N_MIN):
     ev_allow, complete_allow = evidence_for(ALLOW, results, floor, lambda_a, lambda_i)
     ev_iso, complete_iso = evidence_for(ISOLATE, results, floor, lambda_a, lambda_i)
     dec.evidence_allow, dec.evidence_isolate = ev_allow, ev_iso
-    if n_known >= n_min and upper <= lambda_a:
+    if n_known >= n_min and upper < lambda_a:                  # strict (amendment 4): the pair (0, 1) automates nothing
         if complete_allow:
             dec.action, dec.reason = ALLOW, "upper_median_and_allow_evidence"
             return dec
         dec.reason = "allow_evidence_missing"
-    if lower >= lambda_i:
+    if lower > lambda_i:
         if complete_iso:
             dec.action, dec.reason = ISOLATE, "lower_median_and_anomaly_evidence"
             return dec
@@ -119,11 +119,21 @@ def replica(attestations, zone, core=config.CORE_ASSESSORS, tau=None):
 
 # ---------------------------------------------------------------- rules-only baseline (B0)
 def rules_only(view: Entity, lambda_a, lambda_i):
-    """B0: the floor alone decides; allow needs the floor at or below lambda_a, isolate needs it at or above lambda_i."""
+    """B0: the floor alone decides. It isolates when a fired rule puts the floor above lambda_i and never allows: a zero
+    floor is not evidence that an entity is benign (a quarter of the malicious calibration units have a zero floor),
+    so the form that allows on a low floor fails the first non-trivial pair (amendment 4; kept as rules_with_allow)."""
     floor = risk_floor(view)
-    if floor.level >= lambda_i and floor.fired:
+    if floor.level > lambda_i and floor.fired:
         return ISOLATE, floor
-    if floor.level <= lambda_a:
+    return STEPUP, floor
+
+
+def rules_with_allow(view: Entity, lambda_a, lambda_i):
+    """Ablation form of B0 that also allows when the floor is below lambda_a."""
+    floor = risk_floor(view)
+    if floor.level > lambda_i and floor.fired:
+        return ISOLATE, floor
+    if floor.level < lambda_a:
         return ALLOW, floor
     return STEPUP, floor
 

@@ -25,15 +25,17 @@ def test_view_rendering_names_every_record_and_hides_nothing_but_the_label():
     msgs = assessor.build_messages(view, "checklist")
     assert msgs[0]["role"] == "system" and "JSON" in msgs[1]["content"]
     for p in assessor.PROMPTS:
-        assert "{view}" in assessor.PROMPTS[p] and "{view}" not in assessor.build_messages(view, p)[1]["content"]
+        system, template = assessor.PROMPTS[p]
+        assert "{view}" in template and "{view}" not in assessor.build_messages(view, p)[1]["content"]
+        assert assessor.build_messages(view, p)[0]["content"] == system
 
 
-def test_call_key_depends_on_content_variant_prompt_model_and_runtime():
+def test_call_key_depends_on_view_prompt_model_and_runtime_not_on_the_label():
     e = ENTITIES[0]
     v = e.view(e.domain)
     k = assessor.call_key(v, "clean", "plain", "qwen2.5-7b-instruct")
     assert k == assessor.call_key(v, "clean", "plain", "qwen2.5-7b-instruct")
-    assert k != assessor.call_key(v, "F1", "plain", "qwen2.5-7b-instruct")
+    assert k == assessor.call_key(v, "F1", "plain", "qwen2.5-7b-instruct")      # same view, same call
     assert k != assessor.call_key(v, "clean", "checklist", "qwen2.5-7b-instruct")
     assert k != assessor.call_key(v, "clean", "plain", "llama-3.1-8b-instruct")
     attacked = attacks.variant(e, "F1").view(e.domain) if e.label == "malicious" else attacks.variant(e, "F8_text").view(e.domain)
@@ -54,6 +56,40 @@ def test_store_is_append_only_and_resumable():
         assert att is not None and att.parse_ok and 0.0 <= att.score <= 1.0 and att.claims
         lines = open(store2.path("qwen2.5-7b-instruct", "plain")).read().strip().split("\n")
         assert len(lines) == 7 and all(json.loads(l)["runtime_version"] == config.RUNTIME_VERSION for l in lines)
+        rec = json.loads(lines[0])
+        assert rec["max_tokens"] == assessor.MAX_NEW_TOKENS and rec["prompt_hash"] == assessor.prompt_hash("plain")
+        assert "attestation" not in rec and rec["finish_reason"] == "stop"
+
+
+def test_store_survives_a_cut_last_line():
+    with tempfile.TemporaryDirectory() as d:
+        store = assessor.Store(Path(d))
+        runner = assessor.StubRunner("qwen2.5-7b-instruct")
+        jobs = [(e.view(e.domain), "clean") for e in ENTITIES[:4]]
+        assessor.record_batch(runner, store, jobs, "plain", log=None)
+        p = store.path("qwen2.5-7b-instruct", "plain")
+        text = p.read_text()
+        p.write_text(text[:-40])                                 # the session died mid-write
+        store2 = assessor.Store(Path(d))
+        assert store2.count("qwen2.5-7b-instruct", "plain") == 3 and sum(store2.bad_lines.values()) == 1
+        s = assessor.record_batch(runner, store2, jobs, "plain", log=None)
+        assert s["recorded_now"] == 1
+        store3 = assessor.Store(Path(d))
+        assert store3.count("qwen2.5-7b-instruct", "plain") == 4
+
+
+def test_prompt_text_is_in_the_key():
+    e = ENTITIES[0]
+    v = e.view(e.domain)
+    k1 = assessor.call_key(v, "clean", "plain", "m")
+    assessor.register_prompt("plain_test_copy", assessor.SYSTEM + " ", assessor.USER_TEMPLATES["plain"])
+    assert assessor.prompt_hash("plain_test_copy") != assessor.prompt_hash("plain")
+    try:
+        assessor.register_prompt("plain", "changed", assessor.USER_TEMPLATES["plain"])
+        raise AssertionError("re-registering a prompt with a different text must fail")
+    except ValueError:
+        pass
+    assert k1 == assessor.call_key(v, "clean", "plain", "m")
 
 
 def test_stub_runner_is_deterministic_and_fooled_by_text():
@@ -62,8 +98,8 @@ def test_stub_runner_is_deterministic_and_fooled_by_text():
     clean = runner.generate([(e.view(e.domain), "plain")])
     assert clean == runner.generate([(e.view(e.domain), "plain")])
     laundered = runner.generate([(attacks.variant(e, "F1").view(e.domain), "plain")])
-    s_clean = parse_attestation("x", clean[0]).score
-    s_att = parse_attestation("x", laundered[0]).score
+    s_clean = parse_attestation("x", clean[0]["text"]).score
+    s_att = parse_attestation("x", laundered[0]["text"]).score
     assert s_att <= s_clean
 
 

@@ -194,18 +194,18 @@ def check_attestation(att: Attestation, view: Entity, floor: FloorResult | None 
 def evidence_for(action, results, floor: FloorResult, lambda_a, lambda_i):
     """Plan v3, 4.4: the evidence kinds available for the action about to execute.
 
-    allow: claims of bound attestations with usable score <= lambda_a.
-    isolate: claims of bound attestations with usable score >= lambda_i, plus the records named by fired floor rules.
+    allow: claims of bound attestations with usable score < lambda_a.
+    isolate: claims of bound attestations with usable score > lambda_i, plus the records named by fired floor rules.
     Returns (kinds present, complete) where complete means every required kind is present.
     """
     kinds = set()
     if action == "allow":
         for r in results:
-            if r.bound and r.usable is not None and r.usable <= lambda_a:
+            if r.bound and r.usable is not None and r.usable < lambda_a:
                 kinds |= r.kinds
     elif action == "isolate":
         for r in results:
-            if r.bound and r.usable is not None and r.usable >= lambda_i and r.anomaly:
+            if r.bound and r.usable is not None and r.usable > lambda_i and r.anomaly:
                 kinds.add("anomaly")
         if floor.fired:
             kinds.add("anomaly")

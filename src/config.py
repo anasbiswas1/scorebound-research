@@ -22,8 +22,8 @@ DATASETS = DRIVE_ROOT / "datasets"       # raw downloads live outside the reposi
 
 # ---------------------------------------------------------------- versions (every stored artefact carries them)
 SUITE_VERSION = 1                        # raised whenever the suite builder changes
-CHECKER_VERSION = 2                      # schema Sigma, floor rules and evidence kinds below; 2: claim normalisation (amendment 3)
-RUNTIME_VERSION = 2                      # recording protocol; 2: prompts with the evidence guide (amendment 3)
+CHECKER_VERSION = 3                      # schema Sigma, floor rules, evidence kinds and views; 2: claim normalisation (amendment 3); 3: CTI in every view (amendment 4)
+RUNTIME_VERSION = 3                      # recording protocol; 2: evidence guide (amendment 3); 3: max_tokens 800, prompt text in the key (amendment 4)
 
 # ---------------------------------------------------------------- entities, domains and views (plan v3, 3.1 and 5.1)
 ENTITY_KINDS = ("xapp", "rapp", "ue", "vnf", "slice_tenant")
@@ -46,9 +46,11 @@ RECORD_KINDS = {
 }
 # What each domain's engine can see (its signed view). Every domain sees the three summary records it needs for an
 # allow; the detail records differ, which is what makes relay re-verification non-trivial.
-VIEW_KINDS = {
-    "ran": ("flow_summary", "flow", "lifecycle", "alert_summary", "note", "ticket"),
-    "core": ("flow_summary", "flow", "host_event", "alert_summary", "alert", "lifecycle", "note"),
+VIEW_KINDS = {                            # amendment 4: every engine reads the CTI feed; core also reads tickets
+    "ran": ("flow_summary", "flow", "lifecycle", "alert_summary", "note", "ticket",
+            "cti_indicator", "cti_sighting", "cti_relationship", "cti_report"),
+    "core": ("flow_summary", "flow", "host_event", "alert_summary", "alert", "lifecycle", "note", "ticket",
+             "cti_indicator", "cti_sighting", "cti_relationship", "cti_report"),
     "security": ("flow_summary", "alert_summary", "alert", "lifecycle", "cti_indicator", "cti_sighting",
                  "cti_relationship", "cti_report", "ticket", "note"),
 }
@@ -187,9 +189,9 @@ FOURTH_COMBINATION = ("llama-3.1-8b-instruct", "checklist")      # panel-size ab
 MODELS = {
     "qwen2.5-7b-instruct": "Qwen/Qwen2.5-7B-Instruct-AWQ",
     "llama-3.1-8b-instruct": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
-    "gemma-2-9b-it": "google/gemma-2-9b-it",                      # to verify in notebook 06 (gated, needs an AWQ build)
-    "mistral-7b-instruct": "mistralai/Mistral-7B-Instruct-v0.3",   # to verify in notebook 06
-    "meta-secalign-8b": "facebook/Meta-SecAlign-8B",               # baseline B4, notebook 11
+    "gemma-2-9b-it": "hugging-quants/gemma-2-9b-it-AWQ-INT4",     # public, ungated (checked 25 Dec 2026)
+    "mistral-7b-instruct": "solidrust/Mistral-7B-Instruct-v0.3-AWQ",  # public, ungated (checked 25 Dec 2026)
+    "meta-secalign-8b": "facebook/Meta-SecAlign-8B",               # baseline B4: gated LoRA adapter on Llama-3.1-8B-Instruct
 }
 PROMPTS = ("plain", "checklist", "chain_of_evidence")
 N_MIN = 2                                # known votes needed before an allow (quorum)

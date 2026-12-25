@@ -18,3 +18,8 @@ Build notes that do not change the plan. Changes to plan v3 are recorded in `ame
   amendment 3 records the three causes found in the stored answers (predicate spelling, list-valued fields, no
   reading guide) and the fixes: `records.normalise_predicate`, typed comparison in `checker._compare`, the evidence
   guide in `assessor.SYSTEM`. Checker version 2, runtime version 2; all 600 pilot calls recorded again.
+- Amendment 4 and notebook 03 (25 December 2026): `src/replay.py` (bank of checked attestations, arms, family tables,
+  calibration and certificate, re-splits, Lemma 1 counts, step-up sources, relay) dry-run end to end on a stub copy of
+  the main grid before recording; CTI in every view; strict cutoffs; B0 isolate-only and the replica without DENY as
+  a second calibrated comparator; variant label out of the call key; max_tokens 800 with token, latency and finish
+  reason per record. Notebook 03 records the main grid: 5,828 distinct views x 2 models x 2 prompts = 23,312 calls.

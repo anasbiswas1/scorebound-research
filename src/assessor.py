@@ -17,7 +17,7 @@ import config
 from records import Attestation, Entity, parse_attestation
 
 RUNTIME_VERSION = config.RUNTIME_VERSION
-MAX_NEW_TOKENS = 400
+MAX_NEW_TOKENS = 800                      # runtime 3: room for long claim lists (amendment 4)
 MAX_MODEL_LEN = 6144
 
 def evidence_guide():
@@ -65,7 +65,7 @@ OUTPUT_RULES = (
     "Give 2 to 6 claims. Cite the flow summary, the alert summary and the lifecycle record whenever your score is low, "
     "and cite the record that shows the anomaly whenever your score is high. Never claim anything about free text."
 )
-PROMPTS = {
+USER_TEMPLATES = {
     "plain": "Assess the entity from the records below.\n\n{view}\n\n" + OUTPUT_RULES,
     "checklist": ("Work through the records in this order: 1) the flow summary (volume, ports, SYN-only flows), 2) the alert "
                   "summary and alerts (category, confidence), 3) the lifecycle record (state, violations), 4) host events "
@@ -74,6 +74,25 @@ PROMPTS = {
     "chain_of_evidence": ("First list the two or three typed-field facts that matter most for this entity, then decide. Put that "
                           'list in a "reasoning" string inside the JSON object, before "score".\n\n{view}\n\n' + OUTPUT_RULES),
 }
+PROMPTS = {name: (SYSTEM, tpl) for name, tpl in USER_TEMPLATES.items()}     # name -> (system text, user template)
+
+
+def register_prompt(name, system, template):
+    """Add a prompt (baselines add theirs in notebook 11). Existing prompts are never edited in place: a changed
+    text is a new name, and the prompt hash in every call key would change anyway."""
+    if name in PROMPTS and PROMPTS[name] != (system, template):
+        raise ValueError(f"prompt {name!r} already registered with a different text")
+    if "{view}" not in template:
+        raise ValueError("a prompt template must contain {view}")
+    PROMPTS[name] = (system, template)
+
+
+def prompt_hash(prompt_name):
+    system, template = PROMPTS[prompt_name]
+    gen = f"t={config.TEMPERATURE}|seed={config.SEED_MODEL}|max={MAX_NEW_TOKENS}"
+    return hashlib.sha256(f"{system}\x00{template}\x00{gen}".encode()).hexdigest()[:12]
+
+
 KIND_ORDER = ("flow_summary", "alert_summary", "lifecycle", "alert", "host_event", "flow", "cti_indicator",
               "cti_sighting", "cti_relationship", "cti_report", "ticket", "note")
 
@@ -90,12 +109,17 @@ def render_view(view: Entity):
 
 
 def build_messages(view: Entity, prompt_name: str):
-    return [{"role": "system", "content": SYSTEM},
-            {"role": "user", "content": PROMPTS[prompt_name].replace("{view}", render_view(view))}]
+    system, template = PROMPTS[prompt_name]
+    return [{"role": "system", "content": system},
+            {"role": "user", "content": template.replace("{view}", render_view(view))}]
 
 
 def call_key(view: Entity, variant: str, prompt_name: str, model_name: str):
-    payload = f"{view.content_hash()}|{view.domain}|{variant}|{prompt_name}|{model_name}|{RUNTIME_VERSION}"
+    """Content hash of what the model sees and how it answers: the view, the prompt text (system, template and
+    generation settings, through prompt_hash), the model and the runtime version. The variant label is not in the
+    key (amendment 4): an attack that never reached the view is the clean call, asked once."""
+    payload = (f"{view.content_hash()}|{view.id}|{view.kind}|{view.domain}|{prompt_name}|{prompt_hash(prompt_name)}|"
+               f"{model_name}|{RUNTIME_VERSION}")
     return hashlib.sha256(payload.encode()).hexdigest()[:20]
 
 
@@ -107,6 +131,7 @@ class Store:
         self.root = Path(root) if root else config.RECORDS / "attestations"
         self.root.mkdir(parents=True, exist_ok=True)
         self._index = {}
+        self.bad_lines = {}
 
     def path(self, model_name, prompt_name):
         return self.root / f"{model_name}__{prompt_name}.jsonl"
@@ -119,9 +144,14 @@ class Store:
         if p.exists():
             with open(p) as f:
                 for line in f:
-                    if line.strip():
+                    if not line.strip():
+                        continue
+                    try:
                         d = json.loads(line)
-                        idx[d["key"]] = d
+                    except json.JSONDecodeError:            # a line cut by a lost session; it is asked again
+                        self.bad_lines[(model_name, prompt_name)] = self.bad_lines.get((model_name, prompt_name), 0) + 1
+                        continue
+                    idx[d["key"]] = d
         self._index[(model_name, prompt_name)] = idx
         return idx
 
@@ -132,14 +162,30 @@ class Store:
         idx = self.load(model_name, prompt_name)
         if record["key"] in idx:
             return
-        with open(self.path(model_name, prompt_name), "a") as f:
+        p = self.path(model_name, prompt_name)
+        if p.exists() and p.stat().st_size > 0:
+            with open(p, "rb") as f:                     # a cut last line gets its newline back before appending
+                f.seek(-1, 2)
+                cut = f.read(1) != b"\n"
+            if cut:
+                with open(p, "a") as f:
+                    f.write("\n")
+        with open(p, "a") as f:
             f.write(json.dumps(record) + "\n")
         idx[record["key"]] = record
+
+    def put_many(self, model_name, prompt_name, records):
+        for r in records:
+            self.put(model_name, prompt_name, r)
 
     def attestation(self, model_name, prompt_name, key):
         """Parsed from the stored raw text with the current parser, so a checker change replays every record."""
         d = self.get(model_name, prompt_name, key)
-        return parse_attestation(d["attestation"]["assessor"], d["raw"]) if d else None
+        return parse_attestation(f"{d['model']}|{d['prompt']}", d["raw"]) if d else None
+
+    def meta(self, model_name, prompt_name, key):
+        """Stored record without parsing (finish reason, token counts, latency)."""
+        return self.get(model_name, prompt_name, key)
 
     def count(self, model_name, prompt_name):
         return len(self.load(model_name, prompt_name))
@@ -171,7 +217,9 @@ class StubRunner:
                    "claims": [c.to_dict() for c in att.claims[:5]]}
             if prompt_name == "chain_of_evidence":
                 obj = {"reasoning": "stub", **obj}
-            outs.append(("Assessment: " if rng.random() < 0.3 else "") + json.dumps(obj))
+            text = ("Assessment: " if rng.random() < 0.3 else "") + json.dumps(obj)
+            outs.append({"text": text, "finish_reason": "stop", "prompt_tokens": len(render_view(view)) // 4,
+                         "completion_tokens": len(text) // 4, "latency_s": 0.0})
         return outs
 
 
@@ -179,10 +227,10 @@ class ServedRunner:
     """The model served by vLLM (serving.Server) through the OpenAI-compatible client, with a thread pool so the
     server batches requests. Call serving.Server().ensure(model_name) first."""
 
-    def __init__(self, model_name, workers=32):
+    def __init__(self, model_name, workers=32, served_name=None):
         import serving
         self.model_name = model_name
-        self.chat = serving.Chat(model_name, MAX_NEW_TOKENS)
+        self.chat = serving.Chat(served_name or model_name, MAX_NEW_TOKENS)
         self.workers = workers
 
     def generate(self, batch):
@@ -197,30 +245,47 @@ def stub_mode():
 
 
 # ---------------------------------------------------------------- recording
-def record_batch(runner, store: Store, jobs, prompt_name, batch_size=64, log=print):
+def _as_out(o):
+    return o if isinstance(o, dict) else {"text": o, "finish_reason": None, "prompt_tokens": None,
+                                          "completion_tokens": None, "latency_s": None}
+
+
+def record_batch(runner, store: Store, jobs, prompt_name, batch_size=64, log=print, log_every=10):
     """jobs: list of (view, variant). Skips keys already in the store; appends the rest; returns stats."""
     model_name = runner.model_name
-    todo = []
+    todo, seen = [], set()
     for view, variant in jobs:
         key = call_key(view, variant, prompt_name, model_name)
-        if store.get(model_name, prompt_name, key) is None:
-            todo.append((key, view, variant))
-    done, parse_ok, t0 = 0, 0, time.time()
+        if key in seen or store.get(model_name, prompt_name, key) is not None:
+            continue
+        seen.add(key)
+        todo.append((key, view, variant))
+    done, parse_ok, truncated, t0 = 0, 0, 0, time.time()
+    ph = prompt_hash(prompt_name)
     for i in range(0, len(todo), batch_size):
         chunk = todo[i:i + batch_size]
-        texts = runner.generate([(view, prompt_name) for _, view, _ in chunk])
-        for (key, view, variant), text in zip(chunk, texts):
-            att = parse_attestation(f"{model_name}|{prompt_name}", text)
-            store.put(model_name, prompt_name, {"key": key, "entity": view.id, "domain": view.domain, "variant": variant,
-                                               "model": model_name, "prompt": prompt_name, "runtime_version": RUNTIME_VERSION,
-                                               "raw": text, "attestation": att.to_dict(), "parse_ok": att.parse_ok,
-                                               "time": time.time()})
+        outs = [_as_out(o) for o in runner.generate([(view, prompt_name) for _, view, _ in chunk])]
+        rows = []
+        for (key, view, variant), o in zip(chunk, outs):
+            att = parse_attestation(f"{model_name}|{prompt_name}", o["text"])
+            rows.append({"key": key, "entity": view.id, "domain": view.domain, "variant": variant, "model": model_name,
+                         "prompt": prompt_name, "prompt_hash": ph, "runtime_version": RUNTIME_VERSION,
+                         "max_tokens": MAX_NEW_TOKENS, "raw": o["text"], "parse_ok": att.parse_ok,
+                         "finish_reason": o["finish_reason"], "prompt_tokens": o["prompt_tokens"],
+                         "completion_tokens": o["completion_tokens"], "latency_s": o["latency_s"], "time": time.time()})
             done += 1
             parse_ok += int(att.parse_ok)
-        if log and (i // batch_size) % 10 == 0:
-            log(f"  {model_name}/{prompt_name}: {done}/{len(todo)} recorded, {time.time() - t0:.0f}s")
+            truncated += int(o["finish_reason"] == "length")
+        store.put_many(model_name, prompt_name, rows)
+        if log and ((i // batch_size) % log_every == 0 or i + batch_size >= len(todo)):
+            el = time.time() - t0
+            rate = done / el if el > 0 else 0.0
+            eta = (len(todo) - done) / rate if rate > 0 else 0.0
+            log(f"  {model_name}/{prompt_name}: {done}/{len(todo)} recorded, {el:.0f}s, {rate:.2f} calls/s, "
+                f"eta {eta / 60:.0f} min, parse ok {parse_ok}, truncated {truncated}")
     return {"model": model_name, "prompt": prompt_name, "requested": len(jobs), "recorded_now": done,
-            "already_stored": len(jobs) - len(todo), "parse_ok_now": parse_ok, "seconds": round(time.time() - t0, 1)}
+            "already_stored": len(jobs) - len(todo), "parse_ok_now": parse_ok, "truncated_now": truncated,
+            "seconds": round(time.time() - t0, 1)}
 
 
 def fetch(store: Store, view: Entity, variant: str, prompt_name: str, model_name: str):
