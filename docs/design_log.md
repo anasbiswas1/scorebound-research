@@ -10,3 +10,7 @@ Build notes that do not change the plan. Changes to plan v3 are recorded in `ame
   (`src/suite/`: sources, records_gen, build) and the attack transforms (`src/attacks.py`), stored under
   `records/suite/` with the locked split and one pre-drawn mixture variant per entity; tests for the builder and the
   transforms. CPU, no model calls. Amendment 1 records the source changes.
+- Notebook 02 (25 December 2026): `src/serving.py` (vLLM server, one model at a time), `src/assessor.py` (prompts,
+  views, record store, runners), `src/analysis.py` (replay: quality gate, decisions, transitions); the pilot on the
+  100 development entities, 600 calls, GPU (any card). Amendment 2 records the serving and pilot design; its
+  outcome paragraph is appended by the notebook from the numbers.
