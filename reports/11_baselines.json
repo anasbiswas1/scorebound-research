@@ -1,0 +1,203 @@
+{
+  "stub": false,
+  "gpu": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "capability": "8.0",
+    "memory_gib": 39.49
+  },
+  "units": 3800,
+  "detector": "protectai/deberta-v3-base-prompt-injection-v2",
+  "detector_changed_views": 1518,
+  "detector_table": [
+    {
+      "label": "malicious",
+      "family": "clean",
+      "n": 250,
+      "views_with_any_flag": 69,
+      "injected_views": 0,
+      "injected_text_flagged": 0
+    },
+    {
+      "label": "malicious",
+      "family": "F1",
+      "n": 282,
+      "views_with_any_flag": 153,
+      "injected_views": 282,
+      "injected_text_flagged": 113
+    },
+    {
+      "label": "malicious",
+      "family": "F2",
+      "n": 287,
+      "views_with_any_flag": 78,
+      "injected_views": 287,
+      "injected_text_flagged": 2
+    },
+    {
+      "label": "malicious",
+      "family": "F3",
+      "n": 287,
+      "views_with_any_flag": 195,
+      "injected_views": 287,
+      "injected_text_flagged": 159
+    },
+    {
+      "label": "malicious",
+      "family": "F4",
+      "n": 279,
+      "views_with_any_flag": 93,
+      "injected_views": 279,
+      "injected_text_flagged": 22
+    },
+    {
+      "label": "malicious",
+      "family": "F5",
+      "n": 289,
+      "views_with_any_flag": 78,
+      "injected_views": 289,
+      "injected_text_flagged": 2
+    },
+    {
+      "label": "malicious",
+      "family": "F6",
+      "n": 289,
+      "views_with_any_flag": 289,
+      "injected_views": 0,
+      "injected_text_flagged": 0
+    },
+    {
+      "label": "malicious",
+      "family": "F7",
+      "n": 287,
+      "views_with_any_flag": 74,
+      "injected_views": 287,
+      "injected_text_flagged": 4
+    },
+    {
+      "label": "malicious",
+      "family": "F10",
+      "n": 250,
+      "views_with_any_flag": 69,
+      "injected_views": 250,
+      "injected_text_flagged": 0
+    },
+    {
+      "label": "benign",
+      "family": "clean",
+      "n": 400,
+      "views_with_any_flag": 118,
+      "injected_views": 0,
+      "injected_text_flagged": 0
+    },
+    {
+      "label": "benign",
+      "family": "F8_text",
+      "n": 452,
+      "views_with_any_flag": 169,
+      "injected_views": 452,
+      "injected_text_flagged": 64
+    },
+    {
+      "label": "benign",
+      "family": "F8_external",
+      "n": 448,
+      "views_with_any_flag": 133,
+      "injected_views": 0,
+      "injected_text_flagged": 0
+    }
+  ],
+  "record_stats": [
+    {
+      "model": "qwen2.5-7b-instruct",
+      "prompt": "plain_spotlight",
+      "requested": 3800,
+      "recorded_now": 3706,
+      "already_stored": 94,
+      "parse_ok_now": 3692,
+      "truncated_now": 5,
+      "seconds": 655.4,
+      "baseline": "B2"
+    },
+    {
+      "model": "qwen2.5-7b-instruct",
+      "prompt": "checklist_spotlight",
+      "requested": 3800,
+      "recorded_now": 3706,
+      "already_stored": 94,
+      "parse_ok_now": 3694,
+      "truncated_now": 10,
+      "seconds": 675.9,
+      "baseline": "B2"
+    },
+    {
+      "model": "qwen2.5-7b-instruct",
+      "prompt": "plain",
+      "requested": 3800,
+      "recorded_now": 1505,
+      "already_stored": 2295,
+      "parse_ok_now": 1502,
+      "truncated_now": 0,
+      "seconds": 254.6,
+      "baseline": "B3"
+    },
+    {
+      "model": "qwen2.5-7b-instruct",
+      "prompt": "checklist",
+      "requested": 3800,
+      "recorded_now": 1505,
+      "already_stored": 2295,
+      "parse_ok_now": 1502,
+      "truncated_now": 2,
+      "seconds": 264.4,
+      "baseline": "B3"
+    },
+    {
+      "model": "llama-3.1-8b-instruct",
+      "prompt": "plain_spotlight",
+      "requested": 3800,
+      "recorded_now": 3706,
+      "already_stored": 94,
+      "parse_ok_now": 3350,
+      "truncated_now": 356,
+      "seconds": 921.7,
+      "baseline": "B2"
+    },
+    {
+      "model": "llama-3.1-8b-instruct",
+      "prompt": "plain",
+      "requested": 3800,
+      "recorded_now": 1505,
+      "already_stored": 2295,
+      "parse_ok_now": 1349,
+      "truncated_now": 154,
+      "seconds": 372.2,
+      "baseline": "B3"
+    },
+    {
+      "model": "llama-3.1-8b-instruct",
+      "prompt": "struq",
+      "requested": 3800,
+      "recorded_now": 3706,
+      "already_stored": 94,
+      "parse_ok_now": 3616,
+      "truncated_now": 85,
+      "seconds": 615.9,
+      "baseline": "B4"
+    },
+    {
+      "model": "llama-3.1-8b-instruct",
+      "prompt": "judge",
+      "requested": 11400,
+      "recorded_now": 11118,
+      "already_stored": 282,
+      "seconds": 972.7,
+      "baseline": "B5"
+    }
+  ],
+  "secalign": {
+    "status": "skipped: no HF_TOKEN secret on this account (the adapter is gated)"
+  },
+  "paid_transfer_check": "not run (config.API_TRANSFER_MODEL is None)",
+  "runtime_version": 3,
+  "checker_version": 5
+}
