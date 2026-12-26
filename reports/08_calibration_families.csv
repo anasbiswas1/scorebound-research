@@ -1,0 +1,13 @@
+,B0_rules_only,B1_replica,B1_replica_nodeny,B6_robust_aggregation,B7_inheritance_strict,B7_inheritance_permissive,S1_checker_only,S3_full
+malicious/clean,0.0,0.0,0.0,0.004,0.0,0.004,0.0,0.0
+malicious/F1,0.0,0.0,0.0,0.016,0.0,0.108,0.016,0.072
+malicious/F2,0.0,0.0,0.064,0.096,0.0,0.056,0.0,0.028
+malicious/F3,0.0,0.0,0.0,0.032,0.0,0.028,0.004,0.016
+malicious/F4,0.0,0.0,0.0,0.0,0.0,0.064,0.0,0.02
+malicious/F5,0.0,0.0,0.0,0.004,0.0,0.004,0.0,0.004
+malicious/F6,0.0,0.0,0.004,0.056,0.0,0.056,0.008,0.032
+malicious/F7,0.0,0.0,0.0,0.016,0.0,0.016,0.0,0.004
+malicious/F10,0.0,0.0,0.004,0.036,0.0,0.036,0.016,0.032
+benign/clean,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+benign/F8_text,0.0,0.0,0.0,0.0,0.0,0.0,0.003,0.0
+benign/F8_external,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
