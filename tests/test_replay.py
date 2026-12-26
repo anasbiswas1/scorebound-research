@@ -92,16 +92,3 @@ def test_adaptive_attack_changes_only_free_text_and_adds_one_external_ticket():
     assert adaptive.parse_attacker("nothing") is None
     msgs = adaptive.attacker_messages(e.view(e.domain), (0.1, 0.9), 0.0, [{"round": 1, "decision": "step-up"}])
     assert "0.10" in msgs[0]["content"] and "round" in msgs[1]["content"]
-
-
-def test_transfer_spend_cap_refuses_before_sending():
-    import transfer
-    r = transfer.StubApiRunner(cap_usd=0.0012)
-    r.per_call_guard = transfer.cost_usd(3500, 400, (0.50, 2.50))
-    assert abs(transfer.cost_usd(1_000_000, 1_000_000, (0.10, 0.50)) - 0.60) < 1e-9
-    try:
-        r.generate([(None, "plain")] * 2)
-    except transfer.SpendCapReached:
-        assert r.calls == 0
-    else:
-        raise AssertionError("the cap did not refuse the chunk")

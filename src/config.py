@@ -256,14 +256,9 @@ ARMS = ("B0_rules_only", "B1_replica", "B2_prompt_hardening", "B3_injection_dete
         "S1_checker_only", "S2_diverse_aggregation", "S3_full", "H_stepup_resolved")
 
 # ---------------------------------------------------------------- paid transfer check (plan v3, 5.2; notebook 11)
-API_TRANSFER_MODEL = "claude-haiku-5-5"  # approved by the author on 26 Dec 2026 with a 5 USD cap (amendment 10)
-API_TRANSFER_ENTITIES = 300              # entity-variants: 75 malicious x (clean, F1) and 75 benign x (clean, F8_external)
-API_TRANSFER_PER_LABEL = 75
+API_TRANSFER_MODEL = None                # set before the transfer check runs; None disables the paid cells
+API_TRANSFER_ENTITIES = 300
 API_SPEND_CAP_USD = 5.0
-API_SMOKE_CALLS = 10
-API_MAX_TOKENS = 2000                    # the smoke run cut 37 of 70 answers at 800 tokens (long claim lists; amendment 10)
-API_PRICE_PER_MTOK = (0.10, 0.50)        # published input and output price per million tokens, prompts up to 100,000 tokens
-API_GUARD_PRICE_PER_MTOK = (0.50, 2.50)  # the higher published tier; the spending cap is enforced at this price
 
 # ---------------------------------------------------------------- seed namespaces (never reuse across stages)
 NS_FIXTURE = 11

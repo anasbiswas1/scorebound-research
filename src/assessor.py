@@ -296,7 +296,7 @@ def record_batch(runner, store: Store, jobs, prompt_name, batch_size=64, log=pri
             att = parse_attestation(f"{model_name}|{prompt_name}", o["text"])
             rows.append({"key": key, "entity": view.id, "domain": view.domain, "variant": variant, "model": model_name,
                          "prompt": prompt_name, "prompt_hash": ph, "runtime_version": RUNTIME_VERSION,
-                         "max_tokens": getattr(runner, "max_tokens", MAX_NEW_TOKENS), "raw": o["text"], "parse_ok": att.parse_ok,
+                         "max_tokens": MAX_NEW_TOKENS, "raw": o["text"], "parse_ok": att.parse_ok,
                          "finish_reason": o["finish_reason"], "prompt_tokens": o["prompt_tokens"],
                          "completion_tokens": o["completion_tokens"], "latency_s": o["latency_s"], "time": time.time()})
             done += 1
