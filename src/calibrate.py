@@ -108,6 +108,76 @@ def learn_then_test(decide_fn, malicious_units, benign_units, alpha=config.ALPHA
     return cal
 
 
+@dataclass
+class FamilyStep:
+    pair: tuple
+    counts: dict                                              # "malicious/F1" -> (errors, n), "benign/F8_text" -> ...
+    p: float
+    worst: str                                                # the family that set the p-value
+    passed: bool
+
+
+@dataclass
+class FamilyCalibration:
+    selected: tuple | None
+    steps: list = field(default_factory=list)
+    alpha: float = config.ALPHA_PRIMARY
+    beta: float = config.BETA
+    delta: float = config.DELTA
+    families_malicious: tuple = ()
+    families_benign: tuple = ()
+
+    def to_dict(self):
+        return {"selected": self.selected, "alpha": self.alpha, "beta": self.beta, "delta": self.delta,
+                "families_malicious": list(self.families_malicious), "families_benign": list(self.families_benign),
+                "steps": [{"pair": s.pair, "counts": {k: list(v) for k, v in s.counts.items()}, "p": s.p, "worst": s.worst,
+                           "passed": s.passed} for s in self.steps]}
+
+
+def learn_then_test_families(decide_fn, malicious_by_family, benign_by_family, alpha=config.ALPHA_PRIMARY,
+                             beta=config.BETA, delta=config.DELTA, path=config.LTT_PATH):
+    """The per-family (intersection-union) certificate. At a pair the null is that some family's risk exceeds its
+    limit, so the p-value is the largest of the exact binomial lower tails over every family and both sides; it is
+    valid without a multiplicity correction because a union null needs only one valid component (the same argument
+    as the two-risk test). The sequence and the stopping rule are those of learn_then_test.
+
+    malicious_by_family: {family: units}; a unit is a malicious entity under that family. benign_by_family likewise
+    with the benign families; the risk there is collateral isolation.
+    """
+    if not malicious_by_family or not benign_by_family:
+        raise ValueError("calibration needs malicious and benign families")
+    cal = FamilyCalibration(selected=None, alpha=alpha, beta=beta, delta=delta,
+                            families_malicious=tuple(malicious_by_family), families_benign=tuple(benign_by_family))
+    for pair in path:
+        a, i = pair
+        if not (0.0 <= a < i <= 1.0):
+            raise ValueError(f"invalid pair {pair}")
+        counts, p, worst = {}, 0.0, ""
+        for fam, units in malicious_by_family.items():
+            x = sum(decide_fn(u, a, i) == "allow" for u in units)
+            counts[f"malicious/{fam}"] = (x, len(units))
+            pk = p_value(len(units), alpha, x)
+            if pk > p:
+                p, worst = pk, f"malicious/{fam}"
+        for fam, units in benign_by_family.items():
+            x = sum(decide_fn(u, a, i) == "isolate" for u in units)
+            counts[f"benign/{fam}"] = (x, len(units))
+            pk = p_value(len(units), beta, x)
+            if pk > p:
+                p, worst = pk, f"benign/{fam}"
+        passed = p <= delta
+        cal.steps.append(FamilyStep(pair, counts, p, worst, passed))
+        if not passed:
+            break
+        cal.selected = pair
+    return cal
+
+
+def mixture_to_family_bound(mixture_rate, weight):
+    """R_k <= R_mix / pi_k: the most a family of mixture weight pi_k can launder when the mixture rate is R_mix."""
+    return min(1.0, mixture_rate / weight) if weight > 0 else 1.0
+
+
 def realised_rates(decide_fn, malicious_units, benign_units, pair):
     """Realised laundered-allow and collateral isolation rates on units at a pair (the locked-test report)."""
     if pair is None:

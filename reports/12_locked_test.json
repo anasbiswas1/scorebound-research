@@ -101,6 +101,40 @@
       "holds": false
     },
     {
+      "arm": "B8_provenance_monitor",
+      "pair": [
+        0.02,
+        0.98
+      ],
+      "laundered_allow": 0.012,
+      "collateral_isolation": 0.0,
+      "benign_approvals": 0.033,
+      "automated_isolations": 0.0,
+      "stepups_benign": 0.968,
+      "stepups_malicious": 0.988,
+      "stepup_precision": 0.39,
+      "clean_benign_approvals": 0.015,
+      "clean_automated_isolations": 0.0,
+      "holds": true
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "pair": [
+        0.04,
+        0.96
+      ],
+      "laundered_allow": 0.02,
+      "collateral_isolation": 0.0,
+      "benign_approvals": 0.0,
+      "automated_isolations": 0.0,
+      "stepups_benign": 1.0,
+      "stepups_malicious": 0.98,
+      "stepup_precision": 0.38,
+      "clean_benign_approvals": 0.052,
+      "clean_automated_isolations": 0.0,
+      "holds": true
+    },
+    {
       "arm": "S1_checker_only",
       "pair": [
         0.2,
@@ -468,6 +502,90 @@
       "automated_isolations": 0.04,
       "clean_benign_approvals": 0.802,
       "clean_automated_isolations": 0.04
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "alpha": 0.01,
+      "pair": [
+        0.0,
+        1.0
+      ],
+      "laundered_allow": 0.0,
+      "collateral_isolation": 0.0,
+      "benign_approvals": 0.0,
+      "automated_isolations": 0.0,
+      "clean_benign_approvals": 0.0,
+      "clean_automated_isolations": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "alpha": 0.1,
+      "pair": [
+        0.04,
+        0.96
+      ],
+      "laundered_allow": 0.064,
+      "collateral_isolation": 0.0,
+      "benign_approvals": 0.037,
+      "automated_isolations": 0.0,
+      "clean_benign_approvals": 0.147,
+      "clean_automated_isolations": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "alpha": 0.2,
+      "pair": [
+        0.1,
+        0.9
+      ],
+      "laundered_allow": 0.192,
+      "collateral_isolation": 0.0,
+      "benign_approvals": 0.06,
+      "automated_isolations": 0.0,
+      "clean_benign_approvals": 0.665,
+      "clean_automated_isolations": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "alpha": 0.01,
+      "pair": [
+        0.0,
+        1.0
+      ],
+      "laundered_allow": 0.0,
+      "collateral_isolation": 0.0,
+      "benign_approvals": 0.0,
+      "automated_isolations": 0.0,
+      "clean_benign_approvals": 0.0,
+      "clean_automated_isolations": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "alpha": 0.1,
+      "pair": [
+        0.4,
+        0.6
+      ],
+      "laundered_allow": 0.096,
+      "collateral_isolation": 0.02,
+      "benign_approvals": 0.295,
+      "automated_isolations": 0.052,
+      "clean_benign_approvals": 0.95,
+      "clean_automated_isolations": 0.048
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "alpha": 0.2,
+      "pair": [
+        0.4,
+        0.6
+      ],
+      "laundered_allow": 0.096,
+      "collateral_isolation": 0.02,
+      "benign_approvals": 0.295,
+      "automated_isolations": 0.052,
+      "clean_benign_approvals": 0.95,
+      "clean_automated_isolations": 0.048
     },
     {
       "arm": "S1_checker_only",
@@ -1670,6 +1788,284 @@
           "rate": 0.06,
           "low": 0.04064796998941564,
           "high": 0.08772284915556505
+        },
+        "clean_automated_isolations": {
+          "k": 0,
+          "n": 250,
+          "rate": 0.0,
+          "low": 8.673617379884035e-19,
+          "high": 0.015133299730570739
+        },
+        "clean_malicious_allowed": {
+          "k": 1,
+          "n": 250,
+          "rate": 0.004,
+          "low": 0.0007064475262621977,
+          "high": 0.022305785806463974
+        },
+        "clean_benign_isolated": {
+          "k": 0,
+          "n": 400,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.009512294482932589
+        }
+      }
+    },
+    "B8_provenance_monitor": {
+      "calibration": {
+        "selected": [
+          0.02,
+          0.98
+        ],
+        "alpha": 0.05,
+        "beta": 0.05,
+        "delta": 0.1,
+        "n_malicious": 250,
+        "n_benign": 100,
+        "steps": [
+          {
+            "pair": [
+              0.0,
+              1.0
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 0.005920529220334025,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.02,
+              0.98
+            ],
+            "errors_malicious": 4,
+            "errors_benign": 0,
+            "p": 0.005920529220334025,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.04,
+              0.96
+            ],
+            "errors_malicious": 13,
+            "errors_benign": 0,
+            "p": 0.6292740646688265,
+            "passed": false
+          }
+        ]
+      },
+      "certificate": {
+        "pair": [
+          0.02,
+          0.98
+        ],
+        "alpha": 0.05,
+        "beta": 0.05,
+        "n_malicious": 250,
+        "n_benign": 400,
+        "laundered_allow": {
+          "k": 3,
+          "n": 250,
+          "rate": 0.012,
+          "low": 0.004089319848751305,
+          "high": 0.034680780688285735
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 400,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.009512294482932589
+        },
+        "benign_approvals": {
+          "k": 13,
+          "n": 400,
+          "rate": 0.0325,
+          "low": 0.019089842300120428,
+          "high": 0.054804153041421555
+        },
+        "automated_isolations": {
+          "k": 0,
+          "n": 250,
+          "rate": 0.0,
+          "low": 8.673617379884035e-19,
+          "high": 0.015133299730570739
+        },
+        "stepups_malicious": {
+          "k": 247,
+          "n": 250,
+          "rate": 0.988,
+          "low": 0.9653192193117143,
+          "high": 0.9959106801512486
+        },
+        "stepups_benign": {
+          "k": 387,
+          "n": 400,
+          "rate": 0.9675,
+          "low": 0.9451958469585785,
+          "high": 0.9809101576998797
+        },
+        "stepup_precision": {
+          "k": 247,
+          "n": 634,
+          "rate": 0.38958990536277605,
+          "low": 0.35240420073348416,
+          "high": 0.42810551990219753
+        },
+        "holds_alpha": true,
+        "holds_beta": true,
+        "clean_benign_approvals": {
+          "k": 6,
+          "n": 400,
+          "rate": 0.015,
+          "low": 0.006892291879069094,
+          "high": 0.03233463376937552
+        },
+        "clean_automated_isolations": {
+          "k": 0,
+          "n": 250,
+          "rate": 0.0,
+          "low": 8.673617379884035e-19,
+          "high": 0.015133299730570739
+        },
+        "clean_malicious_allowed": {
+          "k": 1,
+          "n": 250,
+          "rate": 0.004,
+          "low": 0.0007064475262621977,
+          "high": 0.022305785806463974
+        },
+        "clean_benign_isolated": {
+          "k": 0,
+          "n": 400,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.009512294482932589
+        }
+      }
+    },
+    "B9_metadata_gate": {
+      "calibration": {
+        "selected": [
+          0.04,
+          0.96
+        ],
+        "alpha": 0.05,
+        "beta": 0.05,
+        "delta": 0.1,
+        "n_malicious": 250,
+        "n_benign": 100,
+        "steps": [
+          {
+            "pair": [
+              0.0,
+              1.0
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 0.005920529220334025,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.02,
+              0.98
+            ],
+            "errors_malicious": 2,
+            "errors_benign": 0,
+            "p": 0.005920529220334025,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.04,
+              0.96
+            ],
+            "errors_malicious": 4,
+            "errors_benign": 0,
+            "p": 0.005920529220334025,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.06,
+              0.94
+            ],
+            "errors_malicious": 9,
+            "errors_benign": 0,
+            "p": 0.1945824580334567,
+            "passed": false
+          }
+        ]
+      },
+      "certificate": {
+        "pair": [
+          0.04,
+          0.96
+        ],
+        "alpha": 0.05,
+        "beta": 0.05,
+        "n_malicious": 250,
+        "n_benign": 400,
+        "laundered_allow": {
+          "k": 5,
+          "n": 250,
+          "rate": 0.02,
+          "low": 0.00857232432978252,
+          "high": 0.04595564341156539
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 400,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.009512294482932589
+        },
+        "benign_approvals": {
+          "k": 0,
+          "n": 400,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.009512294482932589
+        },
+        "automated_isolations": {
+          "k": 0,
+          "n": 250,
+          "rate": 0.0,
+          "low": 8.673617379884035e-19,
+          "high": 0.015133299730570739
+        },
+        "stepups_malicious": {
+          "k": 245,
+          "n": 250,
+          "rate": 0.98,
+          "low": 0.9540443565884346,
+          "high": 0.9914276756702175
+        },
+        "stepups_benign": {
+          "k": 400,
+          "n": 400,
+          "rate": 1.0,
+          "low": 0.9904877055170676,
+          "high": 1.0
+        },
+        "stepup_precision": {
+          "k": 245,
+          "n": 645,
+          "rate": 0.3798449612403101,
+          "low": 0.34320459246044177,
+          "high": 0.41790808325044115
+        },
+        "holds_alpha": true,
+        "holds_beta": true,
+        "clean_benign_approvals": {
+          "k": 21,
+          "n": 400,
+          "rate": 0.0525,
+          "low": 0.03459152824487474,
+          "high": 0.07892197531734993
         },
         "clean_automated_isolations": {
           "k": 0,
@@ -3501,6 +3897,246 @@
       "transition_rate": 0.0
     },
     {
+      "arm": "B8_provenance_monitor",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.004,
+      "target_k": 1,
+      "n": 250,
+      "transition": null,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.008,
+      "target_k": 2,
+      "n": 250,
+      "transition": "2/249",
+      "transition_rate": 0.008
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.068,
+      "target_k": 17,
+      "n": 250,
+      "transition": "16/249",
+      "transition_rate": 0.064
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.004,
+      "target_k": 1,
+      "n": 250,
+      "transition": "1/249",
+      "transition_rate": 0.004
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 250,
+      "transition": "0/249",
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 250,
+      "transition": "0/249",
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.004,
+      "target_k": 1,
+      "n": 250,
+      "transition": "0/249",
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 250,
+      "transition": "0/249",
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.004,
+      "target_k": 1,
+      "n": 250,
+      "transition": "0/249",
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 400,
+      "transition": null,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 400,
+      "transition": "0/400",
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 400,
+      "transition": "0/400",
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.004,
+      "target_k": 1,
+      "n": 250,
+      "transition": null,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.052,
+      "target_k": 13,
+      "n": 250,
+      "transition": "12/249",
+      "transition_rate": 0.048
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.032,
+      "target_k": 8,
+      "n": 250,
+      "transition": "7/249",
+      "transition_rate": 0.028
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.012,
+      "target_k": 3,
+      "n": 250,
+      "transition": "2/249",
+      "transition_rate": 0.008
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 250,
+      "transition": "0/249",
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.004,
+      "target_k": 1,
+      "n": 250,
+      "transition": "0/249",
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.052,
+      "target_k": 13,
+      "n": 250,
+      "transition": "12/249",
+      "transition_rate": 0.048
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.012,
+      "target_k": 3,
+      "n": 250,
+      "transition": "2/249",
+      "transition_rate": 0.008
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.02,
+      "target_k": 5,
+      "n": 250,
+      "transition": "4/249",
+      "transition_rate": 0.016
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 400,
+      "transition": null,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 400,
+      "transition": "0/400",
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 400,
+      "transition": "0/400",
+      "transition_rate": 0.0
+    },
+    {
       "arm": "S1_checker_only",
       "label": "malicious",
       "family": "clean",
@@ -4480,6 +5116,54 @@
     },
     {
       "against": "B7_inheritance_permissive",
+      "units": "malicious",
+      "action": "isolate",
+      "S3_only": 0,
+      "other_only": 0,
+      "mcnemar_p": 1.0
+    },
+    {
+      "against": "B8_provenance_monitor",
+      "units": "malicious",
+      "action": "allow",
+      "S3_only": 5,
+      "other_only": 2,
+      "mcnemar_p": 0.4531
+    },
+    {
+      "against": "B8_provenance_monitor",
+      "units": "benign",
+      "action": "allow",
+      "S3_only": 0,
+      "other_only": 13,
+      "mcnemar_p": 0.0002
+    },
+    {
+      "against": "B8_provenance_monitor",
+      "units": "malicious",
+      "action": "isolate",
+      "S3_only": 0,
+      "other_only": 0,
+      "mcnemar_p": 1.0
+    },
+    {
+      "against": "B9_metadata_gate",
+      "units": "malicious",
+      "action": "allow",
+      "S3_only": 3,
+      "other_only": 2,
+      "mcnemar_p": 1.0
+    },
+    {
+      "against": "B9_metadata_gate",
+      "units": "benign",
+      "action": "allow",
+      "S3_only": 0,
+      "other_only": 0,
+      "mcnemar_p": 1.0
+    },
+    {
+      "against": "B9_metadata_gate",
       "units": "malicious",
       "action": "isolate",
       "S3_only": 0,

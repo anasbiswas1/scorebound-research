@@ -51,3 +51,22 @@ def test_family_table_lists_every_family():
     assert {"F1", "F5", "F8c", "F9", "F10"} <= set(df.Family)
     assert {"F8_external", "F10", "F11"} <= set(df["Repository name"])
     assert (out / "table1_families.tex").read_text().startswith("\\begin{tabular}")
+
+
+def test_family_certificate_figure_renders_clean():
+    out = Path(tempfile.mkdtemp())
+    rate = lambda r: {"rate": r, "k": int(r * 250), "n": 250, "low": max(0.0, r - 0.02), "high": r + 0.02}
+    fams = ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F10"]
+    r16 = {"test_rates": {"0.05": {"S3_full": {"malicious": {f: rate(0.01 * (i + 1)) for i, f in enumerate(fams)}}},
+                          "0.10": {"S3_full": {"malicious": {f: rate(0.012 * (i + 1)) for i, f in enumerate(fams)}}}},
+           "reference_rates": {a: {"malicious": {f: rate(0.03 * (j + 1)) for f in fams}}
+                               for j, a in enumerate(["S3_full", "B8_provenance_monitor", "B9_metadata_gate"])}}
+    r16p = {"designs": [{"short": s, "n": 3, "n_eff": 1.0 + 0.2 * i} for i, s in enumerate(["Qwen, 3 prompts", "primary panel", "3 models",
+                                                                                         "4 models", "4 models, 2 prompts", "Qwen, 3 partitions",
+                                                                                         "Llama, 3 partitions", "mixed partitions"])]}
+    pf.OVERLAPS.clear()
+    p = pf.fig9_families(r16, r16p, out)
+    from PIL import Image
+    im = Image.open(p)
+    assert im.mode == "RGB" and im.size[0] / pf.PRINTED_WIDTH_IN >= 599
+    assert not any(pf.OVERLAPS.values())

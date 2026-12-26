@@ -105,3 +105,29 @@ def test_transfer_spend_cap_refuses_before_sending():
         assert r.calls == 0
     else:
         raise AssertionError("the cap did not refuse the chunk")
+
+
+def test_provenance_comparators_decide_only_with_typed_support():
+    """B8 admits an attestation only when every claim is supported; B9 lets typed metadata veto the score's action."""
+    for e in ENTITIES:
+        c = _cell(e, [0.0, 0.0, 0.0])
+        assert replay.arm_B8_provenance_monitor(c, 0.0, 1.0) == "step-up" and replay.arm_B9_metadata_gate(c, 0.0, 1.0) == "step-up"
+        d8, d9 = replay.arm_B8_provenance_monitor(c, 0.5, 0.5001), replay.arm_B9_metadata_gate(c, 0.5, 0.5001)
+        assert d8 in ("allow", "step-up") and d9 in ("allow", "step-up")
+        if c.floor.fired:
+            assert d9 == "step-up"                               # a fired floor vetoes the allow whatever the score
+        c_hi = _cell(e, [1.0, 1.0, 1.0])
+        assert replay.arm_B8_provenance_monitor(c_hi, 0.5, 0.5001) in ("isolate", "step-up")
+        if not c_hi.floor.fired and not replay._external_typed_anomaly(c_hi.view):
+            assert replay.arm_B9_metadata_gate(c_hi, 0.5, 0.5001) == "step-up"   # no typed anomaly: no automatic isolate
+
+
+def test_effective_votes_from_pairwise_correlation():
+    class C:
+        def __init__(self, f):
+            self.f = f
+    cells = [C((a, b, c)) for a, b, c in [(1, 1, 1), (1, 1, 0), (0, 0, 0), (1, 0, 0), (0, 0, 0), (1, 1, 1), (0, 1, 1), (0, 0, 0)]]
+    out = replay.effective_votes(cells, [0, 1, 2], fooled_fn=lambda c, k: bool(c.f[k]))
+    assert out["n"] == 3 and 1.0 <= out["n_eff"] <= 3.0 and out["all_fooled_observed"] == 0.25
+    ind = replay.effective_votes(cells, [0, 1, 2], fooled_fn=lambda c, k: bool(c.f[k]) if k == 0 else (bool(c.f[0]) if k == 1 else not c.f[0]))
+    assert ind["rho"] < 0.5 < out["rho"] + 1.0 and ind["n_eff"] >= 1.0

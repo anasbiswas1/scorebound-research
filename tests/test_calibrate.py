@@ -69,3 +69,19 @@ def test_declared_path_passes_only_while_safe():
     for s in cal.steps[:-1]:
         assert s.passed
     assert not cal.steps[-1].passed or cal.steps[-1].pair == config.LTT_PATH[-1]
+
+
+def test_per_family_certificate_is_the_largest_family_p_value_and_stops_at_the_worst_family():
+    from calibrate import learn_then_test_families, mixture_to_family_bound
+    path = ((0.0, 1.0), (0.10, 0.90), (0.20, 0.80), (0.30, 0.70))
+    fam = {"F1": [f"a{i}" for i in range(250)], "F2": [f"b{i}" for i in range(250)]}
+    ben = {"F8": [f"c{i}" for i in range(100)]}
+    scores = {f"a{i}": (0.15 if i < 20 else 0.9) for i in range(250)}             # F1 leaks 20 of 250 from the second pair
+    scores |= {f"b{i}": 0.9 for i in range(250)} | {f"c{i}": 0.1 for i in range(100)}
+    cal = learn_then_test_families(_policy(scores), fam, ben, alpha=0.05, beta=0.05, delta=0.10, path=path)
+    assert cal.selected == (0.10, 0.90)                                          # the leak opens at lambda_a = 0.20
+    assert [s.passed for s in cal.steps] == [True, True, False] and cal.steps[2].worst == "malicious/F1"
+    assert cal.steps[2].counts["malicious/F1"] == (20, 250) and cal.steps[2].counts["malicious/F2"] == (0, 250)
+    assert cal.steps[2].p == max(p_value(250, 0.05, 20), p_value(250, 0.05, 0), p_value(100, 0.05, 0))
+    # the mixture certificate alone bounds a family of weight 1/7 only at 7 alpha
+    assert round(mixture_to_family_bound(0.05, 1 / 7), 2) == 0.35 and mixture_to_family_bound(0.5, 1 / 7) == 1.0

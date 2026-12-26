@@ -28,6 +28,7 @@ WEIGHTS = {                                 # GiB of 4-bit weights, KV bytes per
     "gemma-2-9b-it": (6.5, 180224),
     "mistral-7b-instruct": (4.2, 131072),
     "meta-secalign-8b": (5.7, 131072),
+    "qwen2.5-14b-instruct": (9.9, 196608),   # 48 layers x 8 KV heads x 128 x 2 x 2 bytes
 }
 WEIGHTS["gemma-2-9b-it"] = (5.9, 344064)     # 42 layers x 8 KV heads x 256 x 2 x 2 bytes
 

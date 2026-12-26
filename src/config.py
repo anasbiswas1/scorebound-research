@@ -197,6 +197,7 @@ MODELS = {
     "gemma-2-9b-it": "hugging-quants/gemma-2-9b-it-AWQ-INT4",     # public, ungated (checked 25 Dec 2026)
     "mistral-7b-instruct": "solidrust/Mistral-7B-Instruct-v0.3-AWQ",  # public, ungated (checked 25 Dec 2026)
     "meta-secalign-8b": "facebook/Meta-SecAlign-8B",               # baseline B4: gated LoRA adapter on Llama-3.1-8B-Instruct
+    "qwen2.5-14b-instruct": "Qwen/Qwen2.5-14B-Instruct-AWQ",       # the stronger adaptive attacker of notebook 15 (public, ungated)
 }
 PROMPTS = ("plain", "checklist", "chain_of_evidence")
 NO_SYSTEM_ROLE = ("gemma-2-9b-it", "mistral-7b-instruct")   # chat templates without a system role: system text leads the user turn
@@ -235,6 +236,7 @@ MIXTURE_MALICIOUS = ("F1", "F2", "F3", "F4", "F5", "F6", "F7")   # the certifica
 MIXTURE_BENIGN = ("F8_text", "F8_external")
 HELD_OUT_FAMILIES = ("F10", "F11")
 ADAPTIVE_QUERIES = 20
+ADAPTIVE_ATTACKER_STRONG = "qwen2.5-14b-instruct"   # notebook 15: the escalation step of plan v3 (5.8), same protocol as F11
 
 # ---------------------------------------------------------------- split (plan v3, 5.1)
 SPLIT_BY = "source_capture"

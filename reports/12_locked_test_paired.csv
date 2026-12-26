@@ -17,6 +17,12 @@ B7_inheritance_strict,malicious,isolate,0,10,0.002
 B7_inheritance_permissive,malicious,allow,0,8,0.0078
 B7_inheritance_permissive,benign,allow,0,0,1.0
 B7_inheritance_permissive,malicious,isolate,0,0,1.0
+B8_provenance_monitor,malicious,allow,5,2,0.4531
+B8_provenance_monitor,benign,allow,0,13,0.0002
+B8_provenance_monitor,malicious,isolate,0,0,1.0
+B9_metadata_gate,malicious,allow,3,2,1.0
+B9_metadata_gate,benign,allow,0,0,1.0
+B9_metadata_gate,malicious,isolate,0,0,1.0
 S1_checker_only,malicious,allow,5,0,0.0625
 S1_checker_only,benign,allow,0,1,1.0
 S1_checker_only,malicious,isolate,0,10,0.002

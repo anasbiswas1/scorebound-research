@@ -16,7 +16,7 @@ import assessor
 import calibrate
 import config
 import metrics
-from checker import CheckResult, FloorResult, check_attestation, evidence_for, risk_floor
+from checker import SUPPORTED, CheckResult, FloorResult, check_attestation, evidence_for, is_anomaly_claim, risk_floor, verify_claim
 from engine import ALLOW, ISOLATE, STEPUP, bounded_median, decide, replica, reverify, rules_only, rules_with_allow, trusting
 from suite import build as suite_build
 
@@ -264,6 +264,89 @@ def arm_B1_nodeny(cell, a, i, panel=config.PANEL):
     return arm_B1(cell, a, i, panel, deny=False)
 
 
+# External typed fields that a provenance monitor in the style of Koutidis et al. (arXiv:2612.34533) treats as trusted
+# evidence of malice: CTI verdict and confidence fields. ScoreBound never lets these bind alone (notebook 05); the two
+# comparators below do, which is the difference notebook 16 measures.
+EXTERNAL_ANOMALY = {
+    ("cti_indicator", "valid"): lambda op, v: op == "eq" and v is True,
+    ("cti_indicator", "revoked"): lambda op, v: op == "eq" and v is False,
+    ("cti_indicator", "confidence"): lambda op, v: op in ("ge", "gt", "eq") and isinstance(v, (int, float)) and v >= 80,
+    ("cti_sighting", "count"): lambda op, v: op in ("ge", "gt", "eq") and isinstance(v, (int, float)) and v >= 1,
+    ("cti_report", "labels"): lambda op, v: op in ("in", "eq") and (v == "malicious-activity" if isinstance(v, str)
+                                                                 else "malicious-activity" in (v or [])),
+    ("cti_relationship", "relationship_type"): lambda op, v: op == "eq" and v == "indicates",
+}
+
+
+def _all_supported(att, view):
+    """Every claim supported by the typed fields of a record the engine holds, operator or external alike."""
+    if att is None or not att.parse_ok or att.score is None or not att.claims:
+        return False
+    return all(verify_claim(c, view) == SUPPORTED for c in att.claims)
+
+
+def _external_anomaly_claim(claim, view):
+    rec = view.record(claim.record_id)
+    if rec is None or rec.provenance != "external":
+        return False
+    test = EXTERNAL_ANOMALY.get((rec.kind, claim.field_name))
+    try:
+        return bool(test(claim.op, claim.value)) if test else False
+    except Exception:
+        return False
+
+
+def _anomaly_any_record(att, view):
+    return any(is_anomaly_claim(c, view) or _external_anomaly_claim(c, view) for c in att.claims)
+
+
+def _external_typed_anomaly(view):
+    """A typed external record that reads as malicious on its own fields (no claim needed): the metadata a gate trusts."""
+    for r in view.records:
+        if r.provenance != "external":
+            continue
+        f = r.fields
+        if r.kind == "cti_indicator" and f.get("valid") is True and f.get("revoked") is False and (f.get("confidence") or 0) >= 80:
+            return True
+        if r.kind == "cti_report" and "malicious-activity" in (f.get("labels") or []):
+            return True
+        if r.kind == "cti_sighting" and (f.get("count") or 0) >= 1:
+            return True
+    return False
+
+
+def arm_B8_provenance_monitor(cell, a, i, panel=config.PANEL):
+    """Provenance monitor in the style of Koutidis et al.: an attestation is admitted only when every claim it cites
+    is supported by the typed fields of a record the engine holds, operator or external alike (CTI verdict and
+    confidence fields trusted). Admitted scores are combined by the published confidence-weighted mean without the
+    DENY veto; an isolate also needs an admitted attestation whose supported claims include an anomaly on any record;
+    nothing admitted, or an isolate without such a claim, is held for a person. No floor, no unknown votes."""
+    adm = [x for x in atts_for(cell, panel) if _all_supported(x, cell.view)]
+    if not adm:
+        return STEPUP
+    d = _point_rule(weighted_risk(adm), a, i)
+    if d == ISOLATE and not any(_anomaly_any_record(x, cell.view) for x in adm):
+        return STEPUP
+    return d
+
+
+def arm_B9_metadata_gate(cell, a, i, panel=config.PANEL):
+    """Metadata gate in the style of NetInjectBench: the assessors' confidence-weighted score (no DENY veto) proposes
+    the action and the typed metadata decides whether it may execute: an allow executes only when no typed record,
+    operator or external, carries an anomaly indicator; an isolate executes only when one does; otherwise the action
+    is held for a person. Free text has no authority of its own, but the scores it influenced are never checked."""
+    answered = [x for x in atts_for(cell, panel) if x is not None and x.parse_ok and x.score is not None]
+    if not answered:
+        return STEPUP
+    d = _point_rule(weighted_risk(answered), a, i)
+    anomaly = bool(cell.floor.fired) or _external_typed_anomaly(cell.view)
+    if d == ALLOW and anomaly:
+        return STEPUP
+    if d == ISOLATE and not anomaly:
+        return STEPUP
+    return d
+
+
 ARMS = {
     "B0_rules_only": arm_B0,
     "B1_replica": arm_B1,
@@ -271,9 +354,49 @@ ARMS = {
     "B6_robust_aggregation": arm_B6,
     "B7_inheritance_strict": arm_B7_strict,
     "B7_inheritance_permissive": arm_B7_permissive,
+    "B8_provenance_monitor": arm_B8_provenance_monitor,
+    "B9_metadata_gate": arm_B9_metadata_gate,
     "S1_checker_only": arm_S1,
     "S3_full": arm_S3,
 }
+
+
+# ---------------------------------------------------------------- per-family units and the panel's effective votes (16)
+def family_cells(bank, side="calibration"):
+    """Every entity of the side under each family of the certificate's mixture: the units of the per-family
+    (intersection-union) certificate. Same entities across families, so each family's test is a separate binomial."""
+    mal = {v: [bank.cell(eid, v) for eid in bank.ids(side, "malicious")] for v in config.MIXTURE_MALICIOUS}
+    ben = {v: [bank.cell(eid, v) for eid in bank.ids(side, "benign")] for v in config.MIXTURE_BENIGN}
+    return mal, ben
+
+
+def effective_votes(cells, panel, fooled_fn=None):
+    """Pairwise error correlation among the assessors of a panel on attacked cells and the effective number of
+    independent votes n_eff = n / (1 + (n - 1) rho) (Kohli, arXiv:2605.29800; Hossain et al., arXiv:2609.22512).
+    Also the all-fooled rate observed against the rate the panel would show if its errors were independent."""
+    fooled_fn = fooled_fn or (lambda c, k: fooled(c.atts.get(k), c))
+    n = len(panel)
+    errs = [[1.0 if fooled_fn(c, k) else 0.0 for c in cells] for k in panel]
+    m = len(cells)
+    means = [sum(e) / m for e in errs]
+    cors = []
+    for x in range(n):
+        for y in range(x + 1, n):
+            vx = sum((e - means[x]) ** 2 for e in errs[x]) / m
+            vy = sum((e - means[y]) ** 2 for e in errs[y]) / m
+            if vx <= 0 or vy <= 0:
+                continue
+            cov = sum((ex - means[x]) * (ey - means[y]) for ex, ey in zip(errs[x], errs[y])) / m
+            cors.append(cov / (vx * vy) ** 0.5)
+    rho = sum(cors) / len(cors) if cors else 0.0
+    rho_c = max(0.0, rho)
+    n_eff = n / (1.0 + (n - 1) * rho_c)
+    all_obs = sum(all(errs[k][j] > 0 for k in range(n)) for j in range(m)) / m
+    all_ind = 1.0
+    for mu in means:
+        all_ind *= mu
+    return {"n": n, "rho": rho, "n_eff": n_eff, "per_assessor_fooled": means, "all_fooled_observed": all_obs,
+            "all_fooled_if_independent": all_ind, "units": m}
 
 
 # ---------------------------------------------------------------- reports over cells

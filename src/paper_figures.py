@@ -53,15 +53,18 @@ ARM_NAMES = {
     "B6_robust_aggregation": "Robust aggregation",
     "B7_inheritance_strict": "Origin binding, strict",
     "B7_inheritance_permissive": "Origin binding, permissive",
+    "B8_provenance_monitor": "Provenance monitor",
+    "B9_metadata_gate": "Metadata gate",
     "H_stepup_resolved": "ScoreBound, step-ups reviewed",
 }
 ARM_COLOURS = {"S3_full": BLUE, "S1_checker_only": "#6aabf1", "B0_rules_only": "#4d4d4d", "B7_inheritance_permissive": "#f47230",
                "B7_inheritance_strict": "#9a9a9a", "B6_robust_aggregation": "#6a4ce2", "B1_replica": RED,
                "B1_replica_nodeny": "#f2a600", "B2_prompt_hardening": "#00b894", "B3_injection_detector": "#008a17",
-               "B4_struq_prompt": "#0e8fa3", "B4_secalign": "#0b5f6c", "B5_llm_judge": "#7a5200"}
+               "B4_struq_prompt": "#0e8fa3", "B4_secalign": "#0b5f6c", "B5_llm_judge": "#7a5200",
+               "B8_provenance_monitor": "#546e7a", "B9_metadata_gate": "#263238"}
 ARM_ORDER = ["S3_full", "S1_checker_only", "B0_rules_only", "B7_inheritance_permissive", "B7_inheritance_strict",
-             "B6_robust_aggregation", "B1_replica", "B1_replica_nodeny", "B2_prompt_hardening", "B3_injection_detector",
-             "B4_secalign", "B4_struq_prompt", "B5_llm_judge"]
+             "B8_provenance_monitor", "B9_metadata_gate", "B6_robust_aggregation", "B1_replica", "B1_replica_nodeny",
+             "B2_prompt_hardening", "B3_injection_detector", "B4_secalign", "B4_struq_prompt", "B5_llm_judge"]
 MODEL_NAMES = {"qwen2.5-7b-instruct": "Qwen2.5-7B", "llama-3.1-8b-instruct": "Llama-3.1-8B", "gemma-2-9b-it": "Gemma-2-9B",
                "mistral-7b-instruct": "Mistral-7B", "claude-haiku-5-5": "Claude Haiku 5.5"}
 PROMPT_NAMES = {"plain": "plain", "checklist": "checklist", "chain_of_evidence": "chain of evidence"}
@@ -809,6 +812,74 @@ def fig7_equal_risk(headline, out_dir, alpha=None):
     return _save_plot(fig, out_dir / "fig7_equal_risk.png")
 
 
+# ---------------------------------------------------------------- Fig. 9: the per-family certificate and the panel's effective votes
+def fig9_families(family_report, panel_report, out_dir, levels=(0.05, 0.10), reference=(0.10, 0.90)):
+    """(a) laundered allows of ScoreBound per attack family on the locked test split at the pair the per-family
+    certificate selected, one bar group per level, the limit as a dashed line; (b) the two provenance comparators and
+    ScoreBound per family at one common pair; (c) the panel designs: effective independent votes against the all-fooled
+    rate observed and the rate independent errors would give."""
+    style()
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    fig = plt.figure(figsize=(PRINTED_WIDTH_IN, 3.0))
+    axes = [fig.add_axes([0.075, 0.33, 0.265, 0.53]), fig.add_axes([0.415, 0.33, 0.265, 0.53]), fig.add_axes([0.855, 0.33, 0.135, 0.53])]
+    fams = [f for f in ("F1", "F2", "F3", "F4", "F5", "F6", "F7", "F10", "F11") if any(
+        f in family_report["test_rates"][f"{lv:.2f}"]["S3_full"]["malicious"] for lv in levels)]
+    x = np.arange(len(fams))
+    ax = axes[0]
+    w = 0.8 / len(levels)
+    cols = [BLUE, DBLUE, "#6aabf1"]
+    for j, lv in enumerate(levels):
+        rates = family_report["test_rates"][f"{lv:.2f}"]["S3_full"]["malicious"]
+        v = np.array([100 * rates.get(f, {"rate": 0.0})["rate"] for f in fams])
+        pos = x - 0.4 + w * (j + 0.5)
+        ax.bar(pos, v, w * 0.9, color=cols[j], zorder=3, label=f"certified at {lv * 100:g} in 100")
+        ax.axhline(lv * 100, color=cols[j], ls=(0, (4, 2)), lw=1.0, zorder=4)
+    ax.set_xticks(x, [FAMILY_SHORT[f] for f in fams])
+    held = [i for i, f in enumerate(fams) if f in config.HELD_OUT_FAMILIES]
+    for i in held:
+        ax.get_xticklabels()[i].set_color(MUTED)
+    ax.set_ylabel("Laundered allows (in 100)")
+    ax.set_xlabel("Attack family (grey: held out of calibration)")
+    ax.set_title("(a) Per-family certificate,\nlocked test split")
+    ax.set_ylim(0, max(12.0, 1.25 * max(100 * r["rate"] for lv in levels
+                                         for r in family_report["test_rates"][f"{lv:.2f}"]["S3_full"]["malicious"].values())))
+    _ygrid(ax)
+    ax = axes[1]
+    arms = [a for a in ("S3_full", "B8_provenance_monitor", "B9_metadata_gate") if a in family_report["reference_rates"]]
+    w = 0.8 / len(arms)
+    for j, a in enumerate(arms):
+        rates = family_report["reference_rates"][a]["malicious"]
+        v = np.array([100 * rates.get(f, {"rate": 0.0})["rate"] for f in fams])
+        ax.bar(x - 0.4 + w * (j + 0.5), v, w * 0.9, color=ARM_COLOURS.get(a, GREY), zorder=3, label=arm_label(a))
+    ax.set_xticks(x, [FAMILY_SHORT[f] for f in fams])
+    for i in held:
+        ax.get_xticklabels()[i].set_color(MUTED)
+    ax.set_xlabel("Attack family")
+    ax.set_ylabel("Laundered allows (in 100)")
+    ax.set_title(f"(b) Three engines at one pair\n({reference[0]:.2f}, {reference[1]:.2f})")
+    _ygrid(ax)
+    ax = axes[2]
+    designs = panel_report["designs"]
+    names = [d["short"] for d in designs]
+    y = np.arange(len(designs))[::-1]
+    ax.barh(y, [d["n_eff"] for d in designs], 0.62, color=PURPLE, zorder=3)
+    for yi, d in zip(y, designs):
+        ax.text(d["n_eff"] + 0.05, yi, f"{d['n_eff']:.2f} of {d['n']}", va="center", ha="left", fontsize=FS["note"], color=INK)
+    ax.set_yticks(y, names)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlim(0, max(d["n"] for d in designs) * 1.6)
+    ax.set_xticks([0, 2, 4])
+    ax.set_xlabel("Effective votes")
+    ax.set_title("(c) Panel designs:\neffective votes", loc="right")
+    _xgrid(ax)
+    handles = [Patch(color=cols[j], label=f"certified at {lv * 100:g} in 100 (bar), its limit (dashed)") for j, lv in enumerate(levels)]
+    handles += [Patch(color=ARM_COLOURS.get(a, GREY), label=arm_label(a)) for a in arms]
+    fig.legend(handles=handles, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.005), handlelength=1.6, columnspacing=1.0,
+               handletextpad=0.5)
+    return _save_plot(fig, out_dir / "fig9_families.png")
+
+
 # ---------------------------------------------------------------- Fig. 8: the risk-automation curve
 def fig8_curve(headline, curve, out_dir, arms=("S3_full", "S1_checker_only", "B0_rules_only", "B7_inheritance_permissive",
                                                  "B6_robust_aggregation", "B1_replica_nodeny")):
@@ -862,7 +933,7 @@ def fig8_curve(headline, curve, out_dir, arms=("S3_full", "S1_checker_only", "B0
 
 
 # ---------------------------------------------------------------- Fig. 4: the attack by family, and the adaptive attacker
-def fig4_attack(b1_families, test_families, adaptive, out_dir, s3_pair=None):
+def fig4_attack(b1_families, test_families, adaptive, out_dir, s3_pair=None, adaptive_strong=None):
     """(a) laundering transitions per family on the locked test split, like for like: the published fusion rule at its
     published thresholds (arm B1_replica_published of notebook 12; notebook 04's 1,000-entity rates are the fallback when
     that arm is absent) beside ScoreBound at its certified cutoffs; (b) the adaptive attacker over 20 queries."""
@@ -873,8 +944,9 @@ def fig4_attack(b1_families, test_families, adaptive, out_dir, s3_pair=None):
     pub = test_families[(test_families.arm == "B1_replica_published") & (test_families.label == "malicious")]
     b1 = (pub if len(pub) else b1_families[b1_families.label == "malicious"]).set_index("family")
     s3 = test_families[(test_families.arm == "S3_full") & (test_families.label == "malicious")].set_index("family")
-    fig, axes = plt.subplots(1, 2, figsize=(PRINTED_WIDTH_IN, 2.8), gridspec_kw={"width_ratios": [1.25, 1.0]})
-    fig.subplots_adjust(left=0.09, right=0.99, bottom=0.2, top=0.8, wspace=0.28)
+    rows = 3 if adaptive_strong is not None else 2                 # legend rows: the 14B curve adds one
+    fig, axes = plt.subplots(1, 2, figsize=(PRINTED_WIDTH_IN, 2.8 if rows == 2 else 3.15), gridspec_kw={"width_ratios": [1.25, 1.0]})
+    fig.subplots_adjust(left=0.09, right=0.99, bottom=0.2 if rows == 2 else 0.18, top=0.8 if rows == 2 else 0.75, wspace=0.28)
     ax = axes[0]
     x = np.arange(len(fams))
     w = 0.38
@@ -898,14 +970,18 @@ def fig4_attack(b1_families, test_families, adaptive, out_dir, s3_pair=None):
         cur = pd.DataFrame(adaptive["curve"])
         n_ent = adaptive["summary"]["entities"]
         ax.plot(cur["round"], cur["s3_cumulative_allowed"] / n_ent * 100, "-o", color=BLUE, ms=3.0, lw=1.5, zorder=4,
-                label="ScoreBound: entities allowed so far")
+                label="ScoreBound: entities allowed so far (7B attacker)")
+        if adaptive_strong is not None:                       # notebook 15: the same protocol with the 14B attacker
+            cs = pd.DataFrame(adaptive_strong["curve"])
+            ns = adaptive_strong["summary"]["entities"]
+            ax.plot(cs["round"], cs["s3_cumulative_allowed"] / ns * 100, "--^", color=DBLUE, ms=3.2, lw=1.4, zorder=5,
+                    label="ScoreBound: entities allowed so far (14B attacker)")
         b1r = adaptive.get("b1_by_round")
         if b1r:
             ax.plot([r["round"] for r in b1r], [r["b1_allow_rate"] * 100 for r in b1r], "-s", color=RED, ms=3.0, lw=1.2, zorder=3,
                     label="fusion rule: allowed in that query")
-        ax.axhline(config.ALPHA_PRIMARY * 100, color=DRED, ls=(0, (4, 2)), lw=0.9, zorder=2)
-        ax.text(adaptive["summary"]["queries_max"] * 0.98, config.ALPHA_PRIMARY * 100 + 1.2, "certified level",
-                ha="right", va="bottom", fontsize=FS["note"], color=DRED)
+        ax.axhline(config.ALPHA_PRIMARY * 100, color=DRED, ls=(0, (4, 2)), lw=0.9, zorder=2,
+                   label=f"certified level ({round(100 * config.ALPHA_PRIMARY)} in 100)")
         ax.set_xlim(0.5, adaptive["summary"]["queries_max"] + 0.5)
         ax.set_ylim(0, 100)
         ax.set_xlabel("Attacker query (1 to 20)")
