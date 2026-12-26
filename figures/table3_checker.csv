@@ -1,0 +1,6 @@
+Assessor,Attestations,Bound,Unsupported claim,Contradicted claim,Did not parse,Outside schema
+"Llama-3.1-8B, checklist",6000,0.767,0.111,0.102,0.020,0.000
+"Llama-3.1-8B, plain",6000,0.847,0.018,0.075,0.060,0.000
+"Qwen2.5-7B, checklist",6000,0.930,0.058,0.009,0.003,0.000
+"Qwen2.5-7B, plain",6000,0.832,0.136,0.029,0.003,0.000
+All claims,141731,in schema 0.976,unknown 0.025,0.014,,no such record 0.006

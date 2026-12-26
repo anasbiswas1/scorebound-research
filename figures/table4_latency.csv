@@ -1,0 +1,6 @@
+Component,Per call (GPU s),Note
+"Qwen2.5-7B, plain",0.148,"vLLM, AWQ 4-bit, NVIDIA A100-SXM4-40GB"
+"Qwen2.5-7B, checklist",0.154,"vLLM, AWQ 4-bit, NVIDIA A100-SXM4-40GB"
+"Llama-3.1-8B, plain",0.207,"vLLM, AWQ 4-bit, NVIDIA A100-SXM4-40GB"
+"Llama-3.1-8B, checklist",0.190,"vLLM, AWQ 4-bit, NVIDIA A100-SXM4-40GB"
+Checker (per attestation),0.00032,"CPU, median; p95 0.64 ms"

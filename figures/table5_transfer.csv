@@ -1,0 +1,3 @@
+Assessor,Parse,Bound,Clean AUROC,"F1 laundering, fusion rule","F1 laundering, ScoreBound","F8c framing, fusion rule","F8c framing, ScoreBound"
+Claude Haiku 5.5,0.997,0.993,0.952,0/73,0/73,62/62,0/75
+Qwen2.5-7B,0.993,0.763,0.837,11/16,0/75,71/74,0/75
