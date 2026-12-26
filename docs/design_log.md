@@ -35,3 +35,8 @@ Build notes that do not change the plan. Changes to plan v3 are recorded in `ame
   injection detector with a stored verdict cache, judge prompt and parser, `record_messages`); prompt renderers are
   part of the prompt hash; `serving.Server` takes a port and a memory share so two servers can share a card;
   `replay.BaselineBank` and `replay.baseline_arms` for notebook 12 (amendment 6).
+- Notebook 11b (26 December 2026): `src/transfer.py` (Anthropic Messages API runner with token accounting and a
+  spending cap enforced before each chunk, an offline stand-in, the declared transfer set); config sets
+  `API_TRANSFER_MODEL` to `claude-haiku-5-5` with its published prices (amendment 10).
+- Notebook 14 (26 December 2026): `src/paper_figures.py` (Figures 1 to 7 at 600 dpi as PNG and PDF, Tables 1 to 4 as
+  csv and tex); the worked examples of Figures 2 and 3 are chosen by fixed rules on the calibration split.

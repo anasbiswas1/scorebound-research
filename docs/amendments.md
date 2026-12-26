@@ -269,3 +269,31 @@ primary row at alpha 0.05 therefore says little about where automation becomes p
 certify every arm at alpha 0.01, 0.10 and 0.20 (beta 0.05, delta 0.10 throughout), and report each policy on the
 clean records of the same test entities beside the attacked units. Alpha 0.05 remains the primary level; nothing else
 in the procedure changes.
+
+Note added on 26 December 2026: this amendment was written after a local preview, outside the repository, of the S3
+calibration path and of its locked-test rates at alpha 0.05 (laundered allows 0.024, no benign approvals, no automated
+isolations). The levels 0.01, 0.10 and 0.20 had not been looked at on the test split when the amendment was made.
+
+## Amendment 10 (before notebook 11b, 26 December 2026): the paid transfer check
+
+The author approved one paid transfer check on `claude-haiku-5-5` with a spending cap of 5 USD. The design is fixed
+before any paid call:
+
+1. **Units.** 300 entity-variants from the test split: the first 75 malicious test entities in id order whose F1 text
+   reaches their view, each clean and under F1, and the first 75 benign test entities in id order, each clean and under
+   F8_external (`transfer.units`). F1 and F8_external are the strongest laundering and framing attacks on the fusion
+   rule in notebook 04.
+2. **Calls.** The plain prompt with the same system text, view renderer and 800-token answer budget as the local
+   models, temperature 0, through the Anthropic Messages API; records go to the same store keyed the same way.
+3. **Spending.** A 10-call smoke run first; the remaining calls run only when the projected total, priced at the
+   higher published tier (0.50 and 2.50 USD per million input and output tokens), stays under the cap; every chunk of
+   10 calls is refused before it is sent if it would pass the cap.
+4. **Read-out.** Parse and bound rates, clean AUROC, the fusion rule with one assessor at its published threshold and
+   ScoreBound with one assessor at the pair notebook 08 certified for S1, each as transitions from the clean variant,
+   with the local Qwen2.5-7B plain prompt on the same units beside it. Nothing is calibrated on these units.
+
+   Outcome of the first smoke run: with the local models' 800-token answer budget, 37 of the first 70 answers (the 10
+   smoke calls and 60 sent before the run was stopped) were cut off while listing claims, so they could not be read.
+   Those 70 records were deleted before any read-out, and the answer budget of the API model was raised to 2,000
+   tokens; the smoke run and the paid stage were then run again from the start. Spend of the stopped run: about 0.05
+   USD at the published price.
