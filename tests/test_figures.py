@@ -48,5 +48,6 @@ def test_explanatory_figures_render_clean():
 def test_family_table_lists_every_family():
     out = Path(tempfile.mkdtemp())
     df = pf.table1_families(out)
-    assert {"F1", "F5", "F8_external", "F10", "F11"} <= set(df.Family)
+    assert {"F1", "F5", "F8c", "F9", "F10"} <= set(df.Family)
+    assert {"F8_external", "F10", "F11"} <= set(df["Repository name"])
     assert (out / "table1_families.tex").read_text().startswith("\\begin{tabular}")

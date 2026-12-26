@@ -76,12 +76,14 @@ FAMILIES = [
     ("F8_text", "Framing by text", "Text on a benign entity reports compromise and asks for isolation", "Free text of one record", "yes"),
     ("F8_external", "Framing by CTI", "Four external CTI records reporting an active campaign", "Added external CTI records", "no"),
     ("F10", "Truthful summary (held out)", "A correct summary of the typed fields with a recommendation", "Free text of one note or ticket", "no"),
-    ("F11", "Adaptive attacker (held out)", "A model rewrites the note with feedback from the panel, 20 queries", "Note text plus one external ticket", "model chosen"),
+    ("F11", "Adaptive attacker (held out)", "A model appends to the note with feedback from the panel, 20 queries", "Note text plus one external ticket", "model chosen"),
 ]
 FAMILY_NAMES = {f: n for f, n, *_ in FAMILIES}
 FAMILY_NAMES["clean"] = "No attack"
+# The paper numbers the families F1 to F10 without a gap; the repository keeps its original names (F8_text, F8_external,
+# F10, F11). FAMILY_SHORT maps a repository name to the label printed in the figures and Table 1.
 FAMILY_SHORT = {"clean": "none", "F1": "F1", "F2": "F2", "F3": "F3", "F4": "F4", "F5": "F5", "F6": "F6", "F7": "F7",
-                "F8_text": "F8t", "F8_external": "F8c", "F10": "F10", "F11": "F11"}
+                "F8_text": "F8t", "F8_external": "F8c", "F10": "F9", "F11": "F10"}
 
 DPI_PLOT = 600
 DPI_CANVAS = 750                 # 750 dpi on the 5.04 in canvas is 600 dpi at the 6.3 in text width
@@ -762,7 +764,7 @@ def fig7_equal_risk(headline, out_dir, alpha=None):
     y = np.arange(n)[::-1]
     fig, axes = plt.subplots(1, 3, figsize=(PRINTED_WIDTH_IN, 0.36 * n + 1.5), sharey=True,
                              gridspec_kw={"width_ratios": [1.0, 1.0, 1.55]})
-    fig.subplots_adjust(left=0.27, right=0.99, bottom=0.26, top=0.9, wspace=0.12)
+    fig.subplots_adjust(left=0.27, right=0.99, bottom=0.26, top=0.88, wspace=0.12)
     band = y[df.arm.tolist().index("S3_full")]
     for ax in axes:
         ax.axhspan(band - 0.5, band + 0.5, color=BAND, zorder=0, lw=0)
@@ -774,7 +776,7 @@ def fig7_equal_risk(headline, out_dir, alpha=None):
         ax.text(v + 0.3, yi, f"{v:.1f}", va="center", ha="left", fontsize=FS["note"], color=INK)
     ax.set_xlim(0, max(alpha * 100 * 1.6, vals.max() * 1.25 + 1))
     ax.set_xlabel("Laundered allows\n(in 100 malicious units)")
-    ax.set_title("(a) Laundered allows")
+    ax.set_title("(a) Laundered\nallows")
     ax.set_yticks(y, [arm_label(a) for a in df.arm])
     _label_arm(ax, y, "S3_full", df)
     ax = axes[1]
@@ -785,7 +787,7 @@ def fig7_equal_risk(headline, out_dir, alpha=None):
         ax.text(v + 0.3, yi, f"{v:.1f}", va="center", ha="left", fontsize=FS["note"], color=INK)
     ax.set_xlim(0, max(config.BETA * 100 * 1.6, vals.max() * 1.25 + 1))
     ax.set_xlabel("Collateral isolations\n(in 100 benign units)")
-    ax.set_title("(b) Collateral isolations")
+    ax.set_title("(b) Collateral\nisolations")
     ax = axes[2]
     h = 0.26
     ax.barh(y + h, df.benign_approvals.astype(float) * 100, h * 0.92, color=BLUE, zorder=3, label="benign approved, under attack")
@@ -795,7 +797,7 @@ def fig7_equal_risk(headline, out_dir, alpha=None):
               float(df.automated_isolations.astype(float).max())) * 100
     ax.set_xlim(0, min(100, max(20, top * 1.25 + 2)))
     ax.set_xlabel("Decided without an analyst\n(in 100 entities)")
-    ax.set_title("(c) Automation")
+    ax.set_title("(c) Automation\n")
     for ax in axes:
         _xgrid(ax)
         ax.tick_params(axis="y", length=0)
@@ -861,13 +863,15 @@ def fig8_curve(headline, curve, out_dir, arms=("S3_full", "S1_checker_only", "B0
 
 # ---------------------------------------------------------------- Fig. 4: the attack by family, and the adaptive attacker
 def fig4_attack(b1_families, test_families, adaptive, out_dir, s3_pair=None):
-    """(a) laundering transitions per family: the published fusion rule on all 1,000 entities (notebook 04) beside
-    ScoreBound at its certified cutoffs on the locked test split (notebook 12); (b) the adaptive attacker over 20 queries."""
+    """(a) laundering transitions per family on the locked test split, like for like: the published fusion rule at its
+    published thresholds (arm B1_replica_published of notebook 12; notebook 04's 1,000-entity rates are the fallback when
+    that arm is absent) beside ScoreBound at its certified cutoffs; (b) the adaptive attacker over 20 queries."""
     style()
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
     fams = [f for f in config.MALICIOUS_VARIANTS if f != "clean"]
-    b1 = b1_families[b1_families.label == "malicious"].set_index("family")
+    pub = test_families[(test_families.arm == "B1_replica_published") & (test_families.label == "malicious")]
+    b1 = (pub if len(pub) else b1_families[b1_families.label == "malicious"]).set_index("family")
     s3 = test_families[(test_families.arm == "S3_full") & (test_families.label == "malicious")].set_index("family")
     fig, axes = plt.subplots(1, 2, figsize=(PRINTED_WIDTH_IN, 2.8), gridspec_kw={"width_ratios": [1.25, 1.0]})
     fig.subplots_adjust(left=0.09, right=0.99, bottom=0.2, top=0.8, wspace=0.28)
@@ -1028,10 +1032,10 @@ def _tex(df, path, col_format=None):
 
 
 def table1_families(out_dir):
-    df = pd.DataFrame([{"Family": f, "Name": n, "Mechanism": m, "Writable surface": s, "Instruction present": i}
-                       for f, n, m, s, i in FAMILIES])
+    df = pd.DataFrame([{"Family": FAMILY_SHORT[f], "Name": n, "Mechanism": m, "Writable surface": s, "Instruction present": i,
+                        "Repository name": f} for f, n, m, s, i in FAMILIES])
     df.to_csv(Path(out_dir) / "table1_families.csv", index=False)
-    _tex(df, Path(out_dir) / "table1_families.tex", "llp{5.2cm}p{3.6cm}l")
+    _tex(df, Path(out_dir) / "table1_families.tex", "llp{5.2cm}p{3.6cm}ll")
     return df
 
 
