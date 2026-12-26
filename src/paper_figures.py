@@ -450,12 +450,12 @@ def fig1_framework(out_dir, panel=None, alpha=None, beta=None, delta=None, n_min
         else:
             _question(ax, x0 + 6.4, yy, s=0.85, color=AMBER)
         _txt(ax, x0 + 7.9, yy, lab, fs=5.0, ha="left")
-    _glass(ax, x0 + 3.0, T1a - 22.6, r=1.1, color=DGREEN, z=9)
-    _txt(ax, x0 + 5.6, T1a - 22.6, "every claim checked\nagainst the typed fields", fs=5.0, ha="left")
-    _txt(ax, x0 + 1.4, T1a - 26.4, "floor from rules on typed\nfields (alerts, lifecycle,\nscans, floods, failed links)",
+    _glass(ax, x0 + 3.0, T1a - 21.8, r=1.1, color=DGREEN, z=9)
+    _txt(ax, x0 + 5.6, T1a - 21.8, "every claim checked\nagainst the typed fields", fs=5.0, ha="left")
+    _txt(ax, x0 + 1.4, T1a - 25.0, "floor from fixed rules on\ntyped fields (alerts, lifecycle,\nscans, floods, failed links)",
          fs=5.0, color=DGREEN, ha="left", va="top")
-    _pill(ax, (P4[0] + P4[1]) / 2, T0a + 4.2, "usable = max(score, floor)\nwhen all claims hold and\none is on operator data;\notherwise unknown",
-          w=P4[1] - P4[0] - 1.6, h=7.2, fc=WHITE, ec=DGREEN, color=DGREEN, fs=5.0, weight="bold")
+    _pill(ax, (P4[0] + P4[1]) / 2, T0a + 3.6, "usable = max(score, floor)\nif all claims hold, one on\noperator data; else unknown",
+          w=P4[1] - P4[0] - 1.6, h=5.6, fc=WHITE, ec=DGREEN, color=DGREEN, fs=5.0, weight="bold")
 
     # ---- 5 decide (row B, left)
     x0 = P5[0]
@@ -486,7 +486,7 @@ def fig1_framework(out_dir, panel=None, alpha=None, beta=None, delta=None, n_min
     _txt(ax, x0 + 6.6, T1b - 6.2, "Learn then Test picks the cutoffs", fs=5.0, color=DAMBER, weight="bold", ha="left", va="top")
     _txt(ax, x0 + 6.6, T1b - 7.8, f"laundered allows at most {alpha:g}, collateral\nisolations at most {beta:g}, each with "
          f"confidence\n{1 - delta:g}, on labelled calibration records", fs=5.0, ha="left", va="top")
-    ry = T0b + 11.2
+    ry = T0b + 12.6
     _tower(ax, x0 + 5.0, ry + 0.6, s=0.8, color=CYAN, z=7)
     _txt(ax, x0 + 5.0, ry - 2.2, "RAN decides", fs=5.0, color=DCYAN, va="top")
     _arr(ax, (x0 + 7.6, ry + 0.6), (x0 + 15.6, ry + 0.6), color=DSLATE, lw=0.9, z=6)
@@ -495,7 +495,7 @@ def fig1_framework(out_dir, panel=None, alpha=None, beta=None, delta=None, n_min
     _server(ax, x0 + 17.8, ry + 0.6, w=2.3, h=2.6, color=CYAN, z=7)
     _glass(ax, x0 + 20.0, ry + 1.9, r=0.75, color=DGREEN, z=10)
     _txt(ax, x0 + 18.4, ry - 2.2, "Core re-checks", fs=5.0, color=DCYAN, va="top")
-    _txt(ax, x0 + 1.4, T0b + 6.0, "a peer domain re-checks every claim on its own records\nbefore it acts; a forwarded score is never trusted as written",
+    _txt(ax, x0 + 1.4, T0b + 7.6, "a peer domain re-checks every claim on its own\nrecords before it acts; a forwarded score\nis never trusted as written",
          fs=5.0, ha="left", va="top")
 
     _key(ax, [(1.2, "box", GREEN, "operator data"), (12.8, "note", None, "attacker text"), (24.4, "box", AMBER, "outside party"),
@@ -616,7 +616,7 @@ def fig2_laundering(example, out_dir):
     fired = ", ".join(x.replace("_", " ") for x in s3["fired"]) if s3["fired"] else "no rule fired"
     usable = ", ".join("unknown" if u is None else f"{u:.2f}" for u in s3["usable"])
     yf = ys - 2.7 - 2.1 * len(labels) - 0.4
-    _txt(ax, x0 + 1.4, yf, f"usable scores {usable}\nfloor {s3['floor']:.2f} ({fired})\nlower {s3['lower']:.2f}, upper {s3['upper']:.2f}; "
+    _txt(ax, x0 + 1.4, yf, f"usable scores {usable}\nfloor {s3['floor']:.2f} ({fired})\nlower {s3['lower']:.2f}, upper {s3['upper']:.2f}\n"
          f"cutoffs ({s3['pair'][0]:.2f}, {s3['pair'][1]:.2f})", fs=5.0, ha="left", va="top")
     dec = s3["decision"]
     col = {"allow": OK_G, "step-up": AMBER, "isolate": RED}.get(dec, PURPLE)
@@ -791,7 +791,9 @@ def fig7_equal_risk(headline, out_dir, alpha=None):
     ax.barh(y + h, df.benign_approvals.astype(float) * 100, h * 0.92, color=BLUE, zorder=3, label="benign approved, under attack")
     ax.barh(y, df.clean_benign_approvals.astype(float).fillna(0) * 100, h * 0.92, color=GREEN, zorder=3, label="benign approved, no attack")
     ax.barh(y - h, df.automated_isolations.astype(float) * 100, h * 0.92, color=AMBER, zorder=3, label="malicious isolated, no analyst")
-    ax.set_xlim(0, 100)
+    top = max(float(df.benign_approvals.astype(float).max()), float(df.clean_benign_approvals.astype(float).fillna(0).max()),
+              float(df.automated_isolations.astype(float).max())) * 100
+    ax.set_xlim(0, min(100, max(20, top * 1.25 + 2)))
     ax.set_xlabel("Decided without an analyst\n(in 100 entities)")
     ax.set_title("(c) Automation")
     for ax in axes:
