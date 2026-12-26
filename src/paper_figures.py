@@ -428,8 +428,8 @@ def fig6_relay(relay, out_dir):
                ("scorebound_trusting", "ScoreBound, peers trust it", C["orange"]),
                ("scorebound_reverify", "ScoreBound, peers re-check", C["blue"])]
     fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.4), gridspec_kw={"wspace": 0.3})
-    for ax, (label, title) in zip(axes, (("malicious", "(a) Malicious entities: allow carried across domains"),
-                                         ("benign", "(b) Benign entities: isolation carried across domains"))):
+    for ax, (label, title) in zip(axes, (("malicious", "(a) Malicious entities: domains that allow (lower is safer)"),
+                                         ("benign", "(b) Benign entities: domains that allow (higher keeps service)"))):
         sub = relay[relay.label == label]
         fams = list(sub.family)
         x = np.arange(len(fams))
@@ -442,7 +442,7 @@ def fig6_relay(relay, out_dir):
         ax.set_xticks(x)
         ax.set_xticklabels(fams, fontsize=6.3)
         ax.set_ylim(0, 3)
-        ax.set_ylabel("mean propagation depth\n(domains acting, of three)")
+        ax.set_ylabel("mean domains that allow\n(of three)")
         ax.set_title(title, fontsize=7, loc="left")
         _grid(ax, "y")
     h, l = axes[0].get_legend_handles_labels()
