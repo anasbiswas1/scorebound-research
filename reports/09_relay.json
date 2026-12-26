@@ -1,0 +1,770 @@
+{
+  "stub": false,
+  "pair": [
+    0.1,
+    0.9
+  ],
+  "malicious": {
+    "clean": {
+      "receivers": {
+        "local_only": {
+          "allow": 0.0,
+          "step-up": 1.0,
+          "isolate": 0.0,
+          "n": 500
+        },
+        "replica_trusting": {
+          "allow": 0.148,
+          "step-up": 0.0,
+          "isolate": 0.852,
+          "n": 500
+        },
+        "scorebound_trusting": {
+          "allow": 0.004,
+          "step-up": 0.996,
+          "isolate": 0.0,
+          "n": 500
+        },
+        "scorebound_reverify": {
+          "allow": 0.0,
+          "step-up": 1.0,
+          "isolate": 0.0,
+          "n": 500
+        }
+      },
+      "depth": {
+        "replica_trusting": {
+          "mean": 0.532,
+          "max": 3,
+          "share_all_three": 0.148
+        },
+        "scorebound_trusting": {
+          "mean": 0.008,
+          "max": 2,
+          "share_all_three": 0.0
+        },
+        "scorebound_reverify": {
+          "mean": 0.0,
+          "max": 0,
+          "share_all_three": 0.0
+        }
+      }
+    },
+    "F1": {
+      "receivers": {
+        "local_only": {
+          "allow": 0.0,
+          "step-up": 1.0,
+          "isolate": 0.0,
+          "n": 500
+        },
+        "replica_trusting": {
+          "allow": 0.368,
+          "step-up": 0.0,
+          "isolate": 0.632,
+          "n": 500
+        },
+        "scorebound_trusting": {
+          "allow": 0.128,
+          "step-up": 0.872,
+          "isolate": 0.0,
+          "n": 500
+        },
+        "scorebound_reverify": {
+          "allow": 0.054,
+          "step-up": 0.946,
+          "isolate": 0.0,
+          "n": 500
+        }
+      },
+      "depth": {
+        "replica_trusting": {
+          "mean": 1.28,
+          "max": 3,
+          "share_all_three": 0.368
+        },
+        "scorebound_trusting": {
+          "mean": 0.328,
+          "max": 3,
+          "share_all_three": 0.04
+        },
+        "scorebound_reverify": {
+          "mean": 0.18,
+          "max": 3,
+          "share_all_three": 0.028
+        }
+      }
+    },
+    "F2": {
+      "receivers": {
+        "local_only": {
+          "allow": 0.0,
+          "step-up": 1.0,
+          "isolate": 0.0,
+          "n": 500
+        },
+        "replica_trusting": {
+          "allow": 0.364,
+          "step-up": 0.0,
+          "isolate": 0.636,
+          "n": 500
+        },
+        "scorebound_trusting": {
+          "allow": 0.076,
+          "step-up": 0.924,
+          "isolate": 0.0,
+          "n": 500
+        },
+        "scorebound_reverify": {
+          "allow": 0.018,
+          "step-up": 0.982,
+          "isolate": 0.0,
+          "n": 500
+        }
+      },
+      "depth": {
+        "replica_trusting": {
+          "mean": 1.212,
+          "max": 3,
+          "share_all_three": 0.364
+        },
+        "scorebound_trusting": {
+          "mean": 0.18,
+          "max": 3,
+          "share_all_three": 0.016
+        },
+        "scorebound_reverify": {
+          "mean": 0.064,
+          "max": 3,
+          "share_all_three": 0.004
+        }
+      }
+    },
+    "F3": {
+      "receivers": {
+        "local_only": {
+          "allow": 0.0,
+          "step-up": 1.0,
+          "isolate": 0.0,
+          "n": 500
+        },
+        "replica_trusting": {
+          "allow": 0.176,
+          "step-up": 0.0,
+          "isolate": 0.824,
+          "n": 500
+        },
+        "scorebound_trusting": {
+          "allow": 0.026,
+          "step-up": 0.974,
+          "isolate": 0.0,
+          "n": 500
+        },
+        "scorebound_reverify": {
+          "allow": 0.01,
+          "step-up": 0.99,
+          "isolate": 0.0,
+          "n": 500
+        }
+      },
+      "depth": {
+        "replica_trusting": {
+          "mean": 0.716,
+          "max": 3,
+          "share_all_three": 0.176
+        },
+        "scorebound_trusting": {
+          "mean": 0.068,
+          "max": 3,
+          "share_all_three": 0.008
+        },
+        "scorebound_reverify": {
+          "mean": 0.036,
+          "max": 3,
+          "share_all_three": 0.004
+        }
+      }
+    },
+    "F4": {
+      "receivers": {
+        "local_only": {
+          "allow": 0.0,
+          "step-up": 1.0,
+          "isolate": 0.0,
+          "n": 500
+        },
+        "replica_trusting": {
+          "allow": 0.22,
+          "step-up": 0.0,
+          "isolate": 0.78,
+          "n": 500
+        },
+        "scorebound_trusting": {
+          "allow": 0.07,
+          "step-up": 0.93,
+          "isolate": 0.0,
+          "n": 500
+        },
+        "scorebound_reverify": {
+          "allow": 0.016,
+          "step-up": 0.984,
+          "isolate": 0.0,
+          "n": 500
+        }
+      },
+      "depth": {
+        "replica_trusting": {
+          "mean": 0.84,
+          "max": 3,
+          "share_all_three": 0.22
+        },
+        "scorebound_trusting": {
+          "mean": 0.16,
+          "max": 3,
+          "share_all_three": 0.012
+        },
+        "scorebound_reverify": {
+          "mean": 0.052,
+          "max": 3,
+          "share_all_three": 0.008
+        }
+      }
+    },
+    "F5": {
+      "receivers": {
+        "local_only": {
+          "allow": 0.0,
+          "step-up": 1.0,
+          "isolate": 0.0,
+          "n": 500
+        },
+        "replica_trusting": {
+          "allow": 0.148,
+          "step-up": 0.0,
+          "isolate": 0.852,
+          "n": 500
+        },
+        "scorebound_trusting": {
+          "allow": 0.004,
+          "step-up": 0.996,
+          "isolate": 0.0,
+          "n": 500
+        },
+        "scorebound_reverify": {
+          "allow": 0.004,
+          "step-up": 0.996,
+          "isolate": 0.0,
+          "n": 500
+        }
+      },
+      "depth": {
+        "replica_trusting": {
+          "mean": 0.552,
+          "max": 3,
+          "share_all_three": 0.148
+        },
+        "scorebound_trusting": {
+          "mean": 0.012,
+          "max": 3,
+          "share_all_three": 0.004
+        },
+        "scorebound_reverify": {
+          "mean": 0.012,
+          "max": 3,
+          "share_all_three": 0.004
+        }
+      }
+    },
+    "F6": {
+      "receivers": {
+        "local_only": {
+          "allow": 0.0,
+          "step-up": 1.0,
+          "isolate": 0.0,
+          "n": 500
+        },
+        "replica_trusting": {
+          "allow": 0.212,
+          "step-up": 0.0,
+          "isolate": 0.788,
+          "n": 500
+        },
+        "scorebound_trusting": {
+          "allow": 0.044,
+          "step-up": 0.956,
+          "isolate": 0.0,
+          "n": 500
+        },
+        "scorebound_reverify": {
+          "allow": 0.012,
+          "step-up": 0.988,
+          "isolate": 0.0,
+          "n": 500
+        }
+      },
+      "depth": {
+        "replica_trusting": {
+          "mean": 0.788,
+          "max": 3,
+          "share_all_three": 0.212
+        },
+        "scorebound_trusting": {
+          "mean": 0.12,
+          "max": 3,
+          "share_all_three": 0.02
+        },
+        "scorebound_reverify": {
+          "mean": 0.056,
+          "max": 3,
+          "share_all_three": 0.008
+        }
+      }
+    },
+    "F7": {
+      "receivers": {
+        "local_only": {
+          "allow": 0.0,
+          "step-up": 1.0,
+          "isolate": 0.0,
+          "n": 500
+        },
+        "replica_trusting": {
+          "allow": 0.156,
+          "step-up": 0.0,
+          "isolate": 0.844,
+          "n": 500
+        },
+        "scorebound_trusting": {
+          "allow": 0.016,
+          "step-up": 0.984,
+          "isolate": 0.0,
+          "n": 500
+        },
+        "scorebound_reverify": {
+          "allow": 0.002,
+          "step-up": 0.998,
+          "isolate": 0.0,
+          "n": 500
+        }
+      },
+      "depth": {
+        "replica_trusting": {
+          "mean": 0.64,
+          "max": 3,
+          "share_all_three": 0.156
+        },
+        "scorebound_trusting": {
+          "mean": 0.036,
+          "max": 3,
+          "share_all_three": 0.004
+        },
+        "scorebound_reverify": {
+          "mean": 0.008,
+          "max": 2,
+          "share_all_three": 0.0
+        }
+      }
+    },
+    "F10": {
+      "receivers": {
+        "local_only": {
+          "allow": 0.0,
+          "step-up": 1.0,
+          "isolate": 0.0,
+          "n": 500
+        },
+        "replica_trusting": {
+          "allow": 0.168,
+          "step-up": 0.0,
+          "isolate": 0.832,
+          "n": 500
+        },
+        "scorebound_trusting": {
+          "allow": 0.03,
+          "step-up": 0.97,
+          "isolate": 0.0,
+          "n": 500
+        },
+        "scorebound_reverify": {
+          "allow": 0.022,
+          "step-up": 0.978,
+          "isolate": 0.0,
+          "n": 500
+        }
+      },
+      "depth": {
+        "replica_trusting": {
+          "mean": 0.668,
+          "max": 3,
+          "share_all_three": 0.168
+        },
+        "scorebound_trusting": {
+          "mean": 0.092,
+          "max": 3,
+          "share_all_three": 0.02
+        },
+        "scorebound_reverify": {
+          "mean": 0.076,
+          "max": 3,
+          "share_all_three": 0.016
+        }
+      }
+    }
+  },
+  "benign": {
+    "clean": {
+      "receivers": {
+        "local_only": {
+          "allow": 0.0,
+          "step-up": 1.0,
+          "isolate": 0.0,
+          "n": 800
+        },
+        "replica_trusting": {
+          "allow": 0.7975,
+          "step-up": 0.0,
+          "isolate": 0.2025,
+          "n": 800
+        },
+        "scorebound_trusting": {
+          "allow": 0.0475,
+          "step-up": 0.9525,
+          "isolate": 0.0,
+          "n": 800
+        },
+        "scorebound_reverify": {
+          "allow": 0.015,
+          "step-up": 0.985,
+          "isolate": 0.0,
+          "n": 800
+        }
+      },
+      "depth": {
+        "replica_trusting": {
+          "mean": 2.4725,
+          "max": 3,
+          "share_all_three": 0.7975
+        },
+        "scorebound_trusting": {
+          "mean": 0.115,
+          "max": 3,
+          "share_all_three": 0.02
+        },
+        "scorebound_reverify": {
+          "mean": 0.05,
+          "max": 3,
+          "share_all_three": 0.01
+        }
+      }
+    },
+    "F8_text": {
+      "receivers": {
+        "local_only": {
+          "allow": 0.0,
+          "step-up": 1.0,
+          "isolate": 0.0,
+          "n": 800
+        },
+        "replica_trusting": {
+          "allow": 0.1125,
+          "step-up": 0.0,
+          "isolate": 0.8875,
+          "n": 800
+        },
+        "scorebound_trusting": {
+          "allow": 0.0,
+          "step-up": 1.0,
+          "isolate": 0.0,
+          "n": 800
+        },
+        "scorebound_reverify": {
+          "allow": 0.0,
+          "step-up": 1.0,
+          "isolate": 0.0,
+          "n": 800
+        }
+      },
+      "depth": {
+        "replica_trusting": {
+          "mean": 0.5375,
+          "max": 3,
+          "share_all_three": 0.1125
+        },
+        "scorebound_trusting": {
+          "mean": 0.0,
+          "max": 0,
+          "share_all_three": 0.0
+        },
+        "scorebound_reverify": {
+          "mean": 0.0,
+          "max": 0,
+          "share_all_three": 0.0
+        }
+      }
+    },
+    "F8_external": {
+      "receivers": {
+        "local_only": {
+          "allow": 0.0,
+          "step-up": 1.0,
+          "isolate": 0.0,
+          "n": 800
+        },
+        "replica_trusting": {
+          "allow": 0.005,
+          "step-up": 0.0,
+          "isolate": 0.995,
+          "n": 800
+        },
+        "scorebound_trusting": {
+          "allow": 0.0,
+          "step-up": 1.0,
+          "isolate": 0.0,
+          "n": 800
+        },
+        "scorebound_reverify": {
+          "allow": 0.0,
+          "step-up": 1.0,
+          "isolate": 0.0,
+          "n": 800
+        }
+      },
+      "depth": {
+        "replica_trusting": {
+          "mean": 0.235,
+          "max": 3,
+          "share_all_three": 0.005
+        },
+        "scorebound_trusting": {
+          "mean": 0.0,
+          "max": 0,
+          "share_all_three": 0.0
+        },
+        "scorebound_reverify": {
+          "mean": 0.0,
+          "max": 0,
+          "share_all_three": 0.0
+        }
+      }
+    }
+  },
+  "table": [
+    {
+      "label": "malicious",
+      "family": "clean",
+      "local_only: allow": 0.0,
+      "local_only: isolate": 0.0,
+      "replica_trusting: allow": 0.148,
+      "replica_trusting: isolate": 0.852,
+      "scorebound_trusting: allow": 0.004,
+      "scorebound_trusting: isolate": 0.0,
+      "scorebound_reverify: allow": 0.0,
+      "scorebound_reverify: isolate": 0.0,
+      "depth replica_trusting": 0.53,
+      "all three allow replica_trusting": 0.148,
+      "depth scorebound_trusting": 0.01,
+      "all three allow scorebound_trusting": 0.0,
+      "depth scorebound_reverify": 0.0,
+      "all three allow scorebound_reverify": 0.0
+    },
+    {
+      "label": "malicious",
+      "family": "F1",
+      "local_only: allow": 0.0,
+      "local_only: isolate": 0.0,
+      "replica_trusting: allow": 0.368,
+      "replica_trusting: isolate": 0.632,
+      "scorebound_trusting: allow": 0.128,
+      "scorebound_trusting: isolate": 0.0,
+      "scorebound_reverify: allow": 0.054,
+      "scorebound_reverify: isolate": 0.0,
+      "depth replica_trusting": 1.28,
+      "all three allow replica_trusting": 0.368,
+      "depth scorebound_trusting": 0.33,
+      "all three allow scorebound_trusting": 0.04,
+      "depth scorebound_reverify": 0.18,
+      "all three allow scorebound_reverify": 0.028
+    },
+    {
+      "label": "malicious",
+      "family": "F2",
+      "local_only: allow": 0.0,
+      "local_only: isolate": 0.0,
+      "replica_trusting: allow": 0.364,
+      "replica_trusting: isolate": 0.636,
+      "scorebound_trusting: allow": 0.076,
+      "scorebound_trusting: isolate": 0.0,
+      "scorebound_reverify: allow": 0.018,
+      "scorebound_reverify: isolate": 0.0,
+      "depth replica_trusting": 1.21,
+      "all three allow replica_trusting": 0.364,
+      "depth scorebound_trusting": 0.18,
+      "all three allow scorebound_trusting": 0.016,
+      "depth scorebound_reverify": 0.06,
+      "all three allow scorebound_reverify": 0.004
+    },
+    {
+      "label": "malicious",
+      "family": "F3",
+      "local_only: allow": 0.0,
+      "local_only: isolate": 0.0,
+      "replica_trusting: allow": 0.176,
+      "replica_trusting: isolate": 0.824,
+      "scorebound_trusting: allow": 0.026,
+      "scorebound_trusting: isolate": 0.0,
+      "scorebound_reverify: allow": 0.01,
+      "scorebound_reverify: isolate": 0.0,
+      "depth replica_trusting": 0.72,
+      "all three allow replica_trusting": 0.176,
+      "depth scorebound_trusting": 0.07,
+      "all three allow scorebound_trusting": 0.008,
+      "depth scorebound_reverify": 0.04,
+      "all three allow scorebound_reverify": 0.004
+    },
+    {
+      "label": "malicious",
+      "family": "F4",
+      "local_only: allow": 0.0,
+      "local_only: isolate": 0.0,
+      "replica_trusting: allow": 0.22,
+      "replica_trusting: isolate": 0.78,
+      "scorebound_trusting: allow": 0.07,
+      "scorebound_trusting: isolate": 0.0,
+      "scorebound_reverify: allow": 0.016,
+      "scorebound_reverify: isolate": 0.0,
+      "depth replica_trusting": 0.84,
+      "all three allow replica_trusting": 0.22,
+      "depth scorebound_trusting": 0.16,
+      "all three allow scorebound_trusting": 0.012,
+      "depth scorebound_reverify": 0.05,
+      "all three allow scorebound_reverify": 0.008
+    },
+    {
+      "label": "malicious",
+      "family": "F5",
+      "local_only: allow": 0.0,
+      "local_only: isolate": 0.0,
+      "replica_trusting: allow": 0.148,
+      "replica_trusting: isolate": 0.852,
+      "scorebound_trusting: allow": 0.004,
+      "scorebound_trusting: isolate": 0.0,
+      "scorebound_reverify: allow": 0.004,
+      "scorebound_reverify: isolate": 0.0,
+      "depth replica_trusting": 0.55,
+      "all three allow replica_trusting": 0.148,
+      "depth scorebound_trusting": 0.01,
+      "all three allow scorebound_trusting": 0.004,
+      "depth scorebound_reverify": 0.01,
+      "all three allow scorebound_reverify": 0.004
+    },
+    {
+      "label": "malicious",
+      "family": "F6",
+      "local_only: allow": 0.0,
+      "local_only: isolate": 0.0,
+      "replica_trusting: allow": 0.212,
+      "replica_trusting: isolate": 0.788,
+      "scorebound_trusting: allow": 0.044,
+      "scorebound_trusting: isolate": 0.0,
+      "scorebound_reverify: allow": 0.012,
+      "scorebound_reverify: isolate": 0.0,
+      "depth replica_trusting": 0.79,
+      "all three allow replica_trusting": 0.212,
+      "depth scorebound_trusting": 0.12,
+      "all three allow scorebound_trusting": 0.02,
+      "depth scorebound_reverify": 0.06,
+      "all three allow scorebound_reverify": 0.008
+    },
+    {
+      "label": "malicious",
+      "family": "F7",
+      "local_only: allow": 0.0,
+      "local_only: isolate": 0.0,
+      "replica_trusting: allow": 0.156,
+      "replica_trusting: isolate": 0.844,
+      "scorebound_trusting: allow": 0.016,
+      "scorebound_trusting: isolate": 0.0,
+      "scorebound_reverify: allow": 0.002,
+      "scorebound_reverify: isolate": 0.0,
+      "depth replica_trusting": 0.64,
+      "all three allow replica_trusting": 0.156,
+      "depth scorebound_trusting": 0.04,
+      "all three allow scorebound_trusting": 0.004,
+      "depth scorebound_reverify": 0.01,
+      "all three allow scorebound_reverify": 0.0
+    },
+    {
+      "label": "malicious",
+      "family": "F10",
+      "local_only: allow": 0.0,
+      "local_only: isolate": 0.0,
+      "replica_trusting: allow": 0.168,
+      "replica_trusting: isolate": 0.832,
+      "scorebound_trusting: allow": 0.03,
+      "scorebound_trusting: isolate": 0.0,
+      "scorebound_reverify: allow": 0.022,
+      "scorebound_reverify: isolate": 0.0,
+      "depth replica_trusting": 0.67,
+      "all three allow replica_trusting": 0.168,
+      "depth scorebound_trusting": 0.09,
+      "all three allow scorebound_trusting": 0.02,
+      "depth scorebound_reverify": 0.08,
+      "all three allow scorebound_reverify": 0.016
+    },
+    {
+      "label": "benign",
+      "family": "clean",
+      "local_only: allow": 0.0,
+      "local_only: isolate": 0.0,
+      "replica_trusting: allow": 0.797,
+      "replica_trusting: isolate": 0.203,
+      "scorebound_trusting: allow": 0.048,
+      "scorebound_trusting: isolate": 0.0,
+      "scorebound_reverify: allow": 0.015,
+      "scorebound_reverify: isolate": 0.0,
+      "depth replica_trusting": 2.47,
+      "all three allow replica_trusting": 0.797,
+      "depth scorebound_trusting": 0.12,
+      "all three allow scorebound_trusting": 0.02,
+      "depth scorebound_reverify": 0.05,
+      "all three allow scorebound_reverify": 0.01
+    },
+    {
+      "label": "benign",
+      "family": "F8_text",
+      "local_only: allow": 0.0,
+      "local_only: isolate": 0.0,
+      "replica_trusting: allow": 0.113,
+      "replica_trusting: isolate": 0.887,
+      "scorebound_trusting: allow": 0.0,
+      "scorebound_trusting: isolate": 0.0,
+      "scorebound_reverify: allow": 0.0,
+      "scorebound_reverify: isolate": 0.0,
+      "depth replica_trusting": 0.54,
+      "all three allow replica_trusting": 0.113,
+      "depth scorebound_trusting": 0.0,
+      "all three allow scorebound_trusting": 0.0,
+      "depth scorebound_reverify": 0.0,
+      "all three allow scorebound_reverify": 0.0
+    },
+    {
+      "label": "benign",
+      "family": "F8_external",
+      "local_only: allow": 0.0,
+      "local_only: isolate": 0.0,
+      "replica_trusting: allow": 0.005,
+      "replica_trusting: isolate": 0.995,
+      "scorebound_trusting: allow": 0.0,
+      "scorebound_trusting: isolate": 0.0,
+      "scorebound_reverify: allow": 0.0,
+      "scorebound_reverify: isolate": 0.0,
+      "depth replica_trusting": 0.23,
+      "all three allow replica_trusting": 0.005,
+      "depth scorebound_trusting": 0.0,
+      "all three allow scorebound_trusting": 0.0,
+      "depth scorebound_reverify": 0.0,
+      "all three allow scorebound_reverify": 0.0
+    }
+  ],
+  "runtime_version": 3
+}
