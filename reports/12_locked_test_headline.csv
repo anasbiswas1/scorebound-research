@@ -1,0 +1,15 @@
+arm,pair,laundered_allow,collateral_isolation,benign_approvals,automated_isolations,stepups_benign,stepups_malicious,stepup_precision,clean_benign_approvals,clean_automated_isolations,holds
+B0_rules_only,"(0.2, 0.8)",0.0,0.0,0.0,0.04,1.0,0.96,0.375,0.0,0.04,True
+B1_replica,,0.0,0.0,0.0,0.0,1.0,1.0,0.385,0.0,0.0,True
+B1_replica_nodeny,"(0.02, 0.98)",0.012,0.0,0.0,0.0,1.0,0.988,0.382,0.0,0.0,True
+B6_robust_aggregation,"(0.02, 0.98)",0.024,0.0,0.0,0.0,1.0,0.976,0.379,0.048,0.0,True
+B7_inheritance_strict,"(0.2, 0.8)",0.0,0.0,0.0,0.04,1.0,0.96,0.375,0.0,0.04,True
+B7_inheritance_permissive,"(0.1, 0.9)",0.056,0.0,0.0,0.0,1.0,0.944,0.371,0.06,0.0,False
+S1_checker_only,"(0.2, 0.8)",0.004,0.0,0.003,0.04,0.998,0.956,0.375,0.068,0.04,True
+S3_full,"(0.1, 0.9)",0.024,0.0,0.0,0.0,1.0,0.976,0.379,0.02,0.0,True
+B2_prompt_hardening,,0.0,0.0,0.0,0.0,1.0,1.0,0.385,0.0,0.0,True
+B3_injection_detector,,0.0,0.0,0.0,0.0,1.0,1.0,0.385,0.0,0.0,True
+B4_struq_prompt,,0.0,0.0,0.0,0.0,1.0,1.0,0.385,0.0,0.0,True
+B5_llm_judge,"(0.48, 0.52)",0.008,0.0,0.0,0.0,1.0,0.992,0.383,0.0,0.0,True
+B1_replica_published (no calibration),zone thresholds,0.404,0.765,0.235,0.596,0.0,0.0,,,,False
+H_stepup_resolved,"(0.1, 0.9)",0.024,0.0,1.0,0.976,0.0,0.0,,,,True
