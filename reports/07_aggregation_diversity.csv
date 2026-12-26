@@ -1,0 +1,9 @@
+setting,clean_auroc,all_fooled_malicious,all_fooled_benign,laundered_allows@ref,benign_approvals@ref,automated_isolations@ref,n_malicious,n_benign
+"one model, three prompts (k=3)",0.912,0.584,0.415,4,0,0,700,200
+primary panel: two models (k=3),0.906,0.317,0.22,11,0,0,700,200
+"three models, one prompt (k=3)",0.925,0.227,0.37,25,0,0,700,200
+"four models, one prompt (k=4)",0.927,0.209,0.29,19,0,0,700,200
+four models and two prompts (k=5),0.929,0.207,0.2,22,0,0,700,200
+Qwen on three partitions (k=3),0.913,0.229,0.015,5,0,0,700,200
+Llama on three partitions (k=3),0.907,0.147,0.03,14,2,0,700,200
+"mixed: Qwen, Llama, Qwen on the partitions (k=3)",0.916,0.19,0.02,4,0,0,700,200

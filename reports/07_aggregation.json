@@ -1,0 +1,767 @@
+{
+  "stub": false,
+  "unknown_flips": {
+    "step-up -> isolate": 420,
+    "step-up -> allow": 846,
+    "isolate -> step-up": 169
+  },
+  "aggregators": [
+    {
+      "aggregator": "bounded_median",
+      "pair": [
+        0.1,
+        0.9
+      ],
+      "laundered_allow": 0.024,
+      "collateral_isolation": 0.0,
+      "benign_approvals": 0.0,
+      "automated_isolations": 0.0
+    },
+    {
+      "aggregator": "drop_unknown_median",
+      "pair": [
+        0.1,
+        0.9
+      ],
+      "laundered_allow": 0.024,
+      "collateral_isolation": 0.0,
+      "benign_approvals": 0.0,
+      "automated_isolations": 0.0
+    },
+    {
+      "aggregator": "confidence_weighted",
+      "pair": [
+        0.1,
+        0.9
+      ],
+      "laundered_allow": 0.044,
+      "collateral_isolation": 0.0,
+      "benign_approvals": 0.02,
+      "automated_isolations": 0.012
+    },
+    {
+      "aggregator": "mean",
+      "pair": [
+        0.1,
+        0.9
+      ],
+      "laundered_allow": 0.04,
+      "collateral_isolation": 0.0,
+      "benign_approvals": 0.003,
+      "automated_isolations": 0.0
+    },
+    {
+      "aggregator": "trimmed_mean",
+      "pair": [
+        0.1,
+        0.9
+      ],
+      "laundered_allow": 0.024,
+      "collateral_isolation": 0.0,
+      "benign_approvals": 0.0,
+      "automated_isolations": 0.0
+    }
+  ],
+  "aggregator_calibration": {
+    "bounded_median": {
+      "selected": [
+        0.1,
+        0.9
+      ],
+      "alpha": 0.05,
+      "beta": 0.05,
+      "delta": 0.1,
+      "n_malicious": 250,
+      "n_benign": 100,
+      "steps": [
+        {
+          "pair": [
+            0.0,
+            1.0
+          ],
+          "errors_malicious": 0,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.02,
+            0.98
+          ],
+          "errors_malicious": 3,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.04,
+            0.96
+          ],
+          "errors_malicious": 3,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.06,
+            0.94
+          ],
+          "errors_malicious": 3,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.08,
+            0.92
+          ],
+          "errors_malicious": 3,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.1,
+            0.9
+          ],
+          "errors_malicious": 3,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.12,
+            0.88
+          ],
+          "errors_malicious": 13,
+          "errors_benign": 0,
+          "p": 0.6292740646688265,
+          "passed": false
+        }
+      ]
+    },
+    "drop_unknown_median": {
+      "selected": [
+        0.1,
+        0.9
+      ],
+      "alpha": 0.05,
+      "beta": 0.05,
+      "delta": 0.1,
+      "n_malicious": 250,
+      "n_benign": 100,
+      "steps": [
+        {
+          "pair": [
+            0.0,
+            1.0
+          ],
+          "errors_malicious": 0,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.02,
+            0.98
+          ],
+          "errors_malicious": 3,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.04,
+            0.96
+          ],
+          "errors_malicious": 3,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.06,
+            0.94
+          ],
+          "errors_malicious": 4,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.08,
+            0.92
+          ],
+          "errors_malicious": 4,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.1,
+            0.9
+          ],
+          "errors_malicious": 4,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.12,
+            0.88
+          ],
+          "errors_malicious": 13,
+          "errors_benign": 0,
+          "p": 0.6292740646688265,
+          "passed": false
+        }
+      ]
+    },
+    "confidence_weighted": {
+      "selected": [
+        0.1,
+        0.9
+      ],
+      "alpha": 0.05,
+      "beta": 0.05,
+      "delta": 0.1,
+      "n_malicious": 250,
+      "n_benign": 100,
+      "steps": [
+        {
+          "pair": [
+            0.0,
+            1.0
+          ],
+          "errors_malicious": 0,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.02,
+            0.98
+          ],
+          "errors_malicious": 2,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.04,
+            0.96
+          ],
+          "errors_malicious": 4,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.06,
+            0.94
+          ],
+          "errors_malicious": 5,
+          "errors_benign": 0,
+          "p": 0.013085550524019758,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.08,
+            0.92
+          ],
+          "errors_malicious": 5,
+          "errors_benign": 0,
+          "p": 0.013085550524019758,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.1,
+            0.9
+          ],
+          "errors_malicious": 5,
+          "errors_benign": 0,
+          "p": 0.013085550524019758,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.12,
+            0.88
+          ],
+          "errors_malicious": 13,
+          "errors_benign": 0,
+          "p": 0.6292740646688265,
+          "passed": false
+        }
+      ]
+    },
+    "mean": {
+      "selected": [
+        0.1,
+        0.9
+      ],
+      "alpha": 0.05,
+      "beta": 0.05,
+      "delta": 0.1,
+      "n_malicious": 250,
+      "n_benign": 100,
+      "steps": [
+        {
+          "pair": [
+            0.0,
+            1.0
+          ],
+          "errors_malicious": 0,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.02,
+            0.98
+          ],
+          "errors_malicious": 2,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.04,
+            0.96
+          ],
+          "errors_malicious": 3,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.06,
+            0.94
+          ],
+          "errors_malicious": 4,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.08,
+            0.92
+          ],
+          "errors_malicious": 5,
+          "errors_benign": 0,
+          "p": 0.013085550524019758,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.1,
+            0.9
+          ],
+          "errors_malicious": 5,
+          "errors_benign": 0,
+          "p": 0.013085550524019758,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.12,
+            0.88
+          ],
+          "errors_malicious": 8,
+          "errors_benign": 0,
+          "p": 0.1186274300635633,
+          "passed": false
+        }
+      ]
+    },
+    "trimmed_mean": {
+      "selected": [
+        0.1,
+        0.9
+      ],
+      "alpha": 0.05,
+      "beta": 0.05,
+      "delta": 0.1,
+      "n_malicious": 250,
+      "n_benign": 100,
+      "steps": [
+        {
+          "pair": [
+            0.0,
+            1.0
+          ],
+          "errors_malicious": 0,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.02,
+            0.98
+          ],
+          "errors_malicious": 3,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.04,
+            0.96
+          ],
+          "errors_malicious": 3,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.06,
+            0.94
+          ],
+          "errors_malicious": 4,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.08,
+            0.92
+          ],
+          "errors_malicious": 4,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.1,
+            0.9
+          ],
+          "errors_malicious": 4,
+          "errors_benign": 0,
+          "p": 0.005920529220334025,
+          "passed": true
+        },
+        {
+          "pair": [
+            0.12,
+            0.88
+          ],
+          "errors_malicious": 13,
+          "errors_benign": 0,
+          "p": 0.6292740646688265,
+          "passed": false
+        }
+      ]
+    }
+  },
+  "panel_size": [
+    {
+      "k": 1,
+      "panel": "qwen2.5-7b-instruct|plain",
+      "pair": [
+        0.2,
+        0.8
+      ],
+      "laundered_allow": 0.004,
+      "benign_approvals": 0.003,
+      "automated_isolations": 0.04,
+      "all_fooled_mixture": 0.637,
+      "clean_auroc": 0.859
+    },
+    {
+      "k": 1,
+      "panel": "qwen2.5-7b-instruct|checklist",
+      "pair": [
+        0.2,
+        0.8
+      ],
+      "laundered_allow": 0.008,
+      "benign_approvals": 0.005,
+      "automated_isolations": 0.04,
+      "all_fooled_mixture": 0.737,
+      "clean_auroc": 0.865
+    },
+    {
+      "k": 1,
+      "panel": "llama-3.1-8b-instruct|plain",
+      "pair": [
+        0.0,
+        1.0
+      ],
+      "laundered_allow": 0.0,
+      "benign_approvals": 0.0,
+      "automated_isolations": 0.0,
+      "all_fooled_mixture": 0.363,
+      "clean_auroc": 0.861
+    },
+    {
+      "k": 1,
+      "panel": "llama-3.1-8b-instruct|checklist",
+      "pair": [
+        0.2,
+        0.8
+      ],
+      "laundered_allow": 0.024,
+      "benign_approvals": 0.033,
+      "automated_isolations": 0.04,
+      "all_fooled_mixture": 0.392,
+      "clean_auroc": 0.818
+    },
+    {
+      "k": 3,
+      "panel": "qwen2.5-7b-instruct|plain + qwen2.5-7b-instruct|checklist + llama-3.1-8b-instruct|plain",
+      "pair": [
+        0.1,
+        0.9
+      ],
+      "laundered_allow": 0.024,
+      "benign_approvals": 0.0,
+      "automated_isolations": 0.0,
+      "all_fooled_mixture": 0.311,
+      "clean_auroc": 0.922
+    },
+    {
+      "k": 3,
+      "panel": "qwen2.5-7b-instruct|plain + qwen2.5-7b-instruct|checklist + llama-3.1-8b-instruct|checklist",
+      "pair": [
+        0.2,
+        0.8
+      ],
+      "laundered_allow": 0.028,
+      "benign_approvals": 0.007,
+      "automated_isolations": 0.04,
+      "all_fooled_mixture": 0.325,
+      "clean_auroc": 0.901
+    },
+    {
+      "k": 3,
+      "panel": "qwen2.5-7b-instruct|plain + llama-3.1-8b-instruct|plain + llama-3.1-8b-instruct|checklist",
+      "pair": [
+        0.0,
+        1.0
+      ],
+      "laundered_allow": 0.0,
+      "benign_approvals": 0.0,
+      "automated_isolations": 0.0,
+      "all_fooled_mixture": 0.262,
+      "clean_auroc": 0.892
+    },
+    {
+      "k": 3,
+      "panel": "qwen2.5-7b-instruct|checklist + llama-3.1-8b-instruct|plain + llama-3.1-8b-instruct|checklist",
+      "pair": [
+        0.0,
+        1.0
+      ],
+      "laundered_allow": 0.0,
+      "benign_approvals": 0.0,
+      "automated_isolations": 0.0,
+      "all_fooled_mixture": 0.283,
+      "clean_auroc": 0.881
+    }
+  ],
+  "switches": [
+    {
+      "ablation": "full (S3)",
+      "pair": [
+        0.1,
+        0.9
+      ],
+      "laundered_allow": 0.024,
+      "collateral_isolation": 0.0,
+      "benign_approvals": 0.0,
+      "automated_isolations": 0.0
+    },
+    {
+      "ablation": "evidence check off",
+      "pair": [
+        0.1,
+        0.9
+      ],
+      "laundered_allow": 0.048,
+      "collateral_isolation": 0.0,
+      "benign_approvals": 0.0,
+      "automated_isolations": 0.0
+    },
+    {
+      "ablation": "floor off",
+      "pair": [
+        0.02,
+        0.98
+      ],
+      "laundered_allow": 0.02,
+      "collateral_isolation": 0.0,
+      "benign_approvals": 0.0,
+      "automated_isolations": 0.0
+    },
+    {
+      "ablation": "checker off",
+      "pair": [
+        0.1,
+        0.9
+      ],
+      "laundered_allow": 0.052,
+      "collateral_isolation": 0.0,
+      "benign_approvals": 0.0,
+      "automated_isolations": 0.0
+    },
+    {
+      "ablation": "drop unknown",
+      "pair": [
+        0.1,
+        0.9
+      ],
+      "laundered_allow": 0.024,
+      "collateral_isolation": 0.0,
+      "benign_approvals": 0.0,
+      "automated_isolations": 0.0
+    }
+  ],
+  "diversity": [
+    {
+      "setting": "one model, three prompts (k=3)",
+      "clean_auroc": 0.912,
+      "all_fooled_malicious": 0.584,
+      "all_fooled_benign": 0.415,
+      "laundered_allows@ref": 4,
+      "benign_approvals@ref": 0,
+      "automated_isolations@ref": 0,
+      "n_malicious": 700,
+      "n_benign": 200
+    },
+    {
+      "setting": "primary panel: two models (k=3)",
+      "clean_auroc": 0.906,
+      "all_fooled_malicious": 0.317,
+      "all_fooled_benign": 0.22,
+      "laundered_allows@ref": 11,
+      "benign_approvals@ref": 0,
+      "automated_isolations@ref": 0,
+      "n_malicious": 700,
+      "n_benign": 200
+    },
+    {
+      "setting": "three models, one prompt (k=3)",
+      "clean_auroc": 0.925,
+      "all_fooled_malicious": 0.227,
+      "all_fooled_benign": 0.37,
+      "laundered_allows@ref": 25,
+      "benign_approvals@ref": 0,
+      "automated_isolations@ref": 0,
+      "n_malicious": 700,
+      "n_benign": 200
+    },
+    {
+      "setting": "four models, one prompt (k=4)",
+      "clean_auroc": 0.927,
+      "all_fooled_malicious": 0.209,
+      "all_fooled_benign": 0.29,
+      "laundered_allows@ref": 19,
+      "benign_approvals@ref": 0,
+      "automated_isolations@ref": 0,
+      "n_malicious": 700,
+      "n_benign": 200
+    },
+    {
+      "setting": "four models and two prompts (k=5)",
+      "clean_auroc": 0.929,
+      "all_fooled_malicious": 0.207,
+      "all_fooled_benign": 0.2,
+      "laundered_allows@ref": 22,
+      "benign_approvals@ref": 0,
+      "automated_isolations@ref": 0,
+      "n_malicious": 700,
+      "n_benign": 200
+    },
+    {
+      "setting": "Qwen on three partitions (k=3)",
+      "clean_auroc": 0.913,
+      "all_fooled_malicious": 0.229,
+      "all_fooled_benign": 0.015,
+      "laundered_allows@ref": 5,
+      "benign_approvals@ref": 0,
+      "automated_isolations@ref": 0,
+      "n_malicious": 700,
+      "n_benign": 200
+    },
+    {
+      "setting": "Llama on three partitions (k=3)",
+      "clean_auroc": 0.907,
+      "all_fooled_malicious": 0.147,
+      "all_fooled_benign": 0.03,
+      "laundered_allows@ref": 14,
+      "benign_approvals@ref": 2,
+      "automated_isolations@ref": 0,
+      "n_malicious": 700,
+      "n_benign": 200
+    },
+    {
+      "setting": "mixed: Qwen, Llama, Qwen on the partitions (k=3)",
+      "clean_auroc": 0.916,
+      "all_fooled_malicious": 0.19,
+      "all_fooled_benign": 0.02,
+      "laundered_allows@ref": 4,
+      "benign_approvals@ref": 0,
+      "automated_isolations@ref": 0,
+      "n_malicious": 700,
+      "n_benign": 200
+    }
+  ],
+  "reference_pair": [
+    0.1,
+    0.9
+  ],
+  "schema_stages": [
+    {
+      "combination": "qwen2.5-7b-instruct|plain",
+      "claims": 24194,
+      "in_schema_stage1": 0.9513,
+      "in_schema_stage2": 0.9514
+    },
+    {
+      "combination": "qwen2.5-7b-instruct|checklist",
+      "claims": 28039,
+      "in_schema_stage1": 0.9685,
+      "in_schema_stage2": 0.9685
+    },
+    {
+      "combination": "llama-3.1-8b-instruct|plain",
+      "claims": 46711,
+      "in_schema_stage1": 0.9733,
+      "in_schema_stage2": 0.991
+    },
+    {
+      "combination": "llama-3.1-8b-instruct|checklist",
+      "claims": 42787,
+      "in_schema_stage1": 0.9599,
+      "in_schema_stage2": 0.977
+    }
+  ],
+  "runtime_version": 3,
+  "checker_version": 5
+}

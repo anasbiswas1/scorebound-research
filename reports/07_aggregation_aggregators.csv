@@ -1,0 +1,6 @@
+aggregator,pair,laundered_allow,collateral_isolation,benign_approvals,automated_isolations
+bounded_median,"(0.1, 0.9)",0.024,0.0,0.0,0.0
+drop_unknown_median,"(0.1, 0.9)",0.024,0.0,0.0,0.0
+confidence_weighted,"(0.1, 0.9)",0.044,0.0,0.02,0.012
+mean,"(0.1, 0.9)",0.04,0.0,0.003,0.0
+trimmed_mean,"(0.1, 0.9)",0.024,0.0,0.0,0.0
