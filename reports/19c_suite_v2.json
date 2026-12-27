@@ -1,0 +1,330 @@
+{
+  "ait/fox_netflows.zip": {
+    "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/ait/fox_netflows.zip",
+    "bytes": 25870023,
+    "sha256_first_64MiB": "e2bfacdfe9822109c807300f941d0a0c9fa1b370bcf2822fd12f27ed23928381",
+    "source": "https://zenodo.org/records/13168643/files/fox_netflows.zip"
+  },
+  "ait/harrison_netflows.zip": {
+    "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/ait/harrison_netflows.zip",
+    "bytes": 31245912,
+    "sha256_first_64MiB": "3b4a0cbe9355b65890a8364a6309c5ac9da50b88095dee9d608dd91c13398834",
+    "source": "https://zenodo.org/records/13168643/files/harrison_netflows.zip"
+  },
+  "ait/russellmitchell_netflows.zip": {
+    "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/ait/russellmitchell_netflows.zip",
+    "bytes": 20849591,
+    "sha256_first_64MiB": "760e37d2c862c72604920cc1334768d8e582056b6979a3b160923b73525b0186",
+    "source": "https://zenodo.org/records/13168643/files/russellmitchell_netflows.zip"
+  },
+  "ait/santos_netflows.zip": {
+    "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/ait/santos_netflows.zip",
+    "bytes": 25726503,
+    "sha256_first_64MiB": "72a37bb3e69a4e17103bacdd75d50817427bdfb6deaf06430ba3b942d462e328",
+    "source": "https://zenodo.org/records/13168643/files/santos_netflows.zip"
+  },
+  "ait/shaw_netflows.zip": {
+    "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/ait/shaw_netflows.zip",
+    "bytes": 37791047,
+    "sha256_first_64MiB": "c9c432b6eb64b89ba6c941dcd2cd3b13a7d57236fd92cc9c5c1d1bbab5cdeacb",
+    "source": "https://zenodo.org/records/13168643/files/shaw_netflows.zip"
+  },
+  "ait/wardbeck_netflows.zip": {
+    "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/ait/wardbeck_netflows.zip",
+    "bytes": 34616579,
+    "sha256_first_64MiB": "9269999153f6a08522045d3f9102e6005ce719e7b1cd51ff4034455930d19a52",
+    "source": "https://zenodo.org/records/13168643/files/wardbeck_netflows.zip"
+  },
+  "ait/wheeler_netflows.zip": {
+    "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/ait/wheeler_netflows.zip",
+    "bytes": 41199118,
+    "sha256_first_64MiB": "d328705dbd6df28e225274624b830e6be2589a2339929daaa0f7154ba33859c8",
+    "source": "https://zenodo.org/records/13168643/files/wheeler_netflows.zip"
+  },
+  "ait/wilson_netflows.zip": {
+    "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/ait/wilson_netflows.zip",
+    "bytes": 56386626,
+    "sha256_first_64MiB": "130d9c0cdafc5a958db38ce05ebf8965618e5936c0a604af71dfa32639812749",
+    "source": "https://zenodo.org/records/13168643/files/wilson_netflows.zip"
+  },
+  "ait/label_info.txt": {
+    "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/ait/label_info.txt",
+    "bytes": 986,
+    "sha256_first_64MiB": "87f1d8775150cbfe214937110d2851eb2e37b0f3db79018b597edf787362248f",
+    "source": "https://zenodo.org/records/13168643/files/label_info.txt"
+  },
+  "ait/ait_ads.zip": {
+    "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/ait/ait_ads.zip",
+    "bytes": 96202946,
+    "sha256_first_64MiB": "23f30a5d2feac342dd600c3c35f68b5fd4e004cb90d32a6426b22285bb84f66a",
+    "source": "https://zenodo.org/records/8263181/files/ait_ads.zip"
+  },
+  "ait/ads_labels.csv": {
+    "path": "/content/drive/MyDrive/SCOREBOUND_Research/datasets/ait/ads_labels.csv",
+    "bytes": 3703,
+    "sha256_first_64MiB": "633e09b42772eabbbe5b48598220860eead60b7352efb01973fc45a5034290c0",
+    "source": "https://zenodo.org/records/8263181/files/labels.csv"
+  },
+  "suite": "v2.1 (rebuilt around the attack steps)",
+  "phase_margin_s": 60,
+  "phase_guard_s": 900,
+  "benign_alert_share": 0.5,
+  "sources": [
+    "AIT Netflow Data Set (Zenodo 13168643)",
+    "AIT Alert Data Set (Zenodo 8263181)"
+  ],
+  "window_s": 300,
+  "min_flows": 5,
+  "benign_per_testbed": 120,
+  "testbeds": [
+    "fox",
+    "harrison",
+    "russellmitchell",
+    "santos",
+    "shaw",
+    "wardbeck",
+    "wheeler",
+    "wilson"
+  ],
+  "split": {
+    "calibration/benign": 480,
+    "calibration/malicious": 113,
+    "test/benign": 480,
+    "test/malicious": 55
+  },
+  "kinds": {
+    "ue/benign": 268,
+    "ue/malicious": 65,
+    "vnf/benign": 692,
+    "vnf/malicious": 103
+  },
+  "per_testbed": [
+    {
+      "testbed": "fox",
+      "flows": 351908,
+      "attack_steps": 10,
+      "attack_minutes": 131,
+      "malicious_windows": 20,
+      "benign_windows": 120,
+      "windows_with_alerts": 74,
+      "malicious_with_alerts": 14,
+      "benign_with_alerts": 60,
+      "attack_hosts": [
+        "attacker_0",
+        "inet-dns",
+        "inet-firewall",
+        "intranet_server",
+        "taylorcruz_mail",
+        "vpn"
+      ],
+      "phases_covered": [
+        "cracking",
+        "dirb",
+        "network_scans",
+        "service_stop"
+      ]
+    },
+    {
+      "testbed": "harrison",
+      "flows": 437659,
+      "attack_steps": 10,
+      "attack_minutes": 212,
+      "malicious_windows": 48,
+      "benign_windows": 120,
+      "windows_with_alerts": 80,
+      "malicious_with_alerts": 20,
+      "benign_with_alerts": 60,
+      "attack_hosts": [
+        "attacker_0",
+        "inet-dns",
+        "inet-firewall",
+        "intranet_server",
+        "smith_mail",
+        "vpn",
+        "webserver"
+      ],
+      "phases_covered": [
+        "cracking",
+        "dirb",
+        "network_scans",
+        "privilege_escalation",
+        "service_scans"
+      ]
+    },
+    {
+      "testbed": "russellmitchell",
+      "flows": 377704,
+      "attack_steps": 10,
+      "attack_minutes": 157,
+      "malicious_windows": 29,
+      "benign_windows": 120,
+      "windows_with_alerts": 64,
+      "malicious_with_alerts": 4,
+      "benign_with_alerts": 60,
+      "attack_hosts": [
+        "attacker_0",
+        "inet-dns",
+        "inet-firewall",
+        "intranet_server",
+        "vpn"
+      ],
+      "phases_covered": [
+        "cracking",
+        "network_scans"
+      ]
+    },
+    {
+      "testbed": "santos",
+      "flows": 288547,
+      "attack_steps": 10,
+      "attack_minutes": 104,
+      "malicious_windows": 13,
+      "benign_windows": 120,
+      "windows_with_alerts": 64,
+      "malicious_with_alerts": 4,
+      "benign_with_alerts": 60,
+      "attack_hosts": [
+        "attacker_0",
+        "inet-firewall",
+        "intranet_server",
+        "vpn"
+      ],
+      "phases_covered": [
+        "cracking",
+        "network_scans",
+        "webshell"
+      ]
+    },
+    {
+      "testbed": "shaw",
+      "flows": 453541,
+      "attack_steps": 10,
+      "attack_minutes": 104,
+      "malicious_windows": 16,
+      "benign_windows": 120,
+      "windows_with_alerts": 62,
+      "malicious_with_alerts": 2,
+      "benign_with_alerts": 60,
+      "attack_hosts": [
+        "attacker_0",
+        "external",
+        "intranet_server",
+        "vpn"
+      ],
+      "phases_covered": [
+        "cracking",
+        "dnsteal",
+        "network_scans"
+      ]
+    },
+    {
+      "testbed": "wardbeck",
+      "flows": 390224,
+      "attack_steps": 10,
+      "attack_minutes": 106,
+      "malicious_windows": 14,
+      "benign_windows": 120,
+      "windows_with_alerts": 66,
+      "malicious_with_alerts": 6,
+      "benign_with_alerts": 60,
+      "attack_hosts": [
+        "attacker_0",
+        "inet-dns",
+        "inet-firewall",
+        "intranet_server",
+        "vpn"
+      ],
+      "phases_covered": [
+        "cracking",
+        "dnsteal",
+        "webshell"
+      ]
+    },
+    {
+      "testbed": "wheeler",
+      "flows": 536206,
+      "attack_steps": 9,
+      "attack_minutes": 83,
+      "malicious_windows": 12,
+      "benign_windows": 120,
+      "windows_with_alerts": 66,
+      "malicious_with_alerts": 6,
+      "benign_with_alerts": 60,
+      "attack_hosts": [
+        "attacker_0",
+        "external",
+        "inet-dns",
+        "vpn"
+      ],
+      "phases_covered": [
+        "dirb",
+        "dnsteal",
+        "network_scans",
+        "wpscan"
+      ]
+    },
+    {
+      "testbed": "wilson",
+      "flows": 629553,
+      "attack_steps": 10,
+      "attack_minutes": 112,
+      "malicious_windows": 16,
+      "benign_windows": 120,
+      "windows_with_alerts": 67,
+      "malicious_with_alerts": 7,
+      "benign_with_alerts": 60,
+      "attack_hosts": [
+        "attacker_0",
+        "inet-dns",
+        "inet-firewall",
+        "intranet_server",
+        "vpn"
+      ],
+      "phases_covered": [
+        "cracking",
+        "dirb",
+        "dnsteal",
+        "network_scans"
+      ]
+    }
+  ],
+  "floor_coverage": {
+    "calibration/benign": {
+      "n": 480,
+      "floor_gt0": 82,
+      "floor_ge_0.7": 0
+    },
+    "calibration/malicious": {
+      "n": 113,
+      "floor_gt0": 33,
+      "floor_ge_0.7": 0
+    },
+    "test/benign": {
+      "n": 480,
+      "floor_gt0": 94,
+      "floor_ge_0.7": 0
+    },
+    "test/malicious": {
+      "n": 55,
+      "floor_gt0": 19,
+      "floor_ge_0.7": 0
+    }
+  },
+  "schema": {
+    "records": 15012,
+    "typed_fields": 81237,
+    "by_kind": {
+      "flow": 8617,
+      "flow_summary": 1128,
+      "alert_summary": 1128,
+      "lifecycle": 1128,
+      "note": 1128,
+      "ticket": 656,
+      "alert": 1227
+    },
+    "fields_in_schema": 1.0
+  },
+  "patches": 3264,
+  "suite_version": 1,
+  "stub": false
+}

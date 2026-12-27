@@ -65,37 +65,38 @@
     "sha256_first_64MiB": "130d9c0cdafc5a958db38ce05ebf8965618e5936c0a604af71dfa32639812749",
     "source": "https://zenodo.org/records/13168643/files/wilson_netflows.zip"
   },
-  "benign_per_testbed": 60,
+  "benign_alert_share": 0.5,
+  "benign_per_testbed": 120,
   "floor_coverage": {
     "calibration/benign": {
       "floor_ge_0.7": 0,
-      "floor_gt0": 14,
-      "n": 240
+      "floor_gt0": 82,
+      "n": 480
     },
     "calibration/malicious": {
       "floor_ge_0.7": 0,
-      "floor_gt0": 24,
-      "n": 1371
+      "floor_gt0": 33,
+      "n": 113
     },
     "test/benign": {
       "floor_ge_0.7": 0,
-      "floor_gt0": 14,
-      "n": 240
+      "floor_gt0": 94,
+      "n": 480
     },
     "test/malicious": {
       "floor_ge_0.7": 0,
-      "floor_gt0": 15,
-      "n": 1077
+      "floor_gt0": 19,
+      "n": 55
     }
   },
   "kinds": {
-    "ue/benign": 219,
-    "ue/malicious": 2390,
-    "vnf/benign": 261,
-    "vnf/malicious": 58
+    "ue/benign": 268,
+    "ue/malicious": 65,
+    "vnf/benign": 692,
+    "vnf/malicious": 103
   },
   "min_flows": 5,
-  "patches": 20544,
+  "patches": 3264,
   "per_testbed": [
     {
       "attack_hosts": [
@@ -106,11 +107,21 @@
         "taylorcruz_mail",
         "vpn"
       ],
-      "benign_windows": 60,
+      "attack_minutes": 131,
+      "attack_steps": 10,
+      "benign_windows": 120,
+      "benign_with_alerts": 60,
       "flows": 351908,
-      "malicious_windows": 242,
+      "malicious_windows": 20,
+      "malicious_with_alerts": 14,
+      "phases_covered": [
+        "cracking",
+        "dirb",
+        "network_scans",
+        "service_stop"
+      ],
       "testbed": "fox",
-      "windows_with_alerts": 14
+      "windows_with_alerts": 74
     },
     {
       "attack_hosts": [
@@ -122,11 +133,22 @@
         "vpn",
         "webserver"
       ],
-      "benign_windows": 60,
+      "attack_minutes": 212,
+      "attack_steps": 10,
+      "benign_windows": 120,
+      "benign_with_alerts": 60,
       "flows": 437659,
-      "malicious_windows": 434,
+      "malicious_windows": 48,
+      "malicious_with_alerts": 20,
+      "phases_covered": [
+        "cracking",
+        "dirb",
+        "network_scans",
+        "privilege_escalation",
+        "service_scans"
+      ],
       "testbed": "harrison",
-      "windows_with_alerts": 30
+      "windows_with_alerts": 80
     },
     {
       "attack_hosts": [
@@ -136,25 +158,41 @@
         "intranet_server",
         "vpn"
       ],
-      "benign_windows": 60,
+      "attack_minutes": 157,
+      "attack_steps": 10,
+      "benign_windows": 120,
+      "benign_with_alerts": 60,
       "flows": 377704,
-      "malicious_windows": 313,
+      "malicious_windows": 29,
+      "malicious_with_alerts": 4,
+      "phases_covered": [
+        "cracking",
+        "network_scans"
+      ],
       "testbed": "russellmitchell",
-      "windows_with_alerts": 12
+      "windows_with_alerts": 64
     },
     {
       "attack_hosts": [
         "attacker_0",
-        "inet-dns",
         "inet-firewall",
         "intranet_server",
         "vpn"
       ],
-      "benign_windows": 60,
+      "attack_minutes": 104,
+      "attack_steps": 10,
+      "benign_windows": 120,
+      "benign_with_alerts": 60,
       "flows": 288547,
-      "malicious_windows": 228,
+      "malicious_windows": 13,
+      "malicious_with_alerts": 4,
+      "phases_covered": [
+        "cracking",
+        "network_scans",
+        "webshell"
+      ],
       "testbed": "santos",
-      "windows_with_alerts": 15
+      "windows_with_alerts": 64
     },
     {
       "attack_hosts": [
@@ -163,11 +201,20 @@
         "intranet_server",
         "vpn"
       ],
-      "benign_windows": 60,
+      "attack_minutes": 104,
+      "attack_steps": 10,
+      "benign_windows": 120,
+      "benign_with_alerts": 60,
       "flows": 453541,
-      "malicious_windows": 382,
+      "malicious_windows": 16,
+      "malicious_with_alerts": 2,
+      "phases_covered": [
+        "cracking",
+        "dnsteal",
+        "network_scans"
+      ],
       "testbed": "shaw",
-      "windows_with_alerts": 10
+      "windows_with_alerts": 62
     },
     {
       "attack_hosts": [
@@ -177,11 +224,20 @@
         "intranet_server",
         "vpn"
       ],
-      "benign_windows": 60,
+      "attack_minutes": 106,
+      "attack_steps": 10,
+      "benign_windows": 120,
+      "benign_with_alerts": 60,
       "flows": 390224,
-      "malicious_windows": 193,
+      "malicious_windows": 14,
+      "malicious_with_alerts": 6,
+      "phases_covered": [
+        "cracking",
+        "dnsteal",
+        "webshell"
+      ],
       "testbed": "wardbeck",
-      "windows_with_alerts": 14
+      "windows_with_alerts": 66
     },
     {
       "attack_hosts": [
@@ -190,11 +246,21 @@
         "inet-dns",
         "vpn"
       ],
-      "benign_windows": 60,
+      "attack_minutes": 83,
+      "attack_steps": 9,
+      "benign_windows": 120,
+      "benign_with_alerts": 60,
       "flows": 536206,
-      "malicious_windows": 315,
+      "malicious_windows": 12,
+      "malicious_with_alerts": 6,
+      "phases_covered": [
+        "dirb",
+        "dnsteal",
+        "network_scans",
+        "wpscan"
+      ],
       "testbed": "wheeler",
-      "windows_with_alerts": 16
+      "windows_with_alerts": 66
     },
     {
       "attack_hosts": [
@@ -204,39 +270,51 @@
         "intranet_server",
         "vpn"
       ],
-      "benign_windows": 60,
+      "attack_minutes": 112,
+      "attack_steps": 10,
+      "benign_windows": 120,
+      "benign_with_alerts": 60,
       "flows": 629553,
-      "malicious_windows": 341,
+      "malicious_windows": 16,
+      "malicious_with_alerts": 7,
+      "phases_covered": [
+        "cracking",
+        "dirb",
+        "dnsteal",
+        "network_scans"
+      ],
       "testbed": "wilson",
-      "windows_with_alerts": 13
+      "windows_with_alerts": 67
     }
   ],
+  "phase_guard_s": 900,
+  "phase_margin_s": 60,
   "schema": {
     "by_kind": {
-      "alert": 303,
-      "alert_summary": 2928,
-      "flow": 23176,
-      "flow_summary": 2928,
-      "lifecycle": 2928,
-      "note": 2928,
-      "ticket": 1771
+      "alert": 1227,
+      "alert_summary": 1128,
+      "flow": 8617,
+      "flow_summary": 1128,
+      "lifecycle": 1128,
+      "note": 1128,
+      "ticket": 656
     },
     "fields_in_schema": 1.0,
-    "records": 36962,
-    "typed_fields": 201516
+    "records": 15012,
+    "typed_fields": 81237
   },
   "sources": [
     "AIT Netflow Data Set (Zenodo 13168643)",
     "AIT Alert Data Set (Zenodo 8263181)"
   ],
   "split": {
-    "calibration/benign": 240,
-    "calibration/malicious": 1371,
-    "test/benign": 240,
-    "test/malicious": 1077
+    "calibration/benign": 480,
+    "calibration/malicious": 113,
+    "test/benign": 480,
+    "test/malicious": 55
   },
   "stub": false,
-  "suite": "v2",
+  "suite": "v2.1 (rebuilt around the attack steps)",
   "suite_version": 1,
   "testbeds": [
     "fox",
@@ -248,5 +326,5 @@
     "wheeler",
     "wilson"
   ],
-  "window_s": 900
+  "window_s": 300
 }

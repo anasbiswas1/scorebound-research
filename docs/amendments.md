@@ -384,3 +384,42 @@ that writes `reports/16_pairs.json`: for every replayable arm and every level of
 the per-family target rates on the locked test split at the arm's selected mixture pair. Nothing is recorded or
 re-tuned; the numbers were first computed in the same way from a clean clone of commit 88e604f and the committed
 report must reproduce them.
+
+## Amendment 17 (after notebook 19, 27 December 2026): suite v2 as built does not qualify; diagnosis before a rebuild
+
+Notebook 19 ran to its end (2,928 windows, 70,395 assessor calls, the transfer stage, the figures), and the result is
+that suite v2 as built cannot carry the certificate chain: the primary panel's clean AUROC on it is 0.32, the published
+fusion rule allows 98 in 100 malicious windows when their records are clean, ScoreBound at its suite v1 pair allows
+29 in 100 clean malicious windows, and a fresh calibration selects (0, 1) for every model-based arm. The cause is the
+suite's own construction, not the engine. The malicious label was "any attack-step flow in the window"; the attacker's
+VPN session persists for days with keep-alive flows carrying attack labels, so 2,390 of the 2,448 malicious windows
+are quiet windows of the attacker host with eight flows and no alert, and the alerts of the real attack steps attach
+to the addresses the servers see (the firewall and the VPN), not to the attacker host: 14 of 302 fox windows carry any
+alert, and the floor fires on 1.4 in 100 malicious windows. Nothing in the manuscript uses suite v2 until it is rebuilt.
+Notebook 19b (CPU) measures on the raw data what the rebuild must get right: the client identities of the attack-step
+flows inside and outside the attack phases of the alert data set's labels.csv, the source addresses the alerts name in
+each phase, the alignment of the flow and alert clocks, and the size and alert coverage of a suite restricted to the
+attack phases with identities as the servers see them. The rebuild follows the diagnosis; its design is written here
+before it runs.
+
+## Amendment 18 (before notebook 19c, 27 December 2026): the suite v2 rebuild, designed from the diagnosis
+
+Notebook 19b (`reports/19b_diagnostic.json`) measured on the raw AIT data what the first build got wrong. Per testbed,
+the attack steps of the alert data set's labels.csv cover 83 to 212 minutes; the attack-step flows inside them belong
+to a handful of identities (the VPN gateway, the firewall, the external attacker address and, for the exfiltration, the
+DNS server), and the alerts of the attack steps name the VPN gateway and the firewall, not the external attacker: in
+fox, 245,193 alerts name the VPN address during the directory scan and 45 name the attacker. The flow and alert
+clocks agree (best offset 0 for the firewall, mail and web identities; the −15 to −30 minutes found for the VPN
+identity is the scan burst, not a clock). Of the 95 fifteen-minute identity windows inside the attack steps, 46 carry
+alerts. The attack-labelled flows outside the steps are the exfiltration tool running for days and the attacker's
+idle VPN session, which no record carries evidence of.
+
+The rebuild (notebook 19c, `src/suite/ait.py`): an entity is one client identity over one 5-minute window with at
+least five flows; a window is malicious when it lies inside an attack step (60 s margin) and holds an attack-step
+flow; attack-labelled flows outside every step make no entity; benign windows keep 15 minutes from every step, 120
+per testbed, spread over the identities, up to half of them from windows that carry alerts. The split unit stays the
+testbed, four and four. Fixed before the run: Stage 4 stops before any recording unless the calibration testbeds hold
+at least 60 malicious windows and at least 30 in 100 malicious windows carry alerts. The windows of one testbed come
+from one attack session, so the suite v2 certificate is reported with that dependence stated and at the 10 in 100
+level unless the counts support 5 in 100. The attestation store now continues in numbered shards above 45 MB
+(`records/attestations/NAME.partN.jsonl`, `src/assessor.py`), so a committed store file never reaches the 50 MB limit.

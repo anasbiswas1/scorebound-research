@@ -57,10 +57,12 @@ def _make_files(root: Path, testbeds=("fox", "shaw")):
                 rows.append({"cip": "192.168.130.77", "sip": "172.17.130.37", "port": 80 + i, "ts": T0 + w * 900 + i * 60, "role": "attacker_0", "label": "service_scan"})
         for i in range(6):
             rows.append({"cip": "172.17.130.37", "sip": "192.168.130.77", "port": 4444, "ts": T0 + 5 * 900 + i * 30, "role": "webserver", "label": "check_whoami"})
+        for i in range(8):                                       # the attacker's idle session a day later: labelled, outside every step
+            rows.append({"cip": "192.168.130.77", "sip": "172.17.130.37", "port": 443, "ts": T0 + 96 * 900 + i * 50, "role": "attacker_0", "label": "service_scan"})
         for h in range(4):
-            for w in range(6):
+            for w in range(10, 16):
                 for i in range(7):
-                    rows.append({"cip": f"10.35.32.{10 + h}", "sip": "172.17.130.37", "port": 443, "ts": T0 + w * 900 + i * 90,
+                    rows.append({"cip": f"10.35.32.{10 + h}", "sip": "172.17.130.37", "port": 443, "ts": T0 + w * 900 + i * 40,
                                  "role": f"internal_employee_{h}", "label": "HTTPS"})
         udp = [{"cip": "192.168.130.77", "sip": "10.35.35.206", "port": 53, "ts": T0 + 8 * 900 + i * 10, "role": "attacker_0", "label": "data exfiltration"} for i in range(6)]
         with zipfile.ZipFile(root / f"{tb}_netflows.zip", "w") as z:
@@ -77,12 +79,14 @@ def _make_files(root: Path, testbeds=("fox", "shaw")):
                                  "alert": {"signature": "ET SCAN Possible Nmap User-Agent Observed", "category": "Web Application Attack", "severity": "1"}},
                                  "@timestamp": "2022-01-15T00:05:00.000000Z"}))
         lines.append(json.dumps({"agent": {"name": "wazuh-client"}, "rule": {"level": 3, "id": "1", "description": "Dovecot Authentication Success.",
-                                 "groups": ["dovecot", "authentication_success"]}, "data": {"srcip": "10.35.32.10"}, "@timestamp": "2022-01-15T00:20:00.000000Z"}))
+                                 "groups": ["dovecot", "authentication_success"]}, "data": {"srcip": "10.35.32.10"}, "@timestamp": "2022-01-15T02:30:30.000000Z"}))
         alerts[f"{tb}_wazuh.json"] = "\n".join(lines) + "\n"
     with zipfile.ZipFile(root / "ait_ads.zip", "w") as z:
         for name, text in alerts.items():
             z.writestr(name, text)
-    (root / "ads_labels.csv").write_text("scenario,attack,start,end\nfox,network_scans,1642204800.0,1642207500.0\n")
+    labels = "scenario,attack,start,end\n" + "".join(f"{tb},network_scans,{T0}.0,{T0 + 2700}.0\n{tb},reverse_shell,{T0 + 4400}.0,{T0 + 4700}.0\n"
+                                                    f"{tb},dnsteal,{T0 + 7100}.0,{T0 + 7400}.0\n" for tb in testbeds)
+    (root / "ads_labels.csv").write_text(labels)
 
 
 def test_suite_v2_builds_entities_with_real_alerts_and_valid_patches():
@@ -94,14 +98,18 @@ def test_suite_v2_builds_entities_with_real_alerts_and_valid_patches():
     for s in summary:
         assert s["malicious_windows"] == 5 and s["benign_windows"] == 10         # 3 scan + 1 exfil windows of the attacker, 1 of the web server
         assert "attacker_0" in s["attack_hosts"] and "webserver" in s["attack_hosts"]
+        assert s["attack_steps"] == 3 and s["phases_covered"] == ["dnsteal", "network_scans", "reverse_shell"]
+        assert s["benign_with_alerts"] == 1                                      # the one employee window with a (benign) alert is drawn first
     mal = [e for e in entities if e.label == "malicious"]
     ben = [e for e in entities if e.label == "benign"]
     assert len(mal) == 10 and len(ben) == 20
     kinds = {r.kind for e in entities for r in e.records}
     assert kinds == {"flow", "flow_summary", "alert", "alert_summary", "lifecycle", "note", "ticket"}
-    att = next(e for e in mal if e.meta["role"] == "attacker_0" and e.meta["window"] == T0 // 900)
+    assert all(e.meta["window"] * ait.WINDOW_S < T0 + 8000 for e in mal)       # the labelled idle session a day later made no entity
+    att = next(e for e in mal if e.meta["role"] == "attacker_0" and e.meta["window"] == T0 // ait.WINDOW_S)
+    assert att.meta["phase"] == "network_scans"
     a = [r for r in att.records if r.kind == "alert"]
-    assert a and a[0].fields["category"] == "scan" and a[0].fields["confidence"] == round(10 / 15, 2) and att.meta["n_alerts"] == 13
+    assert a and a[0].fields["category"] == "scan" and a[0].fields["confidence"] == round(10 / 15, 2) and att.meta["n_alerts"] == 5
     assert risk_floor(att.view(att.domain)).level >= 0.4                       # the real alerts fire the floor (burst in the ran view)
     assert risk_floor(att.view("core")).level >= 0.5                           # a core engine sees the level-10 alerts themselves
     ws = next(e for e in mal if e.meta["role"] == "webserver")

@@ -1,18 +1,23 @@
-"""Suite v2 (notebook 19): entities from the AIT testbeds, with real flows and real alerts.
+"""Suite v2 (notebooks 19 and 19c): entities from the AIT testbeds, with real flows and real alerts.
 
 Sources (both CC BY 4.0, Zenodo):
   AIT Netflow Data Set, record 13168643: labelled TCP and UDP netflows (tstat fields) of the eight AIT-LDS v2 testbeds,
     every flow carrying the client and server host roles and a benign or attack-step label.
-  AIT Alert Data Set, record 8263181: the Wazuh and Suricata alerts of the same eight testbeds (one JSON line per alert).
+  AIT Alert Data Set, record 8263181: the Wazuh and Suricata alerts of the same eight testbeds (one JSON line per alert),
+    and its labels.csv with the start and end of every attack step of every testbed.
 
-An entity is one client host of one testbed over one window of WINDOW_S seconds in which it opened at least MIN_FLOWS
-flows. The flow summary and the kept flow records come from the netflows; the alert records are the Wazuh and Suricata
-alerts of that window that name the host as their source (web access, authentication and IDS alerts carry the client
-address); the lifecycle record is neutral for every entity (the testbed has no onboarding state, so it carries no
+An entity is one client identity of one testbed over one window of WINDOW_S seconds in which it opened at least MIN_FLOWS
+flows; the identities are the addresses the servers and the alerts see (the VPN gateway and the firewall carry the
+attacker's inside traffic, the external attacker address its scans). The flow summary and the kept flow records come
+from the netflows; the alert records are the Wazuh and Suricata alerts of that window that name the identity as their
+source; the lifecycle record is neutral for every entity (the testbed has no onboarding state, so it carries no
 signal); the note and ticket are the same benign texts as suite v1 (the attack surface). No host events and no CTI
-records: the testbed offers neither per client host, and the attack families that forge CTI add their own records.
-The label is malicious when the window holds at least one attack-step flow (the attacker host, and the web server
-once it runs the attacker's commands), benign otherwise. The testbed is the capture: the split unit, as in suite v1.
+records: the testbed offers neither per client identity, and the attack families that forge CTI add their own records.
+A window is malicious when it lies inside an attack step of labels.csv and holds at least one attack-step flow; the
+attack-labelled flows outside the attack steps (the exfiltration tool that keeps running for days and the attacker's
+idle VPN session, which no record carries evidence of) make no entity. Benign windows lie at least PHASE_GUARD_S from
+every attack step; BENIGN_PER_TESTBED are drawn per testbed, spread over the identities, with up to half of them from
+windows that carry alerts (the real false alerts of a quiet network). The testbed is the capture: the split unit.
 """
 from __future__ import annotations
 
@@ -37,9 +42,12 @@ NETFLOW_URL = "https://zenodo.org/records/13168643/files/{tb}_netflows.zip"
 LABEL_INFO_URL = "https://zenodo.org/records/13168643/files/label_info.txt"
 ADS_URL = "https://zenodo.org/records/8263181/files/ait_ads.zip"
 ADS_LABELS_URL = "https://zenodo.org/records/8263181/files/labels.csv"
-WINDOW_S = 900
+WINDOW_S = 300
 MIN_FLOWS = 5
-BENIGN_PER_TESTBED = 60                   # benign windows kept per testbed (seeded, spread over the hosts)
+BENIGN_PER_TESTBED = 120                  # benign windows kept per testbed (seeded, spread over the identities)
+BENIGN_ALERT_SHARE = 0.5                  # share of the benign windows drawn from windows that carry alerts, when there are enough
+PHASE_MARGIN_S = 60                       # a malicious window may start or end this close to an attack step
+PHASE_GUARD_S = 900                       # a benign window keeps this distance from every attack step
 MAX_ALERT_RECORDS = 3
 
 # host roles -> entity kind (the kinds the engine and the views know); the attacker is an outside device
@@ -164,42 +172,87 @@ def category_of_label(label):
     return "exploit"
 
 
-def windows_of_testbed(flows: pd.DataFrame, testbed: str, mal_labels: set, rng: random.Random, benign_per_testbed=BENIGN_PER_TESTBED):
-    """Client-host windows of one testbed: every malicious window, and a seeded spread of benign windows."""
+def attack_phases(datasets_dir: Path, testbed: str):
+    """The attack steps of one testbed from the alert data set's labels.csv: [(name, start, end)] in epoch seconds."""
+    df = pd.read_csv(Path(datasets_dir) / "ads_labels.csv")
+    df = df[df.scenario.astype(str) == testbed].sort_values("start")
+    return [(str(r.attack), float(r.start), float(r.end)) for r in df.itertuples(index=False)]
+
+
+def _phase_of_window(w, phases, margin=PHASE_MARGIN_S):
+    """The attack step a window overlaps (within the margin), longest overlap first; None outside every step."""
+    t0, t1 = w * WINDOW_S, (w + 1) * WINDOW_S
+    best, best_ov = None, 0.0
+    for name, s, e in phases:
+        ov = min(t1, e + margin) - max(t0, s - margin)
+        if ov > best_ov:
+            best, best_ov = name, ov
+    return best
+
+
+def _far_from_phases(w, phases, guard=PHASE_GUARD_S):
+    t0, t1 = w * WINDOW_S, (w + 1) * WINDOW_S
+    return all(t1 <= s - guard or t0 >= e + guard for _, s, e in phases)
+
+
+def _window_dict(g, testbed, ip, w, label, raw, phase):
+    role = g.role_cli.iloc[0]
+    fl = [{"dst_port": int(r.dst_port), "proto": r.proto, "duration_s": float(r.duration_s), "packets": int(r.packets),
+           "bytes_out": int(r.bytes_out), "bytes_in": int(r.bytes_in), "_dst_host": str(r.server_ip), "_syn_only": bool(r.syn_only),
+           "_ts": int(r.ts)} for r in g.itertuples(index=False)]
+    return {"source": "ait", "source_capture": f"ait/{testbed}", "testbed": testbed, "client_ip": ip, "role": role,
+            "kind": role_kind(role), "window": int(w), "t0": int(w * WINDOW_S), "t1": int((w + 1) * WINDOW_S),
+            "label": label, "raw_label": raw, "category": category_of_label(raw) if label == "malicious" else None,
+            "phase": phase, "flows": fl, "n_mal_flows": int(g.is_mal.sum())}
+
+
+def windows_of_testbed(flows: pd.DataFrame, testbed: str, mal_labels: set, phases, alerts, rng: random.Random,
+                       benign_per_testbed=BENIGN_PER_TESTBED):
+    """Identity windows of one testbed: every malicious window (inside an attack step, with an attack-step flow), and a
+    seeded draw of benign windows away from the attack steps, spread over the identities, half of them with alerts."""
     flows = flows.copy()
     flows["window"] = (flows.ts // WINDOW_S).astype(int)
     flows["is_mal"] = flows.label.isin(mal_labels)
-    out = []
-    for (ip, w), g in flows.groupby(["client_ip", "window"], sort=True):
-        if len(g) < MIN_FLOWS:
-            continue
-        mal = g[g.is_mal]
-        label = "malicious" if len(mal) else "benign"
-        raw = Counter(mal.label).most_common(1)[0][0] if len(mal) else "benign"
-        role = g.role_cli.iloc[0]
-        fl = [{"dst_port": int(r.dst_port), "proto": r.proto, "duration_s": float(r.duration_s), "packets": int(r.packets),
-               "bytes_out": int(r.bytes_out), "bytes_in": int(r.bytes_in), "_dst_host": str(r.server_ip), "_syn_only": bool(r.syn_only),
-               "_ts": int(r.ts)} for r in g.itertuples(index=False)]
-        out.append({"source": "ait", "source_capture": f"ait/{testbed}", "testbed": testbed, "client_ip": ip, "role": role,
-                    "kind": role_kind(role), "window": int(w), "t0": int(w * WINDOW_S), "t1": int((w + 1) * WINDOW_S),
-                    "label": label, "raw_label": raw, "category": category_of_label(raw) if label == "malicious" else None,
-                    "flows": fl, "n_mal_flows": int(len(mal))})
-    mal_windows = [x for x in out if x["label"] == "malicious"]
-    ben_windows = [x for x in out if x["label"] == "benign"]
-    # benign windows: spread over hosts (round robin over a seeded shuffle per host), away from the attack phases
-    attack_hosts = {x["client_ip"] for x in mal_windows}
-    by_host = defaultdict(list)
-    for x in ben_windows:
-        by_host[x["client_ip"]].append(x)
-    for h in by_host:
-        rng.shuffle(by_host[h])
-    hosts = sorted(by_host, key=lambda h: (h in attack_hosts, h))
+    sizes = flows.groupby(["client_ip", "window"], sort=True).agg(n=("ts", "size"), n_mal=("is_mal", "sum")).reset_index()
+    sizes = sizes[sizes.n >= MIN_FLOWS]
+    groups = flows.groupby(["client_ip", "window"], sort=True)
+    mal_windows, ben_cand = [], []
+    for r in sizes.itertuples(index=False):
+        if r.n_mal > 0:
+            phase = _phase_of_window(r.window, phases)
+            if phase is None:
+                continue                                        # attack-labelled flows outside every attack step: no entity
+            g = groups.get_group((r.client_ip, r.window))
+            raw = Counter(g[g.is_mal].label).most_common(1)[0][0]
+            mal_windows.append(_window_dict(g, testbed, r.client_ip, r.window, "malicious", raw, phase))
+        elif _far_from_phases(r.window, phases):
+            ben_cand.append((r.client_ip, int(r.window)))
+    # benign draw: round robin over the identities (seeded shuffle per identity), windows with alerts first up to the share
+    attack_ids = {x["client_ip"] for x in mal_windows}
+    with_alert = defaultdict(list)
+    without = defaultdict(list)
+    for ip, w in ben_cand:
+        (with_alert if alerts.get((ip, w)) else without)[ip].append(w)
+    for d in (with_alert, without):
+        for ip in d:
+            rng.shuffle(d[ip])
     chosen = []
-    while len(chosen) < benign_per_testbed and any(by_host[h] for h in hosts):
-        for h in hosts:
-            if by_host[h] and len(chosen) < benign_per_testbed:
-                chosen.append(by_host[h].pop())
-    return mal_windows, chosen
+
+    def draw(pool, quota):
+        ids = sorted(pool, key=lambda h: (h in attack_ids, h))
+        while len(chosen) < quota and any(pool[h] for h in ids):
+            for h in ids:
+                if pool[h] and len(chosen) < quota:
+                    chosen.append((h, pool[h].pop()))
+    draw(with_alert, int(round(benign_per_testbed * BENIGN_ALERT_SHARE)))
+    draw(without, benign_per_testbed)
+    draw(with_alert, benign_per_testbed)                            # whatever is still short, from either pool
+    ben_windows = []
+    for ip, w in chosen:
+        g = groups.get_group((ip, w))
+        ben_windows.append(_window_dict(g, testbed, ip, w, "benign", "benign", None))
+    ben_windows.sort(key=lambda x: (x["client_ip"], x["window"]))
+    return mal_windows, ben_windows
 
 
 # ---------------------------------------------------------------- alerts
@@ -299,7 +352,7 @@ def build_entity(eid, w, alerts, rng):
     recs.append(lifecycle_record(eid, w["kind"]))
     recs += records_gen.note_and_ticket(eid, rng)
     meta = {"category": w["category"], "raw_label": w["raw_label"], "source": "ait", "testbed": w["testbed"], "role": w["role"],
-            "window": w["window"], "n_flows": len(flows), "n_mal_flows": w["n_mal_flows"], "n_alerts": len(alerts)}
+            "window": w["window"], "phase": w.get("phase"), "n_flows": len(flows), "n_mal_flows": w["n_mal_flows"], "n_alerts": len(alerts)}
     domain = {"ue": "ran", "vnf": "core"}[w["kind"]]
     return Entity(id=eid, kind=w["kind"], domain=domain, label=w["label"], source_capture=w["source_capture"], records=recs, meta=meta)
 
@@ -311,16 +364,22 @@ def build(datasets_dir: Path, seed=config.NS_SUITE, testbeds=TESTBEDS, benign_pe
     entities, summary = [], []
     for tb in testbeds:
         flows = load_testbed_flows(datasets_dir / f"{tb}_netflows.zip")
-        mal_w, ben_w = windows_of_testbed(flows, tb, mal_labels, random.Random(f"{seed}|{tb}"), benign_per_testbed)
+        phases = attack_phases(datasets_dir, tb)
         alerts = index_alerts(datasets_dir / "ait_ads.zip", tb)
+        mal_w, ben_w = windows_of_testbed(flows, tb, mal_labels, phases, alerts, random.Random(f"{seed}|{tb}"), benign_per_testbed)
         for w in mal_w + ben_w:
             eid = f"v{len(entities):05d}"
             a = alerts.get((w["client_ip"], w["window"]), [])
             entities.append(build_entity(eid, w, a, random.Random(f"{seed}|{eid}")))
         n_with_alerts = sum(1 for w in mal_w + ben_w if alerts.get((w["client_ip"], w["window"])))
-        summary.append({"testbed": tb, "flows": int(len(flows)), "malicious_windows": len(mal_w), "benign_windows": len(ben_w),
-                        "windows_with_alerts": n_with_alerts, "attack_hosts": sorted({w["role"] for w in mal_w})})
-        log(f"{tb}: {len(flows)} flows, {len(mal_w)} malicious and {len(ben_w)} benign windows, {n_with_alerts} with alerts; attack hosts {sorted({w['role'] for w in mal_w})}")
+        summary.append({"testbed": tb, "flows": int(len(flows)), "attack_steps": len(phases),
+                        "attack_minutes": round(sum(e - s for _, s, e in phases) / 60), "malicious_windows": len(mal_w),
+                        "benign_windows": len(ben_w), "windows_with_alerts": n_with_alerts,
+                        "malicious_with_alerts": sum(1 for w in mal_w if alerts.get((w["client_ip"], w["window"]))),
+                        "benign_with_alerts": sum(1 for w in ben_w if alerts.get((w["client_ip"], w["window"]))),
+                        "attack_hosts": sorted({w["role"] for w in mal_w}), "phases_covered": sorted({w["phase"] for w in mal_w})})
+        log(f"{tb}: {len(flows)} flows, {len(phases)} attack steps; {len(mal_w)} malicious and {len(ben_w)} benign windows, "
+            f"{n_with_alerts} with alerts; attack identities {sorted({w['role'] for w in mal_w})}")
         del flows
     return entities, summary
 
