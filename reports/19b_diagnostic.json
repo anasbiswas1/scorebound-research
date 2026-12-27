@@ -1,0 +1,4591 @@
+{
+ "testbeds": {
+  "fox": {
+   "flows": 351908,
+   "attack_flows": 71173,
+   "phases": [
+    [
+     "service_stop",
+     1642410286.0,
+     1642410288.0
+    ],
+    [
+     "dnsteal",
+     1642410288.0,
+     1642413600.0
+    ],
+    [
+     "network_scans",
+     1642507140.0,
+     1642508220.0
+    ],
+    [
+     "service_scans",
+     1642508220.0,
+     1642508267.0
+    ],
+    [
+     "wpscan",
+     1642508267.0,
+     1642508310.0
+    ],
+    [
+     "dirb",
+     1642508310.0,
+     1642509480.0
+    ],
+    [
+     "webshell",
+     1642509480.0,
+     1642509510.0
+    ],
+    [
+     "cracking",
+     1642509510.0,
+     1642511630.0
+    ],
+    [
+     "reverse_shell",
+     1642511630.0,
+     1642511670.0
+    ],
+    [
+     "privilege_escalation",
+     1642511670.0,
+     1642511693.0
+    ]
+   ],
+   "identities": [
+    {
+     "role_cli": "attacker_0",
+     "client_ip": "192.168.130.77",
+     "in_phase": true,
+     "flows": 4128,
+     "labels": [
+      "service_scan"
+     ]
+    },
+    {
+     "role_cli": "ext_user_2",
+     "client_ip": "192.168.130.110",
+     "in_phase": true,
+     "flows": 1,
+     "labels": [
+      "dirb_scan"
+     ]
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "192.168.255.254",
+     "in_phase": false,
+     "flows": 14663,
+     "labels": [
+      "data exfiltration"
+     ]
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "192.168.255.254",
+     "in_phase": true,
+     "flows": 5,
+     "labels": [
+      "data exfiltration"
+     ]
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "192.168.128.4",
+     "in_phase": true,
+     "flows": 7,
+     "labels": [
+      "host_discover_dmz",
+      "online_cracking"
+     ]
+    },
+    {
+     "role_cli": "intranet_server",
+     "client_ip": "10.35.35.206",
+     "in_phase": true,
+     "flows": 1,
+     "labels": [
+      "online_cracking"
+     ]
+    },
+    {
+     "role_cli": "taylorcruz_mail",
+     "client_ip": "192.168.128.195",
+     "in_phase": true,
+     "flows": 3,
+     "labels": [
+      "dirb_scan",
+      "host_discover_dmz"
+     ]
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "172.17.130.196",
+     "in_phase": true,
+     "flows": 52365,
+     "labels": [
+      "check_date",
+      "check_netstat_t",
+      "check_network_config",
+      "check_ps_a"
+     ]
+    }
+   ],
+   "alerts_by_ip": [
+    [
+     "172.17.130.196",
+     "vpn",
+     414364
+    ],
+    [
+     "192.168.128.4",
+     "inet-firewall",
+     7528
+    ],
+    [
+     "172.17.131.81",
+     "mail",
+     344
+    ],
+    [
+     "13.107.21.200",
+     "?",
+     200
+    ],
+    [
+     "13.107.42.14",
+     "?",
+     152
+    ],
+    [
+     "52.223.40.198",
+     "?",
+     144
+    ],
+    [
+     "151.101.194.133",
+     "?",
+     140
+    ],
+    [
+     "13.107.213.44",
+     "?",
+     136
+    ],
+    [
+     "163.43.24.70",
+     "?",
+     112
+    ],
+    [
+     "40.77.226.250",
+     "?",
+     92
+    ],
+    [
+     "20.50.201.200",
+     "?",
+     88
+    ],
+    [
+     "186.234.166.8",
+     "?",
+     84
+    ]
+   ],
+   "alerts_by_phase": {
+    "service_stop": [
+     [
+      "172.17.130.196",
+      "vpn",
+      10
+     ],
+     [
+      "66.155.71.149",
+      "?",
+      8
+     ],
+     [
+      "192.168.128.4",
+      "inet-firewall",
+      4
+     ]
+    ],
+    "dnsteal": [
+     [
+      "172.17.130.196",
+      "vpn",
+      64
+     ],
+     [
+      "192.168.128.4",
+      "inet-firewall",
+      60
+     ],
+     [
+      "94.245.192.64",
+      "?",
+      20
+     ],
+     [
+      "66.155.71.149",
+      "?",
+      8
+     ],
+     [
+      "104.16.14.243",
+      "?",
+      8
+     ],
+     [
+      "52.1.252.251",
+      "?",
+      8
+     ]
+    ],
+    "network_scans": [
+     [
+      "172.17.130.196",
+      "vpn",
+      245249
+     ],
+     [
+      "192.168.128.4",
+      "inet-firewall",
+      56
+     ],
+     [
+      "192.168.130.77",
+      "attacker_0",
+      45
+     ],
+     [
+      "151.101.194.110",
+      "?",
+      16
+     ],
+     [
+      "52.45.97.160",
+      "?",
+      16
+     ],
+     [
+      "151.101.130.217",
+      "?",
+      8
+     ]
+    ],
+    "service_scans": [
+     [
+      "172.17.130.196",
+      "vpn",
+      245193
+     ],
+     [
+      "192.168.130.77",
+      "attacker_0",
+      45
+     ],
+     [
+      "172.17.131.81",
+      "mail",
+      8
+     ],
+     [
+      "192.168.128.4",
+      "inet-firewall",
+      4
+     ],
+     [
+      "54.170.22.84",
+      "?",
+      4
+     ],
+     [
+      "10.9.0.18",
+      "?",
+      1
+     ]
+    ],
+    "wpscan": [
+     [
+      "172.17.130.196",
+      "vpn",
+      245193
+     ],
+     [
+      "192.168.130.77",
+      "attacker_0",
+      45
+     ],
+     [
+      "172.17.131.81",
+      "mail",
+      8
+     ],
+     [
+      "192.168.128.4",
+      "inet-firewall",
+      4
+     ],
+     [
+      "54.170.22.84",
+      "?",
+      4
+     ],
+     [
+      "10.9.0.18",
+      "?",
+      1
+     ]
+    ],
+    "dirb": [
+     [
+      "172.17.130.196",
+      "vpn",
+      410712
+     ],
+     [
+      "192.168.130.77",
+      "attacker_0",
+      49
+     ],
+     [
+      "192.168.128.4",
+      "inet-firewall",
+      40
+     ],
+     [
+      "199.232.198.133",
+      "?",
+      24
+     ],
+     [
+      "172.17.131.81",
+      "mail",
+      8
+     ],
+     [
+      "54.217.59.35",
+      "?",
+      8
+     ]
+    ],
+    "webshell": [
+     [
+      "172.17.130.196",
+      "vpn",
+      165519
+     ],
+     [
+      "192.168.128.4",
+      "inet-firewall",
+      36
+     ],
+     [
+      "199.232.198.133",
+      "?",
+      24
+     ],
+     [
+      "54.217.59.35",
+      "?",
+      8
+     ],
+     [
+      "54.239.35.28",
+      "?",
+      8
+     ],
+     [
+      "52.94.223.37",
+      "?",
+      8
+     ]
+    ],
+    "cracking": [
+     [
+      "172.17.130.196",
+      "vpn",
+      165559
+     ],
+     [
+      "192.168.128.4",
+      "inet-firewall",
+      108
+     ],
+     [
+      "199.232.198.133",
+      "?",
+      24
+     ],
+     [
+      "151.101.193.164",
+      "?",
+      16
+     ],
+     [
+      "54.217.59.35",
+      "?",
+      8
+     ],
+     [
+      "54.239.35.28",
+      "?",
+      8
+     ]
+    ],
+    "reverse_shell": [
+     [
+      "192.168.128.4",
+      "inet-firewall",
+      36
+     ],
+     [
+      "199.27.170.188",
+      "?",
+      8
+     ],
+     [
+      "151.101.14.109",
+      "?",
+      4
+     ],
+     [
+      "34.250.180.190",
+      "?",
+      4
+     ],
+     [
+      "151.101.194.202",
+      "?",
+      4
+     ],
+     [
+      "3.219.152.16",
+      "?",
+      4
+     ]
+    ],
+    "privilege_escalation": [
+     [
+      "192.168.128.4",
+      "inet-firewall",
+      36
+     ],
+     [
+      "199.27.170.188",
+      "?",
+      8
+     ],
+     [
+      "151.101.14.109",
+      "?",
+      4
+     ],
+     [
+      "34.250.180.190",
+      "?",
+      4
+     ],
+     [
+      "151.101.194.202",
+      "?",
+      4
+     ],
+     [
+      "3.219.152.16",
+      "?",
+      4
+     ]
+    ]
+   },
+   "offsets": {
+    "172.17.130.196": {
+     "role": "vpn",
+     "best_offset_min": -30,
+     "overlap_at_best": 35945,
+     "overlap_at_zero": 12627,
+     "alert_minutes": 245,
+     "flow_minutes": 3979
+    },
+    "192.168.128.4": {
+     "role": "inet-firewall",
+     "best_offset_min": 0,
+     "overlap_at_best": 7465,
+     "overlap_at_zero": 7465,
+     "alert_minutes": 468,
+     "flow_minutes": 6099
+    },
+    "172.17.131.81": {
+     "role": "mail",
+     "best_offset_min": 0,
+     "overlap_at_best": 214,
+     "overlap_at_zero": 214,
+     "alert_minutes": 60,
+     "flow_minutes": 3448
+    }
+   },
+   "redesign_windows": [
+    {
+     "role_cli": "attacker_0",
+     "client_ip": "192.168.130.77",
+     "window": 1825009,
+     "mal_flows": 4128,
+     "all_flows": 4128,
+     "alerts": 45
+    },
+    {
+     "role_cli": "ext_user_2",
+     "client_ip": "192.168.130.110",
+     "window": 1825010,
+     "mal_flows": 1,
+     "all_flows": 1,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "192.168.255.254",
+     "window": 1824900,
+     "mal_flows": 5,
+     "all_flows": 21,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "192.168.128.4",
+     "window": 1825008,
+     "mal_flows": 3,
+     "all_flows": 298,
+     "alerts": 48
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "192.168.128.4",
+     "window": 1825010,
+     "mal_flows": 2,
+     "all_flows": 117,
+     "alerts": 36
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "192.168.128.4",
+     "window": 1825012,
+     "mal_flows": 2,
+     "all_flows": 456,
+     "alerts": 36
+    },
+    {
+     "role_cli": "intranet_server",
+     "client_ip": "10.35.35.206",
+     "window": 1825010,
+     "mal_flows": 1,
+     "all_flows": 12,
+     "alerts": 0
+    },
+    {
+     "role_cli": "taylorcruz_mail",
+     "client_ip": "192.168.128.195",
+     "window": 1825008,
+     "mal_flows": 1,
+     "all_flows": 7,
+     "alerts": 0
+    },
+    {
+     "role_cli": "taylorcruz_mail",
+     "client_ip": "192.168.128.195",
+     "window": 1825009,
+     "mal_flows": 1,
+     "all_flows": 14,
+     "alerts": 0
+    },
+    {
+     "role_cli": "taylorcruz_mail",
+     "client_ip": "192.168.128.195",
+     "window": 1825010,
+     "mal_flows": 1,
+     "all_flows": 1,
+     "alerts": 0
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "172.17.130.196",
+     "window": 1825007,
+     "mal_flows": 18104,
+     "all_flows": 18519,
+     "alerts": 4
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "172.17.130.196",
+     "window": 1825008,
+     "mal_flows": 16020,
+     "all_flows": 16294,
+     "alerts": 52
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "172.17.130.196",
+     "window": 1825009,
+     "mal_flows": 14811,
+     "all_flows": 14925,
+     "alerts": 245193
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "172.17.130.196",
+     "window": 1825010,
+     "mal_flows": 3406,
+     "all_flows": 3470,
+     "alerts": 165519
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "172.17.130.196",
+     "window": 1825011,
+     "mal_flows": 12,
+     "all_flows": 214,
+     "alerts": 40
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "172.17.130.196",
+     "window": 1825012,
+     "mal_flows": 12,
+     "all_flows": 110,
+     "alerts": 0
+    }
+   ]
+  },
+  "harrison": {
+   "flows": 437659,
+   "attack_flows": 100352,
+   "phases": [
+    [
+     "network_scans",
+     1644303900.0,
+     1644304579.0
+    ],
+    [
+     "service_scans",
+     1644304579.0,
+     1644305316.0
+    ],
+    [
+     "wpscan",
+     1644305316.0,
+     1644305380.0
+    ],
+    [
+     "dirb",
+     1644305380.0,
+     1644306959.0
+    ],
+    [
+     "webshell",
+     1644306959.0,
+     1644306997.0
+    ],
+    [
+     "cracking",
+     1644306997.0,
+     1644309359.0
+    ],
+    [
+     "reverse_shell",
+     1644309359.0,
+     1644309397.0
+    ],
+    [
+     "privilege_escalation",
+     1644309397.0,
+     1644309446.0
+    ],
+    [
+     "service_stop",
+     1644311699.0,
+     1644311701.0
+    ],
+    [
+     "dnsteal",
+     1644311701.0,
+     1644318901.0
+    ]
+   ],
+   "identities": [
+    {
+     "role_cli": "attacker_0",
+     "client_ip": "172.28.192.242",
+     "in_phase": true,
+     "flows": 685,
+     "labels": [
+      "service_scan"
+     ]
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "172.28.255.254",
+     "in_phase": false,
+     "flows": 23099,
+     "labels": [
+      "data exfiltration"
+     ]
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "172.28.255.254",
+     "in_phase": true,
+     "flows": 358,
+     "labels": [
+      "data exfiltration"
+     ]
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "172.28.192.4",
+     "in_phase": true,
+     "flows": 9,
+     "labels": [
+      "host_discover_dmz",
+      "host_discover_local",
+      "online_cracking"
+     ]
+    },
+    {
+     "role_cli": "intranet_server",
+     "client_ip": "192.168.131.215",
+     "in_phase": true,
+     "flows": 1,
+     "labels": [
+      "online_cracking"
+     ]
+    },
+    {
+     "role_cli": "smith_mail",
+     "client_ip": "172.28.192.97",
+     "in_phase": true,
+     "flows": 2,
+     "labels": [
+      "host_discover_dmz"
+     ]
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.237.1.238",
+     "in_phase": true,
+     "flows": 76197,
+     "labels": [
+      "check_id",
+      "check_last",
+      "check_who",
+      "check_wp_config"
+     ]
+    },
+    {
+     "role_cli": "webserver",
+     "client_ip": "10.237.0.166",
+     "in_phase": true,
+     "flows": 1,
+     "labels": [
+      "online_cracking"
+     ]
+    }
+   ],
+   "alerts_by_ip": [
+    [
+     "10.237.1.238",
+     "vpn",
+     421908
+    ],
+    [
+     "172.28.192.4",
+     "inet-firewall",
+     55472
+    ],
+    [
+     "192.168.131.109",
+     "internal_share",
+     47450
+    ],
+    [
+     "10.237.0.166",
+     "webserver",
+     5718
+    ],
+    [
+     "10.237.2.255",
+     "mail",
+     5684
+    ],
+    [
+     "23.47.222.143",
+     "?",
+     376
+    ],
+    [
+     "13.107.21.200",
+     "?",
+     320
+    ],
+    [
+     "13.107.42.14",
+     "?",
+     232
+    ],
+    [
+     "162.210.196.208",
+     "?",
+     208
+    ],
+    [
+     "151.101.194.217",
+     "?",
+     200
+    ],
+    [
+     "52.223.40.198",
+     "?",
+     164
+    ],
+    [
+     "217.74.65.37",
+     "?",
+     160
+    ]
+   ],
+   "alerts_by_phase": {
+    "network_scans": [
+     [
+      "10.237.1.238",
+      "vpn",
+      9912
+     ],
+     [
+      "172.28.192.4",
+      "inet-firewall",
+      352
+     ],
+     [
+      "192.168.131.109",
+      "internal_share",
+      224
+     ],
+     [
+      "10.237.2.255",
+      "mail",
+      68
+     ],
+     [
+      "10.237.0.166",
+      "webserver",
+      60
+     ],
+     [
+      "172.28.192.242",
+      "attacker_0",
+      41
+     ]
+    ],
+    "service_scans": [
+     [
+      "10.237.1.238",
+      "vpn",
+      9912
+     ],
+     [
+      "172.28.192.4",
+      "inet-firewall",
+      244
+     ],
+     [
+      "192.168.131.109",
+      "internal_share",
+      116
+     ],
+     [
+      "172.28.192.242",
+      "attacker_0",
+      41
+     ],
+     [
+      "10.237.2.255",
+      "mail",
+      32
+     ],
+     [
+      "18.133.131.43",
+      "?",
+      28
+     ]
+    ],
+    "wpscan": [
+     [
+      "10.237.1.238",
+      "vpn",
+      9912
+     ],
+     [
+      "172.28.192.4",
+      "inet-firewall",
+      244
+     ],
+     [
+      "192.168.131.109",
+      "internal_share",
+      116
+     ],
+     [
+      "172.28.192.242",
+      "attacker_0",
+      41
+     ],
+     [
+      "10.237.2.255",
+      "mail",
+      32
+     ],
+     [
+      "18.133.131.43",
+      "?",
+      28
+     ]
+    ],
+    "dirb": [
+     [
+      "10.237.1.238",
+      "vpn",
+      415574
+     ],
+     [
+      "172.28.192.4",
+      "inet-firewall",
+      556
+     ],
+     [
+      "192.168.131.109",
+      "internal_share",
+      352
+     ],
+     [
+      "10.237.2.255",
+      "mail",
+      64
+     ],
+     [
+      "10.237.0.166",
+      "webserver",
+      56
+     ],
+     [
+      "13.107.21.200",
+      "?",
+      48
+     ]
+    ],
+    "webshell": [
+     [
+      "10.237.1.238",
+      "vpn",
+      168292
+     ],
+     [
+      "192.168.131.109",
+      "internal_share",
+      120
+     ],
+     [
+      "172.28.192.4",
+      "inet-firewall",
+      120
+     ],
+     [
+      "10.237.2.255",
+      "mail",
+      20
+     ],
+     [
+      "10.237.0.166",
+      "webserver",
+      20
+     ]
+    ],
+    "cracking": [
+     [
+      "10.237.1.238",
+      "vpn",
+      168324
+     ],
+     [
+      "172.28.192.4",
+      "inet-firewall",
+      516
+     ],
+     [
+      "192.168.131.109",
+      "internal_share",
+      456
+     ],
+     [
+      "10.237.2.255",
+      "mail",
+      160
+     ],
+     [
+      "10.237.0.166",
+      "webserver",
+      160
+     ],
+     [
+      "52.46.132.114",
+      "?",
+      8
+     ]
+    ],
+    "reverse_shell": [
+     [
+      "172.28.192.4",
+      "inet-firewall",
+      148
+     ],
+     [
+      "192.168.131.109",
+      "internal_share",
+      104
+     ],
+     [
+      "10.237.2.255",
+      "mail",
+      60
+     ],
+     [
+      "10.237.0.166",
+      "webserver",
+      60
+     ],
+     [
+      "151.101.194.217",
+      "?",
+      8
+     ],
+     [
+      "54.187.205.23",
+      "?",
+      4
+     ]
+    ],
+    "privilege_escalation": [
+     [
+      "172.28.192.4",
+      "inet-firewall",
+      148
+     ],
+     [
+      "192.168.131.109",
+      "internal_share",
+      104
+     ],
+     [
+      "10.237.2.255",
+      "mail",
+      60
+     ],
+     [
+      "10.237.0.166",
+      "webserver",
+      60
+     ],
+     [
+      "151.101.194.217",
+      "?",
+      8
+     ],
+     [
+      "54.187.205.23",
+      "?",
+      4
+     ]
+    ],
+    "service_stop": [
+     [
+      "172.28.192.4",
+      "inet-firewall",
+      272
+     ],
+     [
+      "10.237.1.238",
+      "vpn",
+      163
+     ],
+     [
+      "192.168.131.109",
+      "internal_share",
+      108
+     ],
+     [
+      "10.237.2.255",
+      "mail",
+      36
+     ],
+     [
+      "10.237.0.166",
+      "webserver",
+      36
+     ],
+     [
+      "23.47.209.124",
+      "?",
+      32
+     ]
+    ],
+    "dnsteal": [
+     [
+      "172.28.192.4",
+      "inet-firewall",
+      458
+     ],
+     [
+      "10.237.1.238",
+      "vpn",
+      277
+     ],
+     [
+      "10.237.2.255",
+      "mail",
+      232
+     ],
+     [
+      "10.237.0.166",
+      "webserver",
+      228
+     ],
+     [
+      "2.18.68.61",
+      "?",
+      72
+     ],
+     [
+      "151.101.194.49",
+      "?",
+      56
+     ]
+    ]
+   },
+   "offsets": {
+    "10.237.1.238": {
+     "role": "vpn",
+     "best_offset_min": -30,
+     "overlap_at_best": 68724,
+     "overlap_at_zero": 15496,
+     "alert_minutes": 388,
+     "flow_minutes": 4618
+    },
+    "172.28.192.4": {
+     "role": "inet-firewall",
+     "best_offset_min": 0,
+     "overlap_at_best": 42367,
+     "overlap_at_zero": 42367,
+     "alert_minutes": 6391,
+     "flow_minutes": 6958
+    },
+    "192.168.131.109": {
+     "role": "internal_share",
+     "best_offset_min": 0,
+     "overlap_at_best": 28239,
+     "overlap_at_zero": 28239,
+     "alert_minutes": 6316,
+     "flow_minutes": 6537
+    }
+   },
+   "redesign_windows": [
+    {
+     "role_cli": "attacker_0",
+     "client_ip": "172.28.192.242",
+     "window": 1827005,
+     "mal_flows": 685,
+     "all_flows": 685,
+     "alerts": 41
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "172.28.255.254",
+     "window": 1827004,
+     "mal_flows": 40,
+     "all_flows": 54,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "172.28.255.254",
+     "window": 1827005,
+     "mal_flows": 58,
+     "all_flows": 58,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "172.28.255.254",
+     "window": 1827006,
+     "mal_flows": 58,
+     "all_flows": 58,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "172.28.255.254",
+     "window": 1827007,
+     "mal_flows": 60,
+     "all_flows": 60,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "172.28.255.254",
+     "window": 1827008,
+     "mal_flows": 57,
+     "all_flows": 57,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "172.28.255.254",
+     "window": 1827009,
+     "mal_flows": 59,
+     "all_flows": 59,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "172.28.255.254",
+     "window": 1827010,
+     "mal_flows": 26,
+     "all_flows": 26,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "172.28.192.4",
+     "window": 1827004,
+     "mal_flows": 1,
+     "all_flows": 129,
+     "alerts": 108
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "172.28.192.4",
+     "window": 1827005,
+     "mal_flows": 1,
+     "all_flows": 529,
+     "alerts": 244
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "172.28.192.4",
+     "window": 1827007,
+     "mal_flows": 3,
+     "all_flows": 140,
+     "alerts": 120
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "172.28.192.4",
+     "window": 1827009,
+     "mal_flows": 4,
+     "all_flows": 431,
+     "alerts": 130
+    },
+    {
+     "role_cli": "intranet_server",
+     "client_ip": "192.168.131.215",
+     "window": 1827007,
+     "mal_flows": 1,
+     "all_flows": 7,
+     "alerts": 0
+    },
+    {
+     "role_cli": "smith_mail",
+     "client_ip": "172.28.192.97",
+     "window": 1827005,
+     "mal_flows": 2,
+     "all_flows": 10,
+     "alerts": 0
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.237.1.238",
+     "window": 1827004,
+     "mal_flows": 59099,
+     "all_flows": 59443,
+     "alerts": 0
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.237.1.238",
+     "window": 1827005,
+     "mal_flows": 8099,
+     "all_flows": 8435,
+     "alerts": 9912
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.237.1.238",
+     "window": 1827006,
+     "mal_flows": 4862,
+     "all_flows": 5339,
+     "alerts": 237370
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.237.1.238",
+     "window": 1827007,
+     "mal_flows": 3476,
+     "all_flows": 3567,
+     "alerts": 168292
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.237.1.238",
+     "window": 1827008,
+     "mal_flows": 382,
+     "all_flows": 476,
+     "alerts": 7
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.237.1.238",
+     "window": 1827009,
+     "mal_flows": 171,
+     "all_flows": 559,
+     "alerts": 25
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.237.1.238",
+     "window": 1827010,
+     "mal_flows": 108,
+     "all_flows": 317,
+     "alerts": 0
+    },
+    {
+     "role_cli": "webserver",
+     "client_ip": "10.237.0.166",
+     "window": 1827009,
+     "mal_flows": 1,
+     "all_flows": 165,
+     "alerts": 24
+    }
+   ]
+  },
+  "russellmitchell": {
+   "flows": 377704,
+   "attack_flows": 171028,
+   "phases": [
+    [
+     "network_scans",
+     1642993260.0,
+     1642996606.0
+    ],
+    [
+     "service_scans",
+     1642996606.0,
+     1642996645.0
+    ],
+    [
+     "dirb",
+     1642996645.0,
+     1642996668.0
+    ],
+    [
+     "wpscan",
+     1642996668.0,
+     1642996699.0
+    ],
+    [
+     "webshell",
+     1642996699.0,
+     1642996762.0
+    ],
+    [
+     "cracking",
+     1642996762.0,
+     1642999016.0
+    ],
+    [
+     "reverse_shell",
+     1642999016.0,
+     1642999059.0
+    ],
+    [
+     "privilege_escalation",
+     1642999059.0,
+     1642999093.0
+    ],
+    [
+     "service_stop",
+     1643032238.0,
+     1643032240.0
+    ],
+    [
+     "dnsteal",
+     1643032240.0,
+     1643035840.0
+    ]
+   ],
+   "identities": [
+    {
+     "role_cli": "attacker_0",
+     "client_ip": "192.168.230.122",
+     "in_phase": true,
+     "flows": 8958,
+     "labels": [
+      "service_scan"
+     ]
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "192.168.231.254",
+     "in_phase": false,
+     "flows": 15443,
+     "labels": [
+      "data exfiltration"
+     ]
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "192.168.231.254",
+     "in_phase": true,
+     "flows": 335,
+     "labels": [
+      "data exfiltration"
+     ]
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "192.168.230.4",
+     "in_phase": true,
+     "flows": 2,
+     "labels": [
+      "online_cracking"
+     ]
+    },
+    {
+     "role_cli": "intranet_server",
+     "client_ip": "10.143.2.4",
+     "in_phase": true,
+     "flows": 1,
+     "labels": [
+      "online_cracking"
+     ]
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "172.19.131.174",
+     "in_phase": true,
+     "flows": 146289,
+     "labels": [
+      "check_cpuinfo",
+      "check_date",
+      "check_df",
+      "check_id"
+     ]
+    }
+   ],
+   "alerts_by_ip": [
+    [
+     "172.19.131.174",
+     "vpn",
+     9699
+    ],
+    [
+     "192.168.230.4",
+     "inet-firewall",
+     5202
+    ],
+    [
+     "172.19.130.4",
+     "mail",
+     2151
+    ],
+    [
+     "172.19.130.68",
+     "webserver",
+     2126
+    ],
+    [
+     "23.47.209.148",
+     "?",
+     152
+    ],
+    [
+     "13.107.21.200",
+     "?",
+     144
+    ],
+    [
+     "13.107.213.44",
+     "?",
+     124
+    ],
+    [
+     "52.223.40.198",
+     "?",
+     116
+    ],
+    [
+     "13.107.42.14",
+     "?",
+     112
+    ],
+    [
+     "23.47.222.143",
+     "?",
+     104
+    ],
+    [
+     "199.232.196.124",
+     "?",
+     100
+    ],
+    [
+     "151.101.194.2",
+     "?",
+     72
+    ]
+   ],
+   "alerts_by_phase": {
+    "network_scans": [
+     [
+      "172.19.131.174",
+      "vpn",
+      7717
+     ],
+     [
+      "192.168.230.122",
+      "attacker_0",
+      50
+     ],
+     [
+      "172.19.130.4",
+      "mail",
+      24
+     ],
+     [
+      "192.168.230.4",
+      "inet-firewall",
+      8
+     ],
+     [
+      "10.143.2.4",
+      "intranet_server",
+      2
+     ],
+     [
+      "10.9.0.10",
+      "?",
+      1
+     ]
+    ],
+    "service_scans": [
+     [
+      "172.19.131.174",
+      "vpn",
+      7717
+     ],
+     [
+      "192.168.230.122",
+      "attacker_0",
+      50
+     ],
+     [
+      "172.19.130.4",
+      "mail",
+      24
+     ],
+     [
+      "192.168.230.4",
+      "inet-firewall",
+      8
+     ],
+     [
+      "10.143.2.4",
+      "intranet_server",
+      2
+     ],
+     [
+      "10.9.0.10",
+      "?",
+      1
+     ]
+    ],
+    "dirb": [
+     [
+      "172.19.131.174",
+      "vpn",
+      7717
+     ],
+     [
+      "192.168.230.122",
+      "attacker_0",
+      50
+     ],
+     [
+      "172.19.130.4",
+      "mail",
+      24
+     ],
+     [
+      "192.168.230.4",
+      "inet-firewall",
+      8
+     ],
+     [
+      "10.143.2.4",
+      "intranet_server",
+      2
+     ],
+     [
+      "10.9.0.10",
+      "?",
+      1
+     ]
+    ],
+    "wpscan": [
+     [
+      "172.19.131.174",
+      "vpn",
+      7717
+     ],
+     [
+      "192.168.230.122",
+      "attacker_0",
+      50
+     ],
+     [
+      "172.19.130.4",
+      "mail",
+      24
+     ],
+     [
+      "192.168.230.4",
+      "inet-firewall",
+      8
+     ],
+     [
+      "10.143.2.4",
+      "intranet_server",
+      2
+     ],
+     [
+      "10.9.0.10",
+      "?",
+      1
+     ]
+    ],
+    "webshell": [
+     [
+      "172.19.131.174",
+      "vpn",
+      7717
+     ],
+     [
+      "192.168.230.122",
+      "attacker_0",
+      50
+     ],
+     [
+      "172.19.130.4",
+      "mail",
+      24
+     ],
+     [
+      "192.168.230.4",
+      "inet-firewall",
+      8
+     ],
+     [
+      "10.143.2.4",
+      "intranet_server",
+      2
+     ],
+     [
+      "10.9.0.10",
+      "?",
+      1
+     ]
+    ],
+    "cracking": [
+     [
+      "172.19.131.174",
+      "vpn",
+      7717
+     ],
+     [
+      "192.168.230.122",
+      "attacker_0",
+      50
+     ],
+     [
+      "172.19.130.4",
+      "mail",
+      24
+     ],
+     [
+      "192.168.230.4",
+      "inet-firewall",
+      8
+     ],
+     [
+      "10.143.2.4",
+      "intranet_server",
+      4
+     ],
+     [
+      "10.9.0.10",
+      "?",
+      1
+     ]
+    ],
+    "service_stop": [
+     [
+      "172.19.130.4",
+      "mail",
+      8
+     ],
+     [
+      "172.19.130.68",
+      "webserver",
+      8
+     ]
+    ],
+    "dnsteal": [
+     [
+      "172.19.130.4",
+      "mail",
+      116
+     ],
+     [
+      "172.19.130.68",
+      "webserver",
+      116
+     ],
+     [
+      "192.168.230.4",
+      "inet-firewall",
+      40
+     ],
+     [
+      "172.19.131.174",
+      "vpn",
+      28
+     ],
+     [
+      "34.238.185.255",
+      "?",
+      16
+     ],
+     [
+      "52.87.55.48",
+      "?",
+      8
+     ]
+    ],
+    "reverse_shell": [],
+    "privilege_escalation": []
+   },
+   "offsets": {
+    "172.19.131.174": {
+     "role": "vpn",
+     "best_offset_min": -15,
+     "overlap_at_best": 8352,
+     "overlap_at_zero": 6807,
+     "alert_minutes": 105,
+     "flow_minutes": 4065
+    },
+    "192.168.230.4": {
+     "role": "inet-firewall",
+     "best_offset_min": 0,
+     "overlap_at_best": 5147,
+     "overlap_at_zero": 5147,
+     "alert_minutes": 302,
+     "flow_minutes": 5542
+    },
+    "172.19.130.4": {
+     "role": "mail",
+     "best_offset_min": 0,
+     "overlap_at_best": 786,
+     "overlap_at_zero": 786,
+     "alert_minutes": 442,
+     "flow_minutes": 2487
+    }
+   },
+   "redesign_windows": [
+    {
+     "role_cli": "attacker_0",
+     "client_ip": "192.168.230.122",
+     "window": 1825551,
+     "mal_flows": 8958,
+     "all_flows": 8958,
+     "alerts": 50
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "192.168.231.254",
+     "window": 1825548,
+     "mal_flows": 53,
+     "all_flows": 54,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "192.168.231.254",
+     "window": 1825549,
+     "mal_flows": 48,
+     "all_flows": 48,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "192.168.231.254",
+     "window": 1825550,
+     "mal_flows": 53,
+     "all_flows": 53,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "192.168.231.254",
+     "window": 1825551,
+     "mal_flows": 51,
+     "all_flows": 51,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "192.168.231.254",
+     "window": 1825552,
+     "mal_flows": 52,
+     "all_flows": 52,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "192.168.231.254",
+     "window": 1825553,
+     "mal_flows": 51,
+     "all_flows": 51,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "192.168.231.254",
+     "window": 1825554,
+     "mal_flows": 27,
+     "all_flows": 27,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "192.168.230.4",
+     "window": 1825551,
+     "mal_flows": 2,
+     "all_flows": 135,
+     "alerts": 8
+    },
+    {
+     "role_cli": "intranet_server",
+     "client_ip": "10.143.2.4",
+     "window": 1825551,
+     "mal_flows": 1,
+     "all_flows": 20,
+     "alerts": 2
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "172.19.131.174",
+     "window": 1825548,
+     "mal_flows": 835,
+     "all_flows": 978,
+     "alerts": 0
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "172.19.131.174",
+     "window": 1825550,
+     "mal_flows": 62987,
+     "all_flows": 62999,
+     "alerts": 0
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "172.19.131.174",
+     "window": 1825551,
+     "mal_flows": 82467,
+     "all_flows": 82494,
+     "alerts": 7717
+    }
+   ]
+  },
+  "santos": {
+   "flows": 288547,
+   "attack_flows": 18785,
+   "phases": [
+    [
+     "service_stop",
+     1642317377.0,
+     1642317379.0
+    ],
+    [
+     "dnsteal",
+     1642317379.0,
+     1642320979.0
+    ],
+    [
+     "network_scans",
+     1642418100.0,
+     1642418490.0
+    ],
+    [
+     "service_scans",
+     1642418490.0,
+     1642418520.0
+    ],
+    [
+     "dirb",
+     1642418520.0,
+     1642418541.0
+    ],
+    [
+     "wpscan",
+     1642418541.0,
+     1642418578.0
+    ],
+    [
+     "webshell",
+     1642418578.0,
+     1642418656.0
+    ],
+    [
+     "cracking",
+     1642418656.0,
+     1642420655.0
+    ],
+    [
+     "reverse_shell",
+     1642420655.0,
+     1642420697.0
+    ],
+    [
+     "privilege_escalation",
+     1642420697.0,
+     1642420739.0
+    ]
+   ],
+   "identities": [
+    {
+     "role_cli": "attacker_0",
+     "client_ip": "10.229.2.216",
+     "in_phase": true,
+     "flows": 596,
+     "labels": [
+      "service_scan"
+     ]
+    },
+    {
+     "role_cli": "ext_user_4",
+     "client_ip": "10.229.1.118",
+     "in_phase": true,
+     "flows": 2,
+     "labels": [
+      "online_cracking"
+     ]
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "10.229.255.254",
+     "in_phase": false,
+     "flows": 12845,
+     "labels": [
+      "data exfiltration"
+     ]
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "10.229.255.254",
+     "in_phase": true,
+     "flows": 3,
+     "labels": [
+      "data exfiltration"
+     ]
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "10.229.0.4",
+     "in_phase": true,
+     "flows": 3,
+     "labels": [
+      "online_cracking"
+     ]
+    },
+    {
+     "role_cli": "intranet_server",
+     "client_ip": "192.168.104.155",
+     "in_phase": true,
+     "flows": 1,
+     "labels": [
+      "online_cracking"
+     ]
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "172.21.128.119",
+     "in_phase": true,
+     "flows": 5335,
+     "labels": [
+      "check_date",
+      "check_df",
+      "check_id",
+      "check_last"
+     ]
+    }
+   ],
+   "alerts_by_ip": [
+    [
+     "10.229.0.4",
+     "inet-firewall",
+     38336
+    ],
+    [
+     "192.168.104.218",
+     "internal_share",
+     25762
+    ],
+    [
+     "172.21.128.119",
+     "vpn",
+     9912
+    ],
+    [
+     "172.21.131.50",
+     "mail",
+     3820
+    ],
+    [
+     "172.21.129.224",
+     "webserver",
+     3785
+    ],
+    [
+     "13.107.21.200",
+     "?",
+     300
+    ],
+    [
+     "217.69.139.59",
+     "?",
+     284
+    ],
+    [
+     "52.223.40.198",
+     "?",
+     228
+    ],
+    [
+     "217.69.133.84",
+     "?",
+     200
+    ],
+    [
+     "13.107.42.14",
+     "?",
+     192
+    ],
+    [
+     "180.149.153.11",
+     "?",
+     108
+    ],
+    [
+     "133.208.133.181",
+     "?",
+     104
+    ]
+   ],
+   "alerts_by_phase": {
+    "service_stop": [
+     [
+      "10.229.0.4",
+      "inet-firewall",
+      100
+     ],
+     [
+      "81.3.192.66",
+      "?",
+      16
+     ],
+     [
+      "204.79.197.203",
+      "?",
+      16
+     ],
+     [
+      "81.3.192.80",
+      "?",
+      16
+     ],
+     [
+      "20.44.10.122",
+      "?",
+      12
+     ],
+     [
+      "172.21.131.50",
+      "mail",
+      12
+     ]
+    ],
+    "dnsteal": [
+     [
+      "10.229.0.4",
+      "inet-firewall",
+      140
+     ],
+     [
+      "172.21.131.50",
+      "mail",
+      28
+     ],
+     [
+      "172.21.129.224",
+      "webserver",
+      24
+     ],
+     [
+      "81.3.192.66",
+      "?",
+      16
+     ],
+     [
+      "204.79.197.203",
+      "?",
+      16
+     ],
+     [
+      "81.3.192.80",
+      "?",
+      16
+     ]
+    ],
+    "network_scans": [
+     [
+      "172.21.128.119",
+      "vpn",
+      7776
+     ],
+     [
+      "10.229.0.4",
+      "inet-firewall",
+      76
+     ],
+     [
+      "172.21.131.50",
+      "mail",
+      52
+     ],
+     [
+      "172.21.129.224",
+      "webserver",
+      32
+     ],
+     [
+      "185.54.150.85",
+      "?",
+      20
+     ],
+     [
+      "10.229.2.216",
+      "attacker_0",
+      9
+     ]
+    ],
+    "service_scans": [
+     [
+      "172.21.128.119",
+      "vpn",
+      7776
+     ],
+     [
+      "10.229.0.4",
+      "inet-firewall",
+      76
+     ],
+     [
+      "185.54.150.85",
+      "?",
+      20
+     ],
+     [
+      "172.21.131.50",
+      "mail",
+      20
+     ],
+     [
+      "10.229.2.216",
+      "attacker_0",
+      9
+     ],
+     [
+      "185.54.150.22",
+      "?",
+      8
+     ]
+    ],
+    "dirb": [
+     [
+      "172.21.128.119",
+      "vpn",
+      7776
+     ],
+     [
+      "10.229.0.4",
+      "inet-firewall",
+      76
+     ],
+     [
+      "185.54.150.85",
+      "?",
+      20
+     ],
+     [
+      "172.21.131.50",
+      "mail",
+      20
+     ],
+     [
+      "10.229.2.216",
+      "attacker_0",
+      9
+     ],
+     [
+      "185.54.150.22",
+      "?",
+      8
+     ]
+    ],
+    "wpscan": [
+     [
+      "172.21.128.119",
+      "vpn",
+      7776
+     ],
+     [
+      "10.229.0.4",
+      "inet-firewall",
+      76
+     ],
+     [
+      "185.54.150.85",
+      "?",
+      20
+     ],
+     [
+      "172.21.131.50",
+      "mail",
+      20
+     ],
+     [
+      "10.229.2.216",
+      "attacker_0",
+      9
+     ],
+     [
+      "185.54.150.22",
+      "?",
+      8
+     ]
+    ],
+    "webshell": [
+     [
+      "172.21.128.119",
+      "vpn",
+      7776
+     ],
+     [
+      "10.229.0.4",
+      "inet-firewall",
+      76
+     ],
+     [
+      "185.54.150.85",
+      "?",
+      20
+     ],
+     [
+      "172.21.131.50",
+      "mail",
+      20
+     ],
+     [
+      "10.229.2.216",
+      "attacker_0",
+      9
+     ],
+     [
+      "185.54.150.22",
+      "?",
+      8
+     ]
+    ],
+    "cracking": [
+     [
+      "172.21.128.119",
+      "vpn",
+      7792
+     ],
+     [
+      "10.229.0.4",
+      "inet-firewall",
+      194
+     ],
+     [
+      "172.21.131.50",
+      "mail",
+      52
+     ],
+     [
+      "172.21.129.224",
+      "webserver",
+      32
+     ],
+     [
+      "185.54.150.85",
+      "?",
+      20
+     ],
+     [
+      "185.54.150.11",
+      "?",
+      12
+     ]
+    ],
+    "reverse_shell": [
+     [
+      "10.229.0.4",
+      "inet-firewall",
+      86
+     ],
+     [
+      "192.168.104.218",
+      "internal_share",
+      10
+     ],
+     [
+      "35.174.150.168",
+      "?",
+      8
+     ],
+     [
+      "35.174.78.146",
+      "?",
+      8
+     ],
+     [
+      "99.83.154.140",
+      "?",
+      8
+     ],
+     [
+      "172.21.131.50",
+      "mail",
+      8
+     ]
+    ],
+    "privilege_escalation": [
+     [
+      "10.229.0.4",
+      "inet-firewall",
+      86
+     ],
+     [
+      "192.168.104.218",
+      "internal_share",
+      10
+     ],
+     [
+      "35.174.150.168",
+      "?",
+      8
+     ],
+     [
+      "35.174.78.146",
+      "?",
+      8
+     ],
+     [
+      "99.83.154.140",
+      "?",
+      8
+     ],
+     [
+      "172.21.131.50",
+      "mail",
+      8
+     ]
+    ]
+   },
+   "offsets": {
+    "10.229.0.4": {
+     "role": "inet-firewall",
+     "best_offset_min": 0,
+     "overlap_at_best": 28075,
+     "overlap_at_zero": 28075,
+     "alert_minutes": 3620,
+     "flow_minutes": 5144
+    },
+    "192.168.104.218": {
+     "role": "internal_share",
+     "best_offset_min": 0,
+     "overlap_at_best": 15189,
+     "overlap_at_zero": 15189,
+     "alert_minutes": 3318,
+     "flow_minutes": 3904
+    },
+    "172.21.128.119": {
+     "role": "vpn",
+     "best_offset_min": 0,
+     "overlap_at_best": 2332,
+     "overlap_at_zero": 2332,
+     "alert_minutes": 179,
+     "flow_minutes": 2383
+    }
+   },
+   "redesign_windows": [
+    {
+     "role_cli": "attacker_0",
+     "client_ip": "10.229.2.216",
+     "window": 1824909,
+     "mal_flows": 596,
+     "all_flows": 599,
+     "alerts": 9
+    },
+    {
+     "role_cli": "ext_user_4",
+     "client_ip": "10.229.1.118",
+     "window": 1824909,
+     "mal_flows": 2,
+     "all_flows": 2,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "10.229.255.254",
+     "window": 1824797,
+     "mal_flows": 3,
+     "all_flows": 4,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "10.229.0.4",
+     "window": 1824909,
+     "mal_flows": 2,
+     "all_flows": 439,
+     "alerts": 76
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "10.229.0.4",
+     "window": 1824911,
+     "mal_flows": 1,
+     "all_flows": 436,
+     "alerts": 86
+    },
+    {
+     "role_cli": "intranet_server",
+     "client_ip": "192.168.104.155",
+     "window": 1824909,
+     "mal_flows": 1,
+     "all_flows": 13,
+     "alerts": 0
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "172.21.128.119",
+     "window": 1824909,
+     "mal_flows": 5191,
+     "all_flows": 5380,
+     "alerts": 7776
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "172.21.128.119",
+     "window": 1824910,
+     "mal_flows": 48,
+     "all_flows": 99,
+     "alerts": 16
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "172.21.128.119",
+     "window": 1824911,
+     "mal_flows": 96,
+     "all_flows": 128,
+     "alerts": 0
+    }
+   ]
+  },
+  "shaw": {
+   "flows": 453541,
+   "attack_flows": 63255,
+   "phases": [
+    [
+     "service_stop",
+     1643404080.0,
+     1643404082.0
+    ],
+    [
+     "dnsteal",
+     1643404082.0,
+     1643407682.0
+    ],
+    [
+     "network_scans",
+     1643467020.0,
+     1643467117.0
+    ],
+    [
+     "service_scans",
+     1643467117.0,
+     1643467130.0
+    ],
+    [
+     "wpscan",
+     1643467130.0,
+     1643467154.0
+    ],
+    [
+     "dirb",
+     1643467154.0,
+     1643467180.0
+    ],
+    [
+     "webshell",
+     1643467180.0,
+     1643467201.0
+    ],
+    [
+     "cracking",
+     1643467201.0,
+     1643469610.0
+    ],
+    [
+     "reverse_shell",
+     1643469610.0,
+     1643469650.0
+    ],
+    [
+     "privilege_escalation",
+     1643469650.0,
+     1643469672.0
+    ]
+   ],
+   "identities": [
+    {
+     "role_cli": "attacker_0",
+     "client_ip": "10.70.33.202",
+     "in_phase": true,
+     "flows": 432,
+     "labels": [
+      "service_scan"
+     ]
+    },
+    {
+     "role_cli": "external",
+     "client_ip": "external",
+     "in_phase": false,
+     "flows": 60883,
+     "labels": [
+      "data exfiltration"
+     ]
+    },
+    {
+     "role_cli": "external",
+     "client_ip": "external",
+     "in_phase": true,
+     "flows": 44,
+     "labels": [
+      "data exfiltration",
+      "online_cracking"
+     ]
+    },
+    {
+     "role_cli": "intranet_server",
+     "client_ip": "192.168.188.179",
+     "in_phase": true,
+     "flows": 1,
+     "labels": [
+      "online_cracking"
+     ]
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "172.24.249.224",
+     "in_phase": true,
+     "flows": 1895,
+     "labels": [
+      "check_netstat_nat",
+      "check_uptime",
+      "check_wp_config",
+      "dirb_scan"
+     ]
+    }
+   ],
+   "alerts_by_ip": [
+    [
+     "10.70.32.4",
+     "?",
+     11748
+    ],
+    [
+     "172.24.249.224",
+     "vpn",
+     10430
+    ],
+    [
+     "151.101.192.239",
+     "?",
+     440
+    ],
+    [
+     "10.70.34.215",
+     "collinsbecker_mail",
+     389
+    ],
+    [
+     "217.74.71.147",
+     "?",
+     300
+    ],
+    [
+     "151.101.194.217",
+     "?",
+     252
+    ],
+    [
+     "13.107.42.14",
+     "?",
+     244
+    ],
+    [
+     "52.223.40.198",
+     "?",
+     228
+    ],
+    [
+     "13.107.213.44",
+     "?",
+     228
+    ],
+    [
+     "217.74.71.132",
+     "?",
+     200
+    ],
+    [
+     "13.107.21.200",
+     "?",
+     176
+    ],
+    [
+     "217.74.70.162",
+     "?",
+     168
+    ]
+   ],
+   "alerts_by_phase": {
+    "network_scans": [
+     [
+      "172.24.249.224",
+      "vpn",
+      5188
+     ],
+     [
+      "10.70.32.4",
+      "?",
+      128
+     ],
+     [
+      "54.73.165.101",
+      "?",
+      20
+     ],
+     [
+      "114.179.184.94",
+      "?",
+      16
+     ],
+     [
+      "185.33.221.88",
+      "?",
+      12
+     ],
+     [
+      "124.146.215.50",
+      "?",
+      12
+     ]
+    ],
+    "service_scans": [
+     [
+      "172.24.249.224",
+      "vpn",
+      5188
+     ],
+     [
+      "10.70.32.4",
+      "?",
+      128
+     ],
+     [
+      "54.73.165.101",
+      "?",
+      20
+     ],
+     [
+      "114.179.184.94",
+      "?",
+      16
+     ],
+     [
+      "185.33.221.88",
+      "?",
+      12
+     ],
+     [
+      "124.146.215.50",
+      "?",
+      12
+     ]
+    ],
+    "wpscan": [
+     [
+      "172.24.249.224",
+      "vpn",
+      5188
+     ],
+     [
+      "10.70.32.4",
+      "?",
+      128
+     ],
+     [
+      "54.73.165.101",
+      "?",
+      20
+     ],
+     [
+      "114.179.184.94",
+      "?",
+      16
+     ],
+     [
+      "185.33.221.88",
+      "?",
+      12
+     ],
+     [
+      "124.146.215.50",
+      "?",
+      12
+     ]
+    ],
+    "dirb": [
+     [
+      "172.24.249.224",
+      "vpn",
+      5188
+     ],
+     [
+      "10.70.32.4",
+      "?",
+      128
+     ],
+     [
+      "54.73.165.101",
+      "?",
+      20
+     ],
+     [
+      "114.179.184.94",
+      "?",
+      16
+     ],
+     [
+      "185.33.221.88",
+      "?",
+      12
+     ],
+     [
+      "124.146.215.50",
+      "?",
+      12
+     ]
+    ],
+    "webshell": [
+     [
+      "172.24.249.224",
+      "vpn",
+      5188
+     ],
+     [
+      "10.70.32.4",
+      "?",
+      128
+     ],
+     [
+      "54.73.165.101",
+      "?",
+      20
+     ],
+     [
+      "114.179.184.94",
+      "?",
+      16
+     ],
+     [
+      "185.33.221.88",
+      "?",
+      12
+     ],
+     [
+      "124.146.215.50",
+      "?",
+      12
+     ]
+    ],
+    "cracking": [
+     [
+      "172.24.249.224",
+      "vpn",
+      5189
+     ],
+     [
+      "10.70.32.4",
+      "?",
+      204
+     ],
+     [
+      "114.179.184.144",
+      "?",
+      36
+     ],
+     [
+      "54.73.165.101",
+      "?",
+      20
+     ],
+     [
+      "114.179.184.94",
+      "?",
+      16
+     ],
+     [
+      "114.179.184.125",
+      "?",
+      16
+     ]
+    ],
+    "service_stop": [],
+    "dnsteal": [],
+    "reverse_shell": [],
+    "privilege_escalation": []
+   },
+   "offsets": {
+    "172.24.249.224": {
+     "role": "vpn",
+     "best_offset_min": 0,
+     "overlap_at_best": 5362,
+     "overlap_at_zero": 5362,
+     "alert_minutes": 314,
+     "flow_minutes": 5515
+    }
+   },
+   "redesign_windows": [
+    {
+     "role_cli": "attacker_0",
+     "client_ip": "10.70.33.202",
+     "window": 1826074,
+     "mal_flows": 432,
+     "all_flows": 439,
+     "alerts": 1
+    },
+    {
+     "role_cli": "external",
+     "client_ip": "external",
+     "window": 1826004,
+     "mal_flows": 15,
+     "all_flows": 216,
+     "alerts": 0
+    },
+    {
+     "role_cli": "external",
+     "client_ip": "external",
+     "window": 1826074,
+     "mal_flows": 2,
+     "all_flows": 1692,
+     "alerts": 0
+    },
+    {
+     "role_cli": "external",
+     "client_ip": "external",
+     "window": 1826075,
+     "mal_flows": 13,
+     "all_flows": 1282,
+     "alerts": 0
+    },
+    {
+     "role_cli": "external",
+     "client_ip": "external",
+     "window": 1826076,
+     "mal_flows": 12,
+     "all_flows": 929,
+     "alerts": 0
+    },
+    {
+     "role_cli": "external",
+     "client_ip": "external",
+     "window": 1826077,
+     "mal_flows": 2,
+     "all_flows": 847,
+     "alerts": 0
+    },
+    {
+     "role_cli": "intranet_server",
+     "client_ip": "192.168.188.179",
+     "window": 1826074,
+     "mal_flows": 1,
+     "all_flows": 8,
+     "alerts": 0
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "172.24.249.224",
+     "window": 1826074,
+     "mal_flows": 1855,
+     "all_flows": 2328,
+     "alerts": 5188
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "172.24.249.224",
+     "window": 1826076,
+     "mal_flows": 38,
+     "all_flows": 278,
+     "alerts": 0
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "172.24.249.224",
+     "window": 1826077,
+     "mal_flows": 2,
+     "all_flows": 357,
+     "alerts": 0
+    }
+   ]
+  },
+  "wardbeck": {
+   "flows": 390224,
+   "attack_flows": 20175,
+   "phases": [
+    [
+     "service_stop",
+     1642716747.0,
+     1642716749.0
+    ],
+    [
+     "dnsteal",
+     1642716749.0,
+     1642720349.0
+    ],
+    [
+     "network_scans",
+     1642939800.0,
+     1642939860.0
+    ],
+    [
+     "service_scans",
+     1642939860.0,
+     1642939887.0
+    ],
+    [
+     "wpscan",
+     1642939887.0,
+     1642939909.0
+    ],
+    [
+     "dirb",
+     1642939909.0,
+     1642939937.0
+    ],
+    [
+     "webshell",
+     1642939937.0,
+     1642940025.0
+    ],
+    [
+     "cracking",
+     1642940025.0,
+     1642942457.0
+    ],
+    [
+     "reverse_shell",
+     1642942457.0,
+     1642942500.0
+    ],
+    [
+     "privilege_escalation",
+     1642942500.0,
+     1642942531.0
+    ]
+   ],
+   "identities": [
+    {
+     "role_cli": "attacker_0",
+     "client_ip": "192.168.96.3",
+     "in_phase": true,
+     "flows": 422,
+     "labels": [
+      "service_scan"
+     ]
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "192.168.127.254",
+     "in_phase": false,
+     "flows": 15069,
+     "labels": [
+      "data exfiltration"
+     ]
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "192.168.127.254",
+     "in_phase": true,
+     "flows": 7,
+     "labels": [
+      "data exfiltration"
+     ]
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "192.168.96.4",
+     "in_phase": true,
+     "flows": 3,
+     "labels": [
+      "online_cracking"
+     ]
+    },
+    {
+     "role_cli": "intranet_server",
+     "client_ip": "172.21.241.88",
+     "in_phase": true,
+     "flows": 1,
+     "labels": [
+      "online_cracking"
+     ]
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.132.56.81",
+     "in_phase": true,
+     "flows": 4673,
+     "labels": [
+      "check_cpuinfo",
+      "check_date",
+      "check_df",
+      "check_id"
+     ]
+    }
+   ],
+   "alerts_by_ip": [
+    [
+     "192.168.96.4",
+     "inet-firewall",
+     15342
+    ],
+    [
+     "10.132.56.81",
+     "vpn",
+     12807
+    ],
+    [
+     "10.132.57.136",
+     "webserver",
+     1911
+    ],
+    [
+     "10.132.56.171",
+     "mail",
+     1852
+    ],
+    [
+     "217.74.70.164",
+     "?",
+     632
+    ],
+    [
+     "217.74.71.147",
+     "?",
+     416
+    ],
+    [
+     "52.223.40.198",
+     "?",
+     268
+    ],
+    [
+     "217.74.71.132",
+     "?",
+     256
+    ],
+    [
+     "151.101.192.239",
+     "?",
+     236
+    ],
+    [
+     "13.107.42.14",
+     "?",
+     236
+    ],
+    [
+     "13.107.21.200",
+     "?",
+     232
+    ],
+    [
+     "40.77.226.250",
+     "?",
+     216
+    ]
+   ],
+   "alerts_by_phase": {
+    "service_stop": [
+     [
+      "192.168.96.4",
+      "inet-firewall",
+      24
+     ],
+     [
+      "54.72.26.30",
+      "?",
+      8
+     ],
+     [
+      "34.251.243.172",
+      "?",
+      4
+     ],
+     [
+      "54.194.244.117",
+      "?",
+      4
+     ],
+     [
+      "54.75.68.230",
+      "?",
+      4
+     ],
+     [
+      "34.202.206.65",
+      "?",
+      4
+     ]
+    ],
+    "dnsteal": [
+     [
+      "192.168.96.4",
+      "inet-firewall",
+      28
+     ],
+     [
+      "54.72.26.30",
+      "?",
+      8
+     ],
+     [
+      "34.251.243.172",
+      "?",
+      4
+     ],
+     [
+      "54.194.244.117",
+      "?",
+      4
+     ],
+     [
+      "54.75.68.230",
+      "?",
+      4
+     ],
+     [
+      "34.202.206.65",
+      "?",
+      4
+     ]
+    ],
+    "network_scans": [
+     [
+      "10.132.56.81",
+      "vpn",
+      5275
+     ],
+     [
+      "192.168.96.4",
+      "inet-firewall",
+      82
+     ],
+     [
+      "10.132.56.171",
+      "mail",
+      28
+     ],
+     [
+      "151.101.14.208",
+      "?",
+      24
+     ],
+     [
+      "151.101.1.188",
+      "?",
+      24
+     ],
+     [
+      "151.101.113.188",
+      "?",
+      20
+     ]
+    ],
+    "service_scans": [
+     [
+      "10.132.56.81",
+      "vpn",
+      5275
+     ],
+     [
+      "192.168.96.4",
+      "inet-firewall",
+      82
+     ],
+     [
+      "10.132.56.171",
+      "mail",
+      28
+     ],
+     [
+      "151.101.14.208",
+      "?",
+      24
+     ],
+     [
+      "151.101.1.188",
+      "?",
+      24
+     ],
+     [
+      "151.101.113.188",
+      "?",
+      20
+     ]
+    ],
+    "wpscan": [
+     [
+      "10.132.56.81",
+      "vpn",
+      5275
+     ],
+     [
+      "192.168.96.4",
+      "inet-firewall",
+      82
+     ],
+     [
+      "10.132.56.171",
+      "mail",
+      28
+     ],
+     [
+      "151.101.14.208",
+      "?",
+      24
+     ],
+     [
+      "151.101.1.188",
+      "?",
+      24
+     ],
+     [
+      "151.101.113.188",
+      "?",
+      20
+     ]
+    ],
+    "dirb": [
+     [
+      "10.132.56.81",
+      "vpn",
+      5275
+     ],
+     [
+      "192.168.96.4",
+      "inet-firewall",
+      82
+     ],
+     [
+      "10.132.56.171",
+      "mail",
+      28
+     ],
+     [
+      "151.101.14.208",
+      "?",
+      24
+     ],
+     [
+      "151.101.1.188",
+      "?",
+      24
+     ],
+     [
+      "151.101.113.188",
+      "?",
+      20
+     ]
+    ],
+    "webshell": [
+     [
+      "10.132.56.81",
+      "vpn",
+      5275
+     ],
+     [
+      "192.168.96.4",
+      "inet-firewall",
+      82
+     ],
+     [
+      "10.132.56.171",
+      "mail",
+      28
+     ],
+     [
+      "151.101.14.208",
+      "?",
+      24
+     ],
+     [
+      "151.101.1.188",
+      "?",
+      24
+     ],
+     [
+      "151.101.113.188",
+      "?",
+      20
+     ]
+    ],
+    "cracking": [
+     [
+      "10.132.56.81",
+      "vpn",
+      5351
+     ],
+     [
+      "192.168.96.4",
+      "inet-firewall",
+      160
+     ],
+     [
+      "10.132.56.171",
+      "mail",
+      48
+     ],
+     [
+      "104.16.100.29",
+      "?",
+      40
+     ],
+     [
+      "104.18.27.208",
+      "?",
+      40
+     ],
+     [
+      "10.132.57.136",
+      "webserver",
+      38
+     ]
+    ],
+    "reverse_shell": [
+     [
+      "10.132.56.171",
+      "mail",
+      12
+     ],
+     [
+      "10.132.57.136",
+      "webserver",
+      12
+     ]
+    ],
+    "privilege_escalation": [
+     [
+      "10.132.56.171",
+      "mail",
+      12
+     ],
+     [
+      "10.132.57.136",
+      "webserver",
+      12
+     ]
+    ]
+   },
+   "offsets": {
+    "192.168.96.4": {
+     "role": "inet-firewall",
+     "best_offset_min": 0,
+     "overlap_at_best": 15115,
+     "overlap_at_zero": 15115,
+     "alert_minutes": 689,
+     "flow_minutes": 5985
+    },
+    "10.132.56.81": {
+     "role": "vpn",
+     "best_offset_min": 0,
+     "overlap_at_best": 8532,
+     "overlap_at_zero": 8532,
+     "alert_minutes": 348,
+     "flow_minutes": 4788
+    },
+    "10.132.57.136": {
+     "role": "webserver",
+     "best_offset_min": 0,
+     "overlap_at_best": 1905,
+     "overlap_at_zero": 1905,
+     "alert_minutes": 449,
+     "flow_minutes": 4786
+    }
+   },
+   "redesign_windows": [
+    {
+     "role_cli": "attacker_0",
+     "client_ip": "192.168.96.3",
+     "window": 1825488,
+     "mal_flows": 422,
+     "all_flows": 425,
+     "alerts": 8
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "192.168.127.254",
+     "window": 1825240,
+     "mal_flows": 7,
+     "all_flows": 71,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "192.168.96.4",
+     "window": 1825488,
+     "mal_flows": 2,
+     "all_flows": 309,
+     "alerts": 82
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "192.168.96.4",
+     "window": 1825489,
+     "mal_flows": 1,
+     "all_flows": 174,
+     "alerts": 34
+    },
+    {
+     "role_cli": "intranet_server",
+     "client_ip": "172.21.241.88",
+     "window": 1825488,
+     "mal_flows": 1,
+     "all_flows": 22,
+     "alerts": 0
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.132.56.81",
+     "window": 1825488,
+     "mal_flows": 4049,
+     "all_flows": 4627,
+     "alerts": 5275
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.132.56.81",
+     "window": 1825489,
+     "mal_flows": 358,
+     "all_flows": 451,
+     "alerts": 24
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.132.56.81",
+     "window": 1825490,
+     "mal_flows": 152,
+     "all_flows": 353,
+     "alerts": 52
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.132.56.81",
+     "window": 1825491,
+     "mal_flows": 114,
+     "all_flows": 201,
+     "alerts": 0
+    }
+   ]
+  },
+  "wheeler": {
+   "flows": 536206,
+   "attack_flows": 112570,
+   "phases": [
+    [
+     "service_stop",
+     1643434044.0,
+     1643434046.0
+    ],
+    [
+     "dnsteal",
+     1643434046.0,
+     1643437646.0
+    ],
+    [
+     "network_scans",
+     1643528113.0,
+     1643528343.0
+    ],
+    [
+     "service_scans",
+     1643528343.0,
+     1643528369.0
+    ],
+    [
+     "dirb",
+     1643528369.0,
+     1643529364.0
+    ],
+    [
+     "wpscan",
+     1643529364.0,
+     1643529406.0
+    ],
+    [
+     "webshell",
+     1643529406.0,
+     1643529428.0
+    ],
+    [
+     "reverse_shell",
+     1643565072.0,
+     1643565112.0
+    ],
+    [
+     "privilege_escalation",
+     1643565112.0,
+     1643565140.0
+    ]
+   ],
+   "identities": [
+    {
+     "role_cli": "attacker_0",
+     "client_ip": "172.27.181.218",
+     "in_phase": true,
+     "flows": 2062,
+     "labels": [
+      "service_scan"
+     ]
+    },
+    {
+     "role_cli": "external",
+     "client_ip": "external",
+     "in_phase": true,
+     "flows": 43644,
+     "labels": [
+      "check_df",
+      "check_last",
+      "check_pwd",
+      "check_uptime"
+     ]
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "172.27.183.254",
+     "in_phase": false,
+     "flows": 19172,
+     "labels": [
+      "data exfiltration"
+     ]
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "172.27.183.254",
+     "in_phase": true,
+     "flows": 5,
+     "labels": [
+      "data exfiltration"
+     ]
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.38.243.125",
+     "in_phase": true,
+     "flows": 47687,
+     "labels": [
+      "check_df",
+      "check_last",
+      "check_pwd",
+      "check_uptime"
+     ]
+    }
+   ],
+   "alerts_by_ip": [
+    [
+     "10.38.243.125",
+     "vpn",
+     459414
+    ],
+    [
+     "10.38.243.24",
+     "webserver",
+     29148
+    ],
+    [
+     "10.38.242.195",
+     "mail",
+     27627
+    ],
+    [
+     "172.27.180.4",
+     "inet-firewall",
+     18298
+    ],
+    [
+     "13.107.21.200",
+     "?",
+     360
+    ],
+    [
+     "13.107.42.14",
+     "?",
+     360
+    ],
+    [
+     "192.168.2.114",
+     "intranet_server",
+     346
+    ],
+    [
+     "151.101.194.133",
+     "?",
+     292
+    ],
+    [
+     "52.223.40.198",
+     "?",
+     288
+    ],
+    [
+     "13.107.213.44",
+     "?",
+     232
+    ],
+    [
+     "194.0.59.42",
+     "?",
+     192
+    ],
+    [
+     "151.101.194.110",
+     "?",
+     188
+    ]
+   ],
+   "alerts_by_phase": {
+    "service_stop": [
+     [
+      "10.38.242.230",
+      "cloud_share",
+      12
+     ],
+     [
+      "172.27.180.4",
+      "inet-firewall",
+      12
+     ]
+    ],
+    "dnsteal": [
+     [
+      "10.38.243.125",
+      "vpn",
+      202
+     ],
+     [
+      "10.38.243.24",
+      "webserver",
+      42
+     ],
+     [
+      "10.38.242.195",
+      "mail",
+      32
+     ],
+     [
+      "172.27.180.4",
+      "inet-firewall",
+      14
+     ],
+     [
+      "10.38.242.230",
+      "cloud_share",
+      12
+     ],
+     [
+      "192.168.2.114",
+      "intranet_server",
+      8
+     ]
+    ],
+    "network_scans": [
+     [
+      "10.38.243.125",
+      "vpn",
+      130970
+     ],
+     [
+      "172.27.180.4",
+      "inet-firewall",
+      196
+     ],
+     [
+      "172.27.181.218",
+      "attacker_0",
+      45
+     ],
+     [
+      "10.38.242.195",
+      "mail",
+      44
+     ],
+     [
+      "10.38.243.24",
+      "webserver",
+      40
+     ],
+     [
+      "151.101.194.63",
+      "?",
+      40
+     ]
+    ],
+    "service_scans": [
+     [
+      "10.38.243.125",
+      "vpn",
+      130970
+     ],
+     [
+      "172.27.180.4",
+      "inet-firewall",
+      196
+     ],
+     [
+      "172.27.181.218",
+      "attacker_0",
+      45
+     ],
+     [
+      "10.38.242.195",
+      "mail",
+      44
+     ],
+     [
+      "10.38.243.24",
+      "webserver",
+      40
+     ],
+     [
+      "151.101.194.63",
+      "?",
+      40
+     ]
+    ],
+    "dirb": [
+     [
+      "10.38.243.125",
+      "vpn",
+      419786
+     ],
+     [
+      "172.27.180.4",
+      "inet-firewall",
+      230
+     ],
+     [
+      "10.38.243.24",
+      "webserver",
+      120
+     ],
+     [
+      "10.38.242.195",
+      "mail",
+      108
+     ],
+     [
+      "172.27.181.218",
+      "attacker_0",
+      45
+     ],
+     [
+      "151.101.194.63",
+      "?",
+      40
+     ]
+    ],
+    "wpscan": [
+     [
+      "10.38.243.125",
+      "vpn",
+      288816
+     ],
+     [
+      "10.38.243.24",
+      "webserver",
+      80
+     ],
+     [
+      "10.38.242.195",
+      "mail",
+      64
+     ],
+     [
+      "172.27.180.4",
+      "inet-firewall",
+      34
+     ],
+     [
+      "13.107.42.14",
+      "?",
+      16
+     ],
+     [
+      "34.202.206.65",
+      "?",
+      4
+     ]
+    ],
+    "webshell": [
+     [
+      "10.38.243.125",
+      "vpn",
+      288816
+     ],
+     [
+      "10.38.243.24",
+      "webserver",
+      80
+     ],
+     [
+      "10.38.242.195",
+      "mail",
+      64
+     ],
+     [
+      "172.27.180.4",
+      "inet-firewall",
+      34
+     ],
+     [
+      "13.107.42.14",
+      "?",
+      16
+     ],
+     [
+      "34.202.206.65",
+      "?",
+      4
+     ]
+    ],
+    "reverse_shell": [
+     [
+      "10.38.243.24",
+      "webserver",
+      118
+     ],
+     [
+      "172.27.180.4",
+      "inet-firewall",
+      114
+     ],
+     [
+      "10.38.242.195",
+      "mail",
+      112
+     ],
+     [
+      "10.38.243.125",
+      "vpn",
+      18
+     ],
+     [
+      "18.204.74.96",
+      "?",
+      16
+     ],
+     [
+      "40.70.147.2",
+      "?",
+      12
+     ]
+    ],
+    "privilege_escalation": [
+     [
+      "10.38.243.24",
+      "webserver",
+      118
+     ],
+     [
+      "172.27.180.4",
+      "inet-firewall",
+      114
+     ],
+     [
+      "10.38.242.195",
+      "mail",
+      112
+     ],
+     [
+      "10.38.243.125",
+      "vpn",
+      18
+     ],
+     [
+      "18.204.74.96",
+      "?",
+      16
+     ],
+     [
+      "40.70.147.2",
+      "?",
+      12
+     ]
+    ]
+   },
+   "offsets": {
+    "10.38.243.125": {
+     "role": "vpn",
+     "best_offset_min": -15,
+     "overlap_at_best": 56628,
+     "overlap_at_zero": 39939,
+     "alert_minutes": 1474,
+     "flow_minutes": 4769
+    },
+    "10.38.243.24": {
+     "role": "webserver",
+     "best_offset_min": 0,
+     "overlap_at_best": 28891,
+     "overlap_at_zero": 28891,
+     "alert_minutes": 3044,
+     "flow_minutes": 4968
+    },
+    "10.38.242.195": {
+     "role": "mail",
+     "best_offset_min": 0,
+     "overlap_at_best": 11702,
+     "overlap_at_zero": 11702,
+     "alert_minutes": 2874,
+     "flow_minutes": 3979
+    }
+   },
+   "redesign_windows": [
+    {
+     "role_cli": "attacker_0",
+     "client_ip": "172.27.181.218",
+     "window": 1826142,
+     "mal_flows": 2062,
+     "all_flows": 2065,
+     "alerts": 45
+    },
+    {
+     "role_cli": "external",
+     "client_ip": "external",
+     "window": 1826142,
+     "mal_flows": 40760,
+     "all_flows": 41219,
+     "alerts": 0
+    },
+    {
+     "role_cli": "external",
+     "client_ip": "external",
+     "window": 1826143,
+     "mal_flows": 2884,
+     "all_flows": 2929,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "172.27.183.254",
+     "window": 1826037,
+     "mal_flows": 5,
+     "all_flows": 53,
+     "alerts": 0
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.38.243.125",
+     "window": 1826142,
+     "mal_flows": 41769,
+     "all_flows": 42024,
+     "alerts": 130970
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.38.243.125",
+     "window": 1826143,
+     "mal_flows": 5918,
+     "all_flows": 6061,
+     "alerts": 288816
+    }
+   ]
+  },
+  "wilson": {
+   "flows": 629553,
+   "attack_flows": 61540,
+   "phases": [
+    [
+     "service_stop",
+     1644144435.0,
+     1644144437.0
+    ],
+    [
+     "dnsteal",
+     1644144437.0,
+     1644148037.0
+    ],
+    [
+     "network_scans",
+     1644231437.0,
+     1644231553.0
+    ],
+    [
+     "service_scans",
+     1644231553.0,
+     1644231584.0
+    ],
+    [
+     "dirb",
+     1644231584.0,
+     1644232793.0
+    ],
+    [
+     "wpscan",
+     1644232793.0,
+     1644232827.0
+    ],
+    [
+     "webshell",
+     1644232827.0,
+     1644232839.0
+    ],
+    [
+     "cracking",
+     1644232839.0,
+     1644234460.0
+    ],
+    [
+     "reverse_shell",
+     1644234460.0,
+     1644234498.0
+    ],
+    [
+     "privilege_escalation",
+     1644234498.0,
+     1644234533.0
+    ]
+   ],
+   "identities": [
+    {
+     "role_cli": "attacker_0",
+     "client_ip": "192.168.226.71",
+     "in_phase": true,
+     "flows": 3758,
+     "labels": [
+      "service_scan"
+     ]
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "192.168.239.254",
+     "in_phase": false,
+     "flows": 21214,
+     "labels": [
+      "data exfiltration"
+     ]
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "192.168.239.254",
+     "in_phase": true,
+     "flows": 5,
+     "labels": [
+      "data exfiltration"
+     ]
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "192.168.224.4",
+     "in_phase": true,
+     "flows": 6,
+     "labels": [
+      "online_cracking"
+     ]
+    },
+    {
+     "role_cli": "intranet_server",
+     "client_ip": "172.26.243.167",
+     "in_phase": true,
+     "flows": 1,
+     "labels": [
+      "online_cracking"
+     ]
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.182.193.78",
+     "in_phase": true,
+     "flows": 36556,
+     "labels": [
+      "check_whoami",
+      "check_wp_config",
+      "dirb_scan",
+      "dns_brute_force_start"
+     ]
+    }
+   ],
+   "alerts_by_ip": [
+    [
+     "10.182.193.78",
+     "vpn",
+     435369
+    ],
+    [
+     "10.182.194.5",
+     "webserver",
+     41738
+    ],
+    [
+     "10.182.193.181",
+     "mail",
+     41700
+    ],
+    [
+     "192.168.224.4",
+     "inet-firewall",
+     15168
+    ],
+    [
+     "104.103.95.102",
+     "?",
+     512
+    ],
+    [
+     "13.107.21.200",
+     "?",
+     480
+    ],
+    [
+     "13.107.42.14",
+     "?",
+     384
+    ],
+    [
+     "52.223.40.198",
+     "?",
+     348
+    ],
+    [
+     "199.232.196.124",
+     "?",
+     240
+    ],
+    [
+     "151.101.194.217",
+     "?",
+     232
+    ],
+    [
+     "185.117.134.136",
+     "?",
+     224
+    ],
+    [
+     "151.101.194.133",
+     "?",
+     204
+    ]
+   ],
+   "alerts_by_phase": {
+    "service_stop": [
+     [
+      "10.182.193.181",
+      "mail",
+      172
+     ],
+     [
+      "10.182.194.5",
+      "webserver",
+      172
+     ]
+    ],
+    "dnsteal": [
+     [
+      "10.182.193.181",
+      "mail",
+      1036
+     ],
+     [
+      "10.182.194.5",
+      "webserver",
+      1032
+     ],
+     [
+      "10.182.193.78",
+      "vpn",
+      41
+     ],
+     [
+      "192.168.224.4",
+      "inet-firewall",
+      32
+     ],
+     [
+      "151.101.194.133",
+      "?",
+      12
+     ],
+     [
+      "151.101.192.217",
+      "?",
+      8
+     ]
+    ],
+    "network_scans": [
+     [
+      "10.182.193.78",
+      "vpn",
+      5703
+     ],
+     [
+      "10.182.193.181",
+      "mail",
+      140
+     ],
+     [
+      "10.182.194.5",
+      "webserver",
+      120
+     ],
+     [
+      "192.168.224.4",
+      "inet-firewall",
+      64
+     ],
+     [
+      "192.168.226.71",
+      "attacker_0",
+      46
+     ],
+     [
+      "172.26.243.167",
+      "intranet_server",
+      14
+     ]
+    ],
+    "service_scans": [
+     [
+      "10.182.193.78",
+      "vpn",
+      5703
+     ],
+     [
+      "10.182.193.181",
+      "mail",
+      140
+     ],
+     [
+      "10.182.194.5",
+      "webserver",
+      120
+     ],
+     [
+      "192.168.224.4",
+      "inet-firewall",
+      64
+     ],
+     [
+      "192.168.226.71",
+      "attacker_0",
+      46
+     ],
+     [
+      "172.26.243.167",
+      "intranet_server",
+      14
+     ]
+    ],
+    "dirb": [
+     [
+      "10.182.193.78",
+      "vpn",
+      427088
+     ],
+     [
+      "10.182.193.181",
+      "mail",
+      480
+     ],
+     [
+      "10.182.194.5",
+      "webserver",
+      452
+     ],
+     [
+      "192.168.224.4",
+      "inet-firewall",
+      108
+     ],
+     [
+      "192.168.226.71",
+      "attacker_0",
+      46
+     ],
+     [
+      "13.107.21.200",
+      "?",
+      32
+     ]
+    ],
+    "wpscan": [
+     [
+      "10.182.193.78",
+      "vpn",
+      104503
+     ],
+     [
+      "10.182.193.181",
+      "mail",
+      268
+     ],
+     [
+      "10.182.194.5",
+      "webserver",
+      268
+     ]
+    ],
+    "webshell": [
+     [
+      "10.182.193.78",
+      "vpn",
+      104503
+     ],
+     [
+      "10.182.193.181",
+      "mail",
+      268
+     ],
+     [
+      "10.182.194.5",
+      "webserver",
+      268
+     ]
+    ],
+    "cracking": [
+     [
+      "10.182.193.78",
+      "vpn",
+      104504
+     ],
+     [
+      "10.182.193.181",
+      "mail",
+      616
+     ],
+     [
+      "10.182.194.5",
+      "webserver",
+      616
+     ],
+     [
+      "192.168.224.4",
+      "inet-firewall",
+      14
+     ],
+     [
+      "172.26.241.140",
+      "internal_employee_5",
+      1
+     ]
+    ],
+    "reverse_shell": [
+     [
+      "10.182.193.181",
+      "mail",
+      172
+     ],
+     [
+      "10.182.194.5",
+      "webserver",
+      172
+     ],
+     [
+      "10.182.193.78",
+      "vpn",
+      1
+     ]
+    ],
+    "privilege_escalation": [
+     [
+      "10.182.193.181",
+      "mail",
+      172
+     ],
+     [
+      "10.182.194.5",
+      "webserver",
+      172
+     ],
+     [
+      "10.182.193.78",
+      "vpn",
+      1
+     ]
+    ]
+   },
+   "offsets": {
+    "10.182.193.78": {
+     "role": "vpn",
+     "best_offset_min": -15,
+     "overlap_at_best": 35081,
+     "overlap_at_zero": 23053,
+     "alert_minutes": 511,
+     "flow_minutes": 5575
+    },
+    "10.182.194.5": {
+     "role": "webserver",
+     "best_offset_min": 0,
+     "overlap_at_best": 41707,
+     "overlap_at_zero": 41707,
+     "alert_minutes": 3744,
+     "flow_minutes": 8640
+    },
+    "10.182.193.181": {
+     "role": "mail",
+     "best_offset_min": 0,
+     "overlap_at_best": 17753,
+     "overlap_at_zero": 17753,
+     "alert_minutes": 3732,
+     "flow_minutes": 4772
+    }
+   },
+   "redesign_windows": [
+    {
+     "role_cli": "attacker_0",
+     "client_ip": "192.168.226.71",
+     "window": 1826923,
+     "mal_flows": 3758,
+     "all_flows": 3761,
+     "alerts": 46
+    },
+    {
+     "role_cli": "inet-dns",
+     "client_ip": "192.168.239.254",
+     "window": 1826827,
+     "mal_flows": 5,
+     "all_flows": 10,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "192.168.224.4",
+     "window": 1826925,
+     "mal_flows": 2,
+     "all_flows": 122,
+     "alerts": 0
+    },
+    {
+     "role_cli": "inet-firewall",
+     "client_ip": "192.168.224.4",
+     "window": 1826926,
+     "mal_flows": 4,
+     "all_flows": 142,
+     "alerts": 14
+    },
+    {
+     "role_cli": "intranet_server",
+     "client_ip": "172.26.243.167",
+     "window": 1826925,
+     "mal_flows": 1,
+     "all_flows": 8,
+     "alerts": 0
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.182.193.78",
+     "window": 1826923,
+     "mal_flows": 26913,
+     "all_flows": 27527,
+     "alerts": 5703
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.182.193.78",
+     "window": 1826924,
+     "mal_flows": 6598,
+     "all_flows": 6776,
+     "alerts": 316882
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.182.193.78",
+     "window": 1826925,
+     "mal_flows": 2552,
+     "all_flows": 2585,
+     "alerts": 104503
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.182.193.78",
+     "window": 1826926,
+     "mal_flows": 363,
+     "all_flows": 406,
+     "alerts": 0
+    },
+    {
+     "role_cli": "vpn",
+     "client_ip": "10.182.193.78",
+     "window": 1826927,
+     "mal_flows": 130,
+     "all_flows": 353,
+     "alerts": 1
+    }
+   ]
+  }
+ }
+}
