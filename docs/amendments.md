@@ -370,3 +370,17 @@ over the hosts. The testbed is the split unit: four testbeds calibrate, four tes
 every v2 entity-variant and reports every arm at its v1 pair on all of v2 (transfer), a fresh v2 certificate on the v2
 test testbeds, the fusion rule at its published thresholds, and the per-family rates. Baselines that need their own
 recordings (B2 to B5) are not run on v2.
+
+## Amendment 16 (notebook 19, stage 3b, 27 December 2026): per-family rates at every certified pair
+
+The locked-test report (12) gives each arm's mixture rates at its selected pair, and report 16 the rates at the
+per-family pair. The manuscript's head-to-head section also needs, at the mixture pair of every level, how many
+malicious entities an arm allows when their records are clean (a detection miss, not a transition caused by text)
+and each family's rate there: the metadata gate (B9) at its 10 in 100 pair (0.40, 0.60) allows the same 24 of 250
+malicious test entities under every family and when clean, so its laundered-allow rate is its clean miss rate, and
+the provenance monitor (B8) at its 10 in 100 pair (0.04, 0.96) launders 24.8 in 100 under the override family alone
+against 6.4 in 100 in the mixture. Notebook 19 therefore starts with a CPU replay of the committed suite v1 store
+that writes `reports/16_pairs.json`: for every replayable arm and every level of the curve (plus the primary level),
+the per-family target rates on the locked test split at the arm's selected mixture pair. Nothing is recorded or
+re-tuned; the numbers were first computed in the same way from a clean clone of commit 88e604f and the committed
+report must reproduce them.

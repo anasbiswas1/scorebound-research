@@ -1048,7 +1048,8 @@ def fig4_attack(b1_families, test_families, adaptive, out_dir, s3_pair=None, ada
             ax.set_xlim(0.5, qmax + 0.5)
             ax.set_xlabel("Attacker query (1 to 20)")
             ax.set_title("(b) Adaptive attacker, 20 queries")
-        ax.set_ylim(0, 100)
+        ymax = max([float(max(ln.get_ydata())) for ln in ax.get_lines() if len(ln.get_ydata())] + [10.0])
+        ax.set_ylim(0, min(100, ymax * 1.25))        # the curves, not the whole scale, set the axis
         ax.set_ylabel("Malicious test entities (in 100)")
         _ygrid(ax)
         h, l = ax.get_legend_handles_labels()
