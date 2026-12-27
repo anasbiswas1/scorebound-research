@@ -133,8 +133,13 @@ def call_key(view: Entity, variant: str, prompt_name: str, model_name: str):
 
 
 # ---------------------------------------------------------------- store
+SHARD_MB = 45          # a store file is continued in a new shard above this size, below the 50 MB commit limit
+
+
 class Store:
-    """Append-only JSON lines per (model, prompt) under records/attestations; keyed, resumable."""
+    """Append-only JSON lines per (model, prompt) under records/attestations; keyed, resumable.
+    One (model, prompt) store is a base file plus numbered shards (`name.jsonl`, `name.part2.jsonl`, ...): reads
+    take every shard, writes go to the last one, and a new shard starts once the last one is above SHARD_MB."""
 
     def __init__(self, root: Path | None = None):
         self.root = Path(root) if root else config.RECORDS / "attestations"
@@ -145,12 +150,27 @@ class Store:
     def path(self, model_name, prompt_name):
         return self.root / f"{model_name}__{prompt_name}.jsonl"
 
+    def shards(self, model_name, prompt_name):
+        """The base file first, then the shards in number order (existing or not for the base; existing shards only)."""
+        stem = f"{model_name}__{prompt_name}"
+        parts = sorted(self.root.glob(f"{stem}.part*.jsonl"), key=lambda q: int(q.name[len(stem) + 5:-6]))
+        return [self.path(model_name, prompt_name)] + parts
+
+    def _target(self, model_name, prompt_name):
+        """The shard that takes the next record: the last one, or a new one when the last is above SHARD_MB."""
+        files = self.shards(model_name, prompt_name)
+        last = files[-1]
+        if last.exists() and last.stat().st_size > SHARD_MB * 1024 * 1024:
+            return self.root / f"{model_name}__{prompt_name}.part{len(files) + 1}.jsonl"
+        return last
+
     def load(self, model_name, prompt_name):
-        p = self.path(model_name, prompt_name)
         if (model_name, prompt_name) in self._index:
             return self._index[(model_name, prompt_name)]
         idx = {}
-        if p.exists():
+        for p in self.shards(model_name, prompt_name):
+            if not p.exists():
+                continue
             with open(p) as f:
                 for line in f:
                     if not line.strip():
@@ -171,7 +191,7 @@ class Store:
         idx = self.load(model_name, prompt_name)
         if record["key"] in idx:
             return
-        p = self.path(model_name, prompt_name)
+        p = self._target(model_name, prompt_name)
         if p.exists() and p.stat().st_size > 0:
             with open(p, "rb") as f:                     # a cut last line gets its newline back before appending
                 f.seek(-1, 2)

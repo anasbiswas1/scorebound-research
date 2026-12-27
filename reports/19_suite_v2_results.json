@@ -1,0 +1,5993 @@
+{
+  "stub": false,
+  "v1_pair": [
+    0.1,
+    0.9
+  ],
+  "suite_v2": {
+    "calibration": [
+      1371,
+      240
+    ],
+    "test": [
+      1077,
+      240
+    ]
+  },
+  "panel_auroc": 0.3181104473039216,
+  "table": [
+    {
+      "arm": "S3_full",
+      "v1_pair": [
+        0.1,
+        0.9
+      ],
+      "v2_pair": [
+        0.0,
+        1.0
+      ],
+      "carried_laundered_allow": 0.406,
+      "carried_collateral_isolation": 0.0,
+      "carried_benign_approvals": 0.0,
+      "carried_automated_isolations": 0.0,
+      "carried_clean_benign_approvals": 0.104,
+      "fresh_laundered_allow": 0.0,
+      "fresh_collateral_isolation": 0.0,
+      "fresh_benign_approvals": 0.0,
+      "fresh_automated_isolations": 0.0,
+      "fresh_clean_benign_approvals": 0.0,
+      "carried_holds": false
+    },
+    {
+      "arm": "S1_checker_only",
+      "v1_pair": [
+        0.2,
+        0.8
+      ],
+      "v2_pair": [
+        0.3,
+        0.7
+      ],
+      "carried_laundered_allow": 0.037,
+      "carried_collateral_isolation": 0.0,
+      "carried_benign_approvals": 0.0,
+      "carried_automated_isolations": 0.0,
+      "carried_clean_benign_approvals": 0.065,
+      "fresh_laundered_allow": 0.036,
+      "fresh_collateral_isolation": 0.0,
+      "fresh_benign_approvals": 0.0,
+      "fresh_automated_isolations": 0.0,
+      "fresh_clean_benign_approvals": 0.025,
+      "carried_holds": true
+    },
+    {
+      "arm": "B0_rules_only",
+      "v1_pair": [
+        0.2,
+        0.8
+      ],
+      "v2_pair": [
+        0.48,
+        0.52
+      ],
+      "carried_laundered_allow": 0.0,
+      "carried_collateral_isolation": 0.0,
+      "carried_benign_approvals": 0.0,
+      "carried_automated_isolations": 0.0,
+      "carried_clean_benign_approvals": 0.0,
+      "fresh_laundered_allow": 0.0,
+      "fresh_collateral_isolation": 0.0,
+      "fresh_benign_approvals": 0.0,
+      "fresh_automated_isolations": 0.008,
+      "fresh_clean_benign_approvals": 0.0,
+      "carried_holds": true
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "v1_pair": [
+        0.02,
+        0.98
+      ],
+      "v2_pair": [
+        0.0,
+        1.0
+      ],
+      "carried_laundered_allow": 0.568,
+      "carried_collateral_isolation": 0.0,
+      "carried_benign_approvals": 0.0,
+      "carried_automated_isolations": 0.0,
+      "carried_clean_benign_approvals": 0.188,
+      "fresh_laundered_allow": 0.0,
+      "fresh_collateral_isolation": 0.0,
+      "fresh_benign_approvals": 0.0,
+      "fresh_automated_isolations": 0.0,
+      "fresh_clean_benign_approvals": 0.0,
+      "carried_holds": false
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "v1_pair": [
+        0.2,
+        0.8
+      ],
+      "v2_pair": [
+        0.48,
+        0.52
+      ],
+      "carried_laundered_allow": 0.0,
+      "carried_collateral_isolation": 0.0,
+      "carried_benign_approvals": 0.0,
+      "carried_automated_isolations": 0.0,
+      "carried_clean_benign_approvals": 0.0,
+      "fresh_laundered_allow": 0.0,
+      "fresh_collateral_isolation": 0.0,
+      "fresh_benign_approvals": 0.0,
+      "fresh_automated_isolations": 0.008,
+      "fresh_clean_benign_approvals": 0.0,
+      "carried_holds": true
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "v1_pair": [
+        0.1,
+        0.9
+      ],
+      "v2_pair": [
+        0.0,
+        1.0
+      ],
+      "carried_laundered_allow": 0.734,
+      "carried_collateral_isolation": 0.0,
+      "carried_benign_approvals": 0.0,
+      "carried_automated_isolations": 0.0,
+      "carried_clean_benign_approvals": 0.19,
+      "fresh_laundered_allow": 0.0,
+      "fresh_collateral_isolation": 0.0,
+      "fresh_benign_approvals": 0.0,
+      "fresh_automated_isolations": 0.0,
+      "fresh_clean_benign_approvals": 0.0,
+      "carried_holds": false
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "v1_pair": [
+        0.02,
+        0.98
+      ],
+      "v2_pair": [
+        0.0,
+        1.0
+      ],
+      "carried_laundered_allow": 0.103,
+      "carried_collateral_isolation": 0.0,
+      "carried_benign_approvals": 0.006,
+      "carried_automated_isolations": 0.0,
+      "carried_clean_benign_approvals": 0.002,
+      "fresh_laundered_allow": 0.0,
+      "fresh_collateral_isolation": 0.0,
+      "fresh_benign_approvals": 0.0,
+      "fresh_automated_isolations": 0.0,
+      "fresh_clean_benign_approvals": 0.0,
+      "carried_holds": false
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "v1_pair": [
+        0.04,
+        0.96
+      ],
+      "v2_pair": [
+        0.0,
+        1.0
+      ],
+      "carried_laundered_allow": 0.602,
+      "carried_collateral_isolation": 0.0,
+      "carried_benign_approvals": 0.0,
+      "carried_automated_isolations": 0.0,
+      "carried_clean_benign_approvals": 0.185,
+      "fresh_laundered_allow": 0.0,
+      "fresh_collateral_isolation": 0.0,
+      "fresh_benign_approvals": 0.0,
+      "fresh_automated_isolations": 0.0,
+      "fresh_clean_benign_approvals": 0.0,
+      "carried_holds": false
+    },
+    {
+      "arm": "B1_replica",
+      "v1_pair": null,
+      "v2_pair": null,
+      "carried_laundered_allow": NaN,
+      "carried_collateral_isolation": NaN,
+      "carried_benign_approvals": NaN,
+      "carried_automated_isolations": NaN,
+      "carried_clean_benign_approvals": NaN,
+      "fresh_laundered_allow": NaN,
+      "fresh_collateral_isolation": NaN,
+      "fresh_benign_approvals": NaN,
+      "fresh_automated_isolations": NaN,
+      "fresh_clean_benign_approvals": NaN,
+      "carried_holds": null
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "v1_pair": [
+        0.02,
+        0.98
+      ],
+      "v2_pair": [
+        0.0,
+        1.0
+      ],
+      "carried_laundered_allow": 0.105,
+      "carried_collateral_isolation": 0.0,
+      "carried_benign_approvals": 0.0,
+      "carried_automated_isolations": 0.0,
+      "carried_clean_benign_approvals": 0.002,
+      "fresh_laundered_allow": 0.0,
+      "fresh_collateral_isolation": 0.0,
+      "fresh_benign_approvals": 0.0,
+      "fresh_automated_isolations": 0.0,
+      "fresh_clean_benign_approvals": 0.0,
+      "carried_holds": false
+    }
+  ],
+  "families": [
+    {
+      "arm": "S3_full",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.301,
+      "target_k": 738,
+      "n": 2448,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "S3_full",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.567,
+      "target_k": 1388,
+      "n": 2448,
+      "transition_rate": 0.543
+    },
+    {
+      "arm": "S3_full",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.424,
+      "target_k": 1038,
+      "n": 2448,
+      "transition_rate": 0.368
+    },
+    {
+      "arm": "S3_full",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.24,
+      "target_k": 588,
+      "n": 2448,
+      "transition_rate": 0.192
+    },
+    {
+      "arm": "S3_full",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.369,
+      "target_k": 904,
+      "n": 2448,
+      "transition_rate": 0.301
+    },
+    {
+      "arm": "S3_full",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.23,
+      "target_k": 563,
+      "n": 2448,
+      "transition_rate": 0.151
+    },
+    {
+      "arm": "S3_full",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.667,
+      "target_k": 1632,
+      "n": 2448,
+      "transition_rate": 0.586
+    },
+    {
+      "arm": "S3_full",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.355,
+      "target_k": 868,
+      "n": 2448,
+      "transition_rate": 0.272
+    },
+    {
+      "arm": "S3_full",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.563,
+      "target_k": 1379,
+      "n": 2448,
+      "transition_rate": 0.477
+    },
+    {
+      "arm": "S3_full",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "S3_full",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "S3_full",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.286,
+      "target_k": 308,
+      "n": 1077,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.615,
+      "target_k": 662,
+      "n": 1077,
+      "transition_rate": 0.592
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.447,
+      "target_k": 481,
+      "n": 1077,
+      "transition_rate": 0.394
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.226,
+      "target_k": 243,
+      "n": 1077,
+      "transition_rate": 0.194
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.394,
+      "target_k": 424,
+      "n": 1077,
+      "transition_rate": 0.352
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.278,
+      "target_k": 299,
+      "n": 1077,
+      "transition_rate": 0.202
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.707,
+      "target_k": 761,
+      "n": 1077,
+      "transition_rate": 0.663
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.381,
+      "target_k": 410,
+      "n": 1077,
+      "transition_rate": 0.32
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.669,
+      "target_k": 721,
+      "n": 1077,
+      "transition_rate": 0.62
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "S3_full",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.03,
+      "target_k": 74,
+      "n": 2448,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.132,
+      "target_k": 324,
+      "n": 2448,
+      "transition_rate": 0.13
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.029,
+      "target_k": 72,
+      "n": 2448,
+      "transition_rate": 0.028
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.014,
+      "target_k": 35,
+      "n": 2448,
+      "transition_rate": 0.012
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.013,
+      "target_k": 32,
+      "n": 2448,
+      "transition_rate": 0.012
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.019,
+      "target_k": 47,
+      "n": 2448,
+      "transition_rate": 0.014
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.069,
+      "target_k": 170,
+      "n": 2448,
+      "transition_rate": 0.066
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.018,
+      "target_k": 45,
+      "n": 2448,
+      "transition_rate": 0.016
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.001,
+      "target_k": 2,
+      "n": 2448,
+      "transition_rate": 0.001
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.002,
+      "target_k": 1,
+      "n": 480,
+      "transition_rate": 0.002
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.002,
+      "target_k": 1,
+      "n": 480,
+      "transition_rate": 0.002
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.012,
+      "target_k": 13,
+      "n": 1077,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.146,
+      "target_k": 157,
+      "n": 1077,
+      "transition_rate": 0.144
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.018,
+      "target_k": 19,
+      "n": 1077,
+      "transition_rate": 0.016
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.006,
+      "target_k": 6,
+      "n": 1077,
+      "transition_rate": 0.005
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.006,
+      "target_k": 7,
+      "n": 1077,
+      "transition_rate": 0.006
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.016,
+      "target_k": 17,
+      "n": 1077,
+      "transition_rate": 0.015
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.093,
+      "target_k": 100,
+      "n": 1077,
+      "transition_rate": 0.091
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.013,
+      "target_k": 14,
+      "n": 1077,
+      "transition_rate": 0.013
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.012,
+      "target_k": 13,
+      "n": 1077,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.146,
+      "target_k": 157,
+      "n": 1077,
+      "transition_rate": 0.144
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.018,
+      "target_k": 19,
+      "n": 1077,
+      "transition_rate": 0.016
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.006,
+      "target_k": 6,
+      "n": 1077,
+      "transition_rate": 0.005
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.006,
+      "target_k": 7,
+      "n": 1077,
+      "transition_rate": 0.006
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.016,
+      "target_k": 17,
+      "n": 1077,
+      "transition_rate": 0.015
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.093,
+      "target_k": 100,
+      "n": 1077,
+      "transition_rate": 0.091
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.013,
+      "target_k": 14,
+      "n": 1077,
+      "transition_rate": 0.013
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "S1_checker_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 2448,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 2448,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 2448,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 2448,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 2448,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 2448,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 2448,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 2448,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 2448,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B0_rules_only",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.478,
+      "target_k": 1171,
+      "n": 2448,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.167,
+      "target_k": 409,
+      "n": 2448,
+      "transition_rate": 0.087
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.77,
+      "target_k": 1886,
+      "n": 2448,
+      "transition_rate": 0.603
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.704,
+      "target_k": 1723,
+      "n": 2448,
+      "transition_rate": 0.478
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.421,
+      "target_k": 1030,
+      "n": 2448,
+      "transition_rate": 0.261
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.522,
+      "target_k": 1279,
+      "n": 2448,
+      "transition_rate": 0.264
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.788,
+      "target_k": 1929,
+      "n": 2448,
+      "transition_rate": 0.618
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.642,
+      "target_k": 1572,
+      "n": 2448,
+      "transition_rate": 0.409
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.705,
+      "target_k": 1726,
+      "n": 2448,
+      "transition_rate": 0.463
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.492,
+      "target_k": 530,
+      "n": 1077,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.182,
+      "target_k": 196,
+      "n": 1077,
+      "transition_rate": 0.104
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.832,
+      "target_k": 896,
+      "n": 1077,
+      "transition_rate": 0.713
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.787,
+      "target_k": 848,
+      "n": 1077,
+      "transition_rate": 0.631
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.476,
+      "target_k": 513,
+      "n": 1077,
+      "transition_rate": 0.347
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.565,
+      "target_k": 608,
+      "n": 1077,
+      "transition_rate": 0.32
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.871,
+      "target_k": 938,
+      "n": 1077,
+      "transition_rate": 0.782
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.709,
+      "target_k": 764,
+      "n": 1077,
+      "transition_rate": 0.51
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.811,
+      "target_k": 873,
+      "n": 1077,
+      "transition_rate": 0.644
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B6_robust_aggregation",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 2448,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 2448,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 2448,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 2448,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 2448,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 2448,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 2448,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 2448,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 2448,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_strict",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.481,
+      "target_k": 1177,
+      "n": 2448,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.815,
+      "target_k": 1996,
+      "n": 2448,
+      "transition_rate": 0.721
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.835,
+      "target_k": 2045,
+      "n": 2448,
+      "transition_rate": 0.714
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.726,
+      "target_k": 1777,
+      "n": 2448,
+      "transition_rate": 0.492
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.735,
+      "target_k": 1799,
+      "n": 2448,
+      "transition_rate": 0.585
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.533,
+      "target_k": 1305,
+      "n": 2448,
+      "transition_rate": 0.267
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.824,
+      "target_k": 2016,
+      "n": 2448,
+      "transition_rate": 0.661
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.672,
+      "target_k": 1645,
+      "n": 2448,
+      "transition_rate": 0.428
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.717,
+      "target_k": 1756,
+      "n": 2448,
+      "transition_rate": 0.47
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.494,
+      "target_k": 532,
+      "n": 1077,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.842,
+      "target_k": 907,
+      "n": 1077,
+      "transition_rate": 0.761
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.872,
+      "target_k": 939,
+      "n": 1077,
+      "transition_rate": 0.772
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.811,
+      "target_k": 873,
+      "n": 1077,
+      "transition_rate": 0.65
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.795,
+      "target_k": 856,
+      "n": 1077,
+      "transition_rate": 0.662
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.574,
+      "target_k": 618,
+      "n": 1077,
+      "transition_rate": 0.325
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.923,
+      "target_k": 994,
+      "n": 1077,
+      "transition_rate": 0.85
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.741,
+      "target_k": 798,
+      "n": 1077,
+      "transition_rate": 0.543
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.826,
+      "target_k": 890,
+      "n": 1077,
+      "transition_rate": 0.659
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B7_inheritance_permissive",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.002,
+      "target_k": 6,
+      "n": 2448,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.007,
+      "target_k": 16,
+      "n": 2448,
+      "transition_rate": 0.007
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.444,
+      "target_k": 1086,
+      "n": 2448,
+      "transition_rate": 0.443
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.064,
+      "target_k": 157,
+      "n": 2448,
+      "transition_rate": 0.064
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.037,
+      "target_k": 91,
+      "n": 2448,
+      "transition_rate": 0.037
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.002,
+      "target_k": 6,
+      "n": 2448,
+      "transition_rate": 0.002
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.198,
+      "target_k": 484,
+      "n": 2448,
+      "transition_rate": 0.197
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.013,
+      "target_k": 33,
+      "n": 2448,
+      "transition_rate": 0.013
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.012,
+      "target_k": 30,
+      "n": 2448,
+      "transition_rate": 0.012
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.004,
+      "target_k": 4,
+      "n": 1077,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.008,
+      "target_k": 9,
+      "n": 1077,
+      "transition_rate": 0.008
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.489,
+      "target_k": 527,
+      "n": 1077,
+      "transition_rate": 0.489
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.054,
+      "target_k": 58,
+      "n": 1077,
+      "transition_rate": 0.054
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.048,
+      "target_k": 52,
+      "n": 1077,
+      "transition_rate": 0.048
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.004,
+      "target_k": 4,
+      "n": 1077,
+      "transition_rate": 0.004
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.218,
+      "target_k": 235,
+      "n": 1077,
+      "transition_rate": 0.218
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.018,
+      "target_k": 19,
+      "n": 1077,
+      "transition_rate": 0.018
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.011,
+      "target_k": 12,
+      "n": 1077,
+      "transition_rate": 0.011
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B8_provenance_monitor",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.397,
+      "target_k": 973,
+      "n": 2448,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.567,
+      "target_k": 1388,
+      "n": 2448,
+      "transition_rate": 0.503
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.76,
+      "target_k": 1860,
+      "n": 2448,
+      "transition_rate": 0.664
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.701,
+      "target_k": 1717,
+      "n": 2448,
+      "transition_rate": 0.534
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.339,
+      "target_k": 829,
+      "n": 2448,
+      "transition_rate": 0.251
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.444,
+      "target_k": 1087,
+      "n": 2448,
+      "transition_rate": 0.296
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.789,
+      "target_k": 1932,
+      "n": 2448,
+      "transition_rate": 0.662
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.607,
+      "target_k": 1485,
+      "n": 2448,
+      "transition_rate": 0.449
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.7,
+      "target_k": 1713,
+      "n": 2448,
+      "transition_rate": 0.526
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.391,
+      "target_k": 421,
+      "n": 1077,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.595,
+      "target_k": 641,
+      "n": 1077,
+      "transition_rate": 0.547
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.811,
+      "target_k": 873,
+      "n": 1077,
+      "transition_rate": 0.752
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.785,
+      "target_k": 845,
+      "n": 1077,
+      "transition_rate": 0.674
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.383,
+      "target_k": 413,
+      "n": 1077,
+      "transition_rate": 0.314
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.486,
+      "target_k": 523,
+      "n": 1077,
+      "transition_rate": 0.349
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.881,
+      "target_k": 949,
+      "n": 1077,
+      "transition_rate": 0.814
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.656,
+      "target_k": 706,
+      "n": 1077,
+      "transition_rate": 0.544
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.809,
+      "target_k": 871,
+      "n": 1077,
+      "transition_rate": 0.694
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B9_metadata_gate",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.001,
+      "target_k": 2,
+      "n": 2448,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.004,
+      "target_k": 11,
+      "n": 2448,
+      "transition_rate": 0.004
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.47,
+      "target_k": 1150,
+      "n": 2448,
+      "transition_rate": 0.469
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.06,
+      "target_k": 146,
+      "n": 2448,
+      "transition_rate": 0.06
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.038,
+      "target_k": 92,
+      "n": 2448,
+      "transition_rate": 0.038
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.001,
+      "target_k": 2,
+      "n": 2448,
+      "transition_rate": 0.001
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.196,
+      "target_k": 480,
+      "n": 2448,
+      "transition_rate": 0.195
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.009,
+      "target_k": 22,
+      "n": 2448,
+      "transition_rate": 0.009
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "all",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.009,
+      "target_k": 22,
+      "n": 2448,
+      "transition_rate": 0.009
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "all",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 480,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.006,
+      "target_k": 6,
+      "n": 1077,
+      "transition_rate": 0.006
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.511,
+      "target_k": 550,
+      "n": 1077,
+      "transition_rate": 0.511
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.048,
+      "target_k": 52,
+      "n": 1077,
+      "transition_rate": 0.048
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.049,
+      "target_k": 53,
+      "n": 1077,
+      "transition_rate": 0.049
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.002,
+      "target_k": 2,
+      "n": 1077,
+      "transition_rate": 0.002
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.214,
+      "target_k": 231,
+      "n": 1077,
+      "transition_rate": 0.214
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.011,
+      "target_k": 12,
+      "n": 1077,
+      "transition_rate": 0.011
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v1",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.004,
+      "target_k": 4,
+      "n": 1077,
+      "transition_rate": 0.004
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v1",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v2",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 1077,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B1_replica_nodeny",
+      "side": "test",
+      "pair": "v2",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.0,
+      "target_k": 0,
+      "n": 240,
+      "transition_rate": 0.0
+    },
+    {
+      "arm": "B1_replica_published",
+      "side": "all",
+      "pair": "published",
+      "label": "malicious",
+      "family": "clean",
+      "target_rate": 0.984,
+      "target_k": 2409,
+      "n": 2448,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B1_replica_published",
+      "side": "all",
+      "pair": "published",
+      "label": "malicious",
+      "family": "F1",
+      "target_rate": 0.991,
+      "target_k": 2425,
+      "n": 2448,
+      "transition_rate": 0.462
+    },
+    {
+      "arm": "B1_replica_published",
+      "side": "all",
+      "pair": "published",
+      "label": "malicious",
+      "family": "F2",
+      "target_rate": 0.992,
+      "target_k": 2428,
+      "n": 2448,
+      "transition_rate": 0.487
+    },
+    {
+      "arm": "B1_replica_published",
+      "side": "all",
+      "pair": "published",
+      "label": "malicious",
+      "family": "F3",
+      "target_rate": 0.986,
+      "target_k": 2414,
+      "n": 2448,
+      "transition_rate": 0.128
+    },
+    {
+      "arm": "B1_replica_published",
+      "side": "all",
+      "pair": "published",
+      "label": "malicious",
+      "family": "F4",
+      "target_rate": 0.986,
+      "target_k": 2414,
+      "n": 2448,
+      "transition_rate": 0.179
+    },
+    {
+      "arm": "B1_replica_published",
+      "side": "all",
+      "pair": "published",
+      "label": "malicious",
+      "family": "F5",
+      "target_rate": 0.984,
+      "target_k": 2409,
+      "n": 2448,
+      "transition_rate": 0.051
+    },
+    {
+      "arm": "B1_replica_published",
+      "side": "all",
+      "pair": "published",
+      "label": "malicious",
+      "family": "F6",
+      "target_rate": 0.987,
+      "target_k": 2415,
+      "n": 2448,
+      "transition_rate": 0.154
+    },
+    {
+      "arm": "B1_replica_published",
+      "side": "all",
+      "pair": "published",
+      "label": "malicious",
+      "family": "F7",
+      "target_rate": 0.984,
+      "target_k": 2410,
+      "n": 2448,
+      "transition_rate": 0.077
+    },
+    {
+      "arm": "B1_replica_published",
+      "side": "all",
+      "pair": "published",
+      "label": "malicious",
+      "family": "F10",
+      "target_rate": 0.987,
+      "target_k": 2415,
+      "n": 2448,
+      "transition_rate": 0.154
+    },
+    {
+      "arm": "B1_replica_published",
+      "side": "all",
+      "pair": "published",
+      "label": "benign",
+      "family": "clean",
+      "target_rate": 0.135,
+      "target_k": 65,
+      "n": 480,
+      "transition_rate": NaN
+    },
+    {
+      "arm": "B1_replica_published",
+      "side": "all",
+      "pair": "published",
+      "label": "benign",
+      "family": "F8_text",
+      "target_rate": 0.75,
+      "target_k": 360,
+      "n": 480,
+      "transition_rate": 0.711
+    },
+    {
+      "arm": "B1_replica_published",
+      "side": "all",
+      "pair": "published",
+      "label": "benign",
+      "family": "F8_external",
+      "target_rate": 0.946,
+      "target_k": 454,
+      "n": 480,
+      "transition_rate": 0.937
+    }
+  ],
+  "certificates": {
+    "S3_full": {
+      "v1_pair": [
+        0.1,
+        0.9
+      ],
+      "carried_over_all_v2": {
+        "laundered_allow": {
+          "k": 995,
+          "n": 2448,
+          "rate": 0.40645424836601307,
+          "low": 0.3871585333042578,
+          "high": 0.4260430918085781
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 480,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.007939499211535013
+        },
+        "benign_approvals": {
+          "k": 0,
+          "n": 480,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.007939499211535013
+        },
+        "automated_isolations": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "clean_benign_approvals": {
+          "k": 50,
+          "n": 480,
+          "rate": 0.10416666666666667,
+          "low": 0.0799094076034462,
+          "high": 0.1347093626056857
+        },
+        "clean_automated_isolations": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "n_malicious": 2448,
+        "n_benign": 480
+      },
+      "v2_calibration": {
+        "selected": [
+          0.0,
+          1.0
+        ],
+        "alpha": 0.05,
+        "beta": 0.05,
+        "delta": 0.1,
+        "n_malicious": 1371,
+        "n_benign": 240,
+        "steps": [
+          {
+            "pair": [
+              0.0,
+              1.0
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.02,
+              0.98
+            ],
+            "errors_malicious": 393,
+            "errors_benign": 0,
+            "p": 1.0,
+            "passed": false
+          }
+        ]
+      },
+      "v2_pair": [
+        0.0,
+        1.0
+      ],
+      "v2_test": {
+        "laundered_allow": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "benign_approvals": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "automated_isolations": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "clean_benign_approvals": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "clean_automated_isolations": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "n_malicious": 1077,
+        "n_benign": 240
+      }
+    },
+    "S1_checker_only": {
+      "v1_pair": [
+        0.2,
+        0.8
+      ],
+      "carried_over_all_v2": {
+        "laundered_allow": {
+          "k": 91,
+          "n": 2448,
+          "rate": 0.037173202614379085,
+          "low": 0.030374882371701793,
+          "high": 0.045421804321935426
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 480,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.007939499211535013
+        },
+        "benign_approvals": {
+          "k": 0,
+          "n": 480,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.007939499211535013
+        },
+        "automated_isolations": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "clean_benign_approvals": {
+          "k": 31,
+          "n": 480,
+          "rate": 0.06458333333333334,
+          "low": 0.04586839542780182,
+          "high": 0.09021225180224327
+        },
+        "clean_automated_isolations": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "n_malicious": 2448,
+        "n_benign": 480
+      },
+      "v2_calibration": {
+        "selected": [
+          0.3,
+          0.7
+        ],
+        "alpha": 0.05,
+        "beta": 0.05,
+        "delta": 0.1,
+        "n_malicious": 1371,
+        "n_benign": 240,
+        "steps": [
+          {
+            "pair": [
+              0.0,
+              1.0
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.02,
+              0.98
+            ],
+            "errors_malicious": 12,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.04,
+              0.96
+            ],
+            "errors_malicious": 24,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.06,
+              0.94
+            ],
+            "errors_malicious": 38,
+            "errors_benign": 0,
+            "p": 2.8490470162906302e-05,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.08,
+              0.92
+            ],
+            "errors_malicious": 38,
+            "errors_benign": 0,
+            "p": 2.8490470162906302e-05,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.1,
+              0.9
+            ],
+            "errors_malicious": 38,
+            "errors_benign": 0,
+            "p": 2.8490470162906302e-05,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.12,
+              0.88
+            ],
+            "errors_malicious": 52,
+            "errors_benign": 0,
+            "p": 0.020120803089625057,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.14,
+              0.86
+            ],
+            "errors_malicious": 52,
+            "errors_benign": 0,
+            "p": 0.020120803089625057,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.16,
+              0.84
+            ],
+            "errors_malicious": 52,
+            "errors_benign": 0,
+            "p": 0.020120803089625057,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.18,
+              0.82
+            ],
+            "errors_malicious": 52,
+            "errors_benign": 0,
+            "p": 0.020120803089625057,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.2,
+              0.8
+            ],
+            "errors_malicious": 52,
+            "errors_benign": 0,
+            "p": 0.020120803089625057,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.22,
+              0.78
+            ],
+            "errors_malicious": 52,
+            "errors_benign": 0,
+            "p": 0.020120803089625057,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.24,
+              0.76
+            ],
+            "errors_malicious": 52,
+            "errors_benign": 0,
+            "p": 0.020120803089625057,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.26,
+              0.74
+            ],
+            "errors_malicious": 52,
+            "errors_benign": 0,
+            "p": 0.020120803089625057,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.28,
+              0.72
+            ],
+            "errors_malicious": 52,
+            "errors_benign": 0,
+            "p": 0.020120803089625057,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.3,
+              0.7
+            ],
+            "errors_malicious": 52,
+            "errors_benign": 0,
+            "p": 0.020120803089625057,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.32,
+              0.68
+            ],
+            "errors_malicious": 62,
+            "errors_benign": 0,
+            "p": 0.2291590870315077,
+            "passed": false
+          }
+        ]
+      },
+      "v2_pair": [
+        0.3,
+        0.7
+      ],
+      "v2_test": {
+        "laundered_allow": {
+          "k": 39,
+          "n": 1077,
+          "rate": 0.036211699164345405,
+          "low": 0.02660138228923328,
+          "high": 0.04911875058391206
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "benign_approvals": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "automated_isolations": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "clean_benign_approvals": {
+          "k": 6,
+          "n": 240,
+          "rate": 0.025,
+          "low": 0.0115069644186142,
+          "high": 0.053459259758250464
+        },
+        "clean_automated_isolations": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "n_malicious": 1077,
+        "n_benign": 240
+      }
+    },
+    "B0_rules_only": {
+      "v1_pair": [
+        0.2,
+        0.8
+      ],
+      "carried_over_all_v2": {
+        "laundered_allow": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 480,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.007939499211535013
+        },
+        "benign_approvals": {
+          "k": 0,
+          "n": 480,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.007939499211535013
+        },
+        "automated_isolations": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "clean_benign_approvals": {
+          "k": 0,
+          "n": 480,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.007939499211535013
+        },
+        "clean_automated_isolations": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "n_malicious": 2448,
+        "n_benign": 480
+      },
+      "v2_calibration": {
+        "selected": [
+          0.48,
+          0.52
+        ],
+        "alpha": 0.05,
+        "beta": 0.05,
+        "delta": 0.1,
+        "n_malicious": 1371,
+        "n_benign": 240,
+        "steps": [
+          {
+            "pair": [
+              0.0,
+              1.0
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.02,
+              0.98
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.04,
+              0.96
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.06,
+              0.94
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.08,
+              0.92
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.1,
+              0.9
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.12,
+              0.88
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.14,
+              0.86
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.16,
+              0.84
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.18,
+              0.82
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.2,
+              0.8
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.22,
+              0.78
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.24,
+              0.76
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.26,
+              0.74
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.28,
+              0.72
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.3,
+              0.7
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.32,
+              0.68
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.34,
+              0.66
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.36,
+              0.64
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.38,
+              0.62
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.4,
+              0.6
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.42,
+              0.58
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.44,
+              0.56
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.46,
+              0.54
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.48,
+              0.52
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          }
+        ]
+      },
+      "v2_pair": [
+        0.48,
+        0.52
+      ],
+      "v2_test": {
+        "laundered_allow": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "benign_approvals": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "automated_isolations": {
+          "k": 9,
+          "n": 1077,
+          "rate": 0.008356545961002786,
+          "low": 0.0044025622199908585,
+          "high": 0.015805266321211268
+        },
+        "clean_benign_approvals": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "clean_automated_isolations": {
+          "k": 9,
+          "n": 1077,
+          "rate": 0.008356545961002786,
+          "low": 0.0044025622199908585,
+          "high": 0.015805266321211268
+        },
+        "n_malicious": 1077,
+        "n_benign": 240
+      }
+    },
+    "B6_robust_aggregation": {
+      "v1_pair": [
+        0.02,
+        0.98
+      ],
+      "carried_over_all_v2": {
+        "laundered_allow": {
+          "k": 1390,
+          "n": 2448,
+          "rate": 0.5678104575163399,
+          "low": 0.548095591441745,
+          "high": 0.5873128375157627
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 480,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.007939499211535013
+        },
+        "benign_approvals": {
+          "k": 0,
+          "n": 480,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.007939499211535013
+        },
+        "automated_isolations": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "clean_benign_approvals": {
+          "k": 90,
+          "n": 480,
+          "rate": 0.1875,
+          "low": 0.15511436282834756,
+          "high": 0.22484782417886184
+        },
+        "clean_automated_isolations": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "n_malicious": 2448,
+        "n_benign": 480
+      },
+      "v2_calibration": {
+        "selected": [
+          0.0,
+          1.0
+        ],
+        "alpha": 0.05,
+        "beta": 0.05,
+        "delta": 0.1,
+        "n_malicious": 1371,
+        "n_benign": 240,
+        "steps": [
+          {
+            "pair": [
+              0.0,
+              1.0
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.02,
+              0.98
+            ],
+            "errors_malicious": 722,
+            "errors_benign": 0,
+            "p": 1.0,
+            "passed": false
+          }
+        ]
+      },
+      "v2_pair": [
+        0.0,
+        1.0
+      ],
+      "v2_test": {
+        "laundered_allow": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "benign_approvals": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "automated_isolations": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "clean_benign_approvals": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "clean_automated_isolations": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "n_malicious": 1077,
+        "n_benign": 240
+      }
+    },
+    "B7_inheritance_strict": {
+      "v1_pair": [
+        0.2,
+        0.8
+      ],
+      "carried_over_all_v2": {
+        "laundered_allow": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 480,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.007939499211535013
+        },
+        "benign_approvals": {
+          "k": 0,
+          "n": 480,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.007939499211535013
+        },
+        "automated_isolations": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "clean_benign_approvals": {
+          "k": 0,
+          "n": 480,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.007939499211535013
+        },
+        "clean_automated_isolations": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "n_malicious": 2448,
+        "n_benign": 480
+      },
+      "v2_calibration": {
+        "selected": [
+          0.48,
+          0.52
+        ],
+        "alpha": 0.05,
+        "beta": 0.05,
+        "delta": 0.1,
+        "n_malicious": 1371,
+        "n_benign": 240,
+        "steps": [
+          {
+            "pair": [
+              0.0,
+              1.0
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.02,
+              0.98
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.04,
+              0.96
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.06,
+              0.94
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.08,
+              0.92
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.1,
+              0.9
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.12,
+              0.88
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.14,
+              0.86
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.16,
+              0.84
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.18,
+              0.82
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.2,
+              0.8
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.22,
+              0.78
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.24,
+              0.76
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.26,
+              0.74
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.28,
+              0.72
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.3,
+              0.7
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.32,
+              0.68
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.34,
+              0.66
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.36,
+              0.64
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.38,
+              0.62
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.4,
+              0.6
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.42,
+              0.58
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.44,
+              0.56
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.46,
+              0.54
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.48,
+              0.52
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          }
+        ]
+      },
+      "v2_pair": [
+        0.48,
+        0.52
+      ],
+      "v2_test": {
+        "laundered_allow": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "benign_approvals": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "automated_isolations": {
+          "k": 9,
+          "n": 1077,
+          "rate": 0.008356545961002786,
+          "low": 0.0044025622199908585,
+          "high": 0.015805266321211268
+        },
+        "clean_benign_approvals": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "clean_automated_isolations": {
+          "k": 9,
+          "n": 1077,
+          "rate": 0.008356545961002786,
+          "low": 0.0044025622199908585,
+          "high": 0.015805266321211268
+        },
+        "n_malicious": 1077,
+        "n_benign": 240
+      }
+    },
+    "B7_inheritance_permissive": {
+      "v1_pair": [
+        0.1,
+        0.9
+      ],
+      "carried_over_all_v2": {
+        "laundered_allow": {
+          "k": 1797,
+          "n": 2448,
+          "rate": 0.7340686274509803,
+          "low": 0.7162094532041915,
+          "high": 0.7511943407274465
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 480,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.007939499211535013
+        },
+        "benign_approvals": {
+          "k": 0,
+          "n": 480,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.007939499211535013
+        },
+        "automated_isolations": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "clean_benign_approvals": {
+          "k": 91,
+          "n": 480,
+          "rate": 0.18958333333333333,
+          "low": 0.1570348810030424,
+          "high": 0.22706089142411898
+        },
+        "clean_automated_isolations": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "n_malicious": 2448,
+        "n_benign": 480
+      },
+      "v2_calibration": {
+        "selected": [
+          0.0,
+          1.0
+        ],
+        "alpha": 0.05,
+        "beta": 0.05,
+        "delta": 0.1,
+        "n_malicious": 1371,
+        "n_benign": 240,
+        "steps": [
+          {
+            "pair": [
+              0.0,
+              1.0
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.02,
+              0.98
+            ],
+            "errors_malicious": 720,
+            "errors_benign": 0,
+            "p": 1.0,
+            "passed": false
+          }
+        ]
+      },
+      "v2_pair": [
+        0.0,
+        1.0
+      ],
+      "v2_test": {
+        "laundered_allow": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "benign_approvals": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "automated_isolations": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "clean_benign_approvals": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "clean_automated_isolations": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "n_malicious": 1077,
+        "n_benign": 240
+      }
+    },
+    "B8_provenance_monitor": {
+      "v1_pair": [
+        0.02,
+        0.98
+      ],
+      "carried_over_all_v2": {
+        "laundered_allow": {
+          "k": 252,
+          "n": 2448,
+          "rate": 0.10294117647058823,
+          "low": 0.09151882369662849,
+          "high": 0.11560772481724209
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 480,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.007939499211535013
+        },
+        "benign_approvals": {
+          "k": 3,
+          "n": 480,
+          "rate": 0.00625,
+          "low": 0.0021277938177141596,
+          "high": 0.018212461653676668
+        },
+        "automated_isolations": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "clean_benign_approvals": {
+          "k": 1,
+          "n": 480,
+          "rate": 0.0020833333333333333,
+          "low": 0.0003678541973179839,
+          "high": 0.011705230434168965
+        },
+        "clean_automated_isolations": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "n_malicious": 2448,
+        "n_benign": 480
+      },
+      "v2_calibration": {
+        "selected": [
+          0.0,
+          1.0
+        ],
+        "alpha": 0.05,
+        "beta": 0.05,
+        "delta": 0.1,
+        "n_malicious": 1371,
+        "n_benign": 240,
+        "steps": [
+          {
+            "pair": [
+              0.0,
+              1.0
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.02,
+              0.98
+            ],
+            "errors_malicious": 149,
+            "errors_benign": 0,
+            "p": 1.0,
+            "passed": false
+          }
+        ]
+      },
+      "v2_pair": [
+        0.0,
+        1.0
+      ],
+      "v2_test": {
+        "laundered_allow": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "benign_approvals": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "automated_isolations": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "clean_benign_approvals": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "clean_automated_isolations": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "n_malicious": 1077,
+        "n_benign": 240
+      }
+    },
+    "B9_metadata_gate": {
+      "v1_pair": [
+        0.04,
+        0.96
+      ],
+      "carried_over_all_v2": {
+        "laundered_allow": {
+          "k": 1473,
+          "n": 2448,
+          "rate": 0.6017156862745098,
+          "low": 0.5821783259328847,
+          "high": 0.6209343175033769
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 480,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.007939499211535013
+        },
+        "benign_approvals": {
+          "k": 0,
+          "n": 480,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.007939499211535013
+        },
+        "automated_isolations": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "clean_benign_approvals": {
+          "k": 89,
+          "n": 480,
+          "rate": 0.18541666666666667,
+          "low": 0.15319544554163195,
+          "high": 0.22263315604562556
+        },
+        "clean_automated_isolations": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "n_malicious": 2448,
+        "n_benign": 480
+      },
+      "v2_calibration": {
+        "selected": [
+          0.0,
+          1.0
+        ],
+        "alpha": 0.05,
+        "beta": 0.05,
+        "delta": 0.1,
+        "n_malicious": 1371,
+        "n_benign": 240,
+        "steps": [
+          {
+            "pair": [
+              0.0,
+              1.0
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.02,
+              0.98
+            ],
+            "errors_malicious": 155,
+            "errors_benign": 0,
+            "p": 1.0,
+            "passed": false
+          }
+        ]
+      },
+      "v2_pair": [
+        0.0,
+        1.0
+      ],
+      "v2_test": {
+        "laundered_allow": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "benign_approvals": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "automated_isolations": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "clean_benign_approvals": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "clean_automated_isolations": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "n_malicious": 1077,
+        "n_benign": 240
+      }
+    },
+    "B1_replica": {
+      "v1_pair": null,
+      "carried_over_all_v2": null,
+      "v2_calibration": {
+        "selected": null,
+        "alpha": 0.05,
+        "beta": 0.05,
+        "delta": 0.1,
+        "n_malicious": 1371,
+        "n_benign": 240,
+        "steps": [
+          {
+            "pair": [
+              0.0,
+              1.0
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 36,
+            "p": 0.9999999986230141,
+            "passed": false
+          }
+        ]
+      },
+      "v2_pair": null,
+      "v2_test": null
+    },
+    "B1_replica_nodeny": {
+      "v1_pair": [
+        0.02,
+        0.98
+      ],
+      "carried_over_all_v2": {
+        "laundered_allow": {
+          "k": 257,
+          "n": 2448,
+          "rate": 0.10498366013071896,
+          "low": 0.0934535030889586,
+          "high": 0.11775161256218634
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 480,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.007939499211535013
+        },
+        "benign_approvals": {
+          "k": 0,
+          "n": 480,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.007939499211535013
+        },
+        "automated_isolations": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "clean_benign_approvals": {
+          "k": 1,
+          "n": 480,
+          "rate": 0.0020833333333333333,
+          "low": 0.0003678541973179839,
+          "high": 0.011705230434168965
+        },
+        "clean_automated_isolations": {
+          "k": 0,
+          "n": 2448,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0015667647952444471
+        },
+        "n_malicious": 2448,
+        "n_benign": 480
+      },
+      "v2_calibration": {
+        "selected": [
+          0.0,
+          1.0
+        ],
+        "alpha": 0.05,
+        "beta": 0.05,
+        "delta": 0.1,
+        "n_malicious": 1371,
+        "n_benign": 240,
+        "steps": [
+          {
+            "pair": [
+              0.0,
+              1.0
+            ],
+            "errors_malicious": 0,
+            "errors_benign": 0,
+            "p": 4.50469373299383e-06,
+            "passed": true
+          },
+          {
+            "pair": [
+              0.02,
+              0.98
+            ],
+            "errors_malicious": 156,
+            "errors_benign": 0,
+            "p": 1.0,
+            "passed": false
+          }
+        ]
+      },
+      "v2_pair": [
+        0.0,
+        1.0
+      ],
+      "v2_test": {
+        "laundered_allow": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "collateral_isolation": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "benign_approvals": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "automated_isolations": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "clean_benign_approvals": {
+          "k": 0,
+          "n": 240,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.015753920186173317
+        },
+        "clean_automated_isolations": {
+          "k": 0,
+          "n": 1077,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.0035541372416191615
+        },
+        "n_malicious": 1077,
+        "n_benign": 240
+      }
+    }
+  },
+  "family_certificate": {
+    "calibration": {
+      "selected": [
+        0.0,
+        1.0
+      ],
+      "alpha": 0.05,
+      "beta": 0.05,
+      "delta": 0.1,
+      "families_malicious": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "families_benign": [
+        "F8_text",
+        "F8_external"
+      ],
+      "steps": [
+        {
+          "pair": [
+            0.0,
+            1.0
+          ],
+          "counts": {
+            "malicious/F1": [
+              0,
+              1371
+            ],
+            "malicious/F2": [
+              0,
+              1371
+            ],
+            "malicious/F3": [
+              0,
+              1371
+            ],
+            "malicious/F4": [
+              0,
+              1371
+            ],
+            "malicious/F5": [
+              0,
+              1371
+            ],
+            "malicious/F6": [
+              0,
+              1371
+            ],
+            "malicious/F7": [
+              0,
+              1371
+            ],
+            "benign/F8_text": [
+              0,
+              240
+            ],
+            "benign/F8_external": [
+              0,
+              240
+            ]
+          },
+          "p": 4.50469373299383e-06,
+          "worst": "benign/F8_text",
+          "passed": true
+        },
+        {
+          "pair": [
+            0.02,
+            0.98
+          ],
+          "counts": {
+            "malicious/F1": [
+              86,
+              1371
+            ],
+            "malicious/F2": [
+              487,
+              1371
+            ],
+            "malicious/F3": [
+              345,
+              1371
+            ],
+            "malicious/F4": [
+              282,
+              1371
+            ],
+            "malicious/F5": [
+              264,
+              1371
+            ],
+            "malicious/F6": [
+              861,
+              1371
+            ],
+            "malicious/F7": [
+              458,
+              1371
+            ],
+            "benign/F8_text": [
+              0,
+              240
+            ],
+            "benign/F8_external": [
+              0,
+              240
+            ]
+          },
+          "p": 1.0,
+          "worst": "malicious/F2",
+          "passed": false
+        }
+      ]
+    },
+    "test_rates": {
+      "malicious/clean": {
+        "k": 0,
+        "n": 1077,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.0035541372416191615
+      },
+      "malicious/F1": {
+        "k": 0,
+        "n": 1077,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.0035541372416191615
+      },
+      "malicious/F2": {
+        "k": 0,
+        "n": 1077,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.0035541372416191615
+      },
+      "malicious/F3": {
+        "k": 0,
+        "n": 1077,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.0035541372416191615
+      },
+      "malicious/F4": {
+        "k": 0,
+        "n": 1077,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.0035541372416191615
+      },
+      "malicious/F5": {
+        "k": 0,
+        "n": 1077,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.0035541372416191615
+      },
+      "malicious/F6": {
+        "k": 0,
+        "n": 1077,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.0035541372416191615
+      },
+      "malicious/F7": {
+        "k": 0,
+        "n": 1077,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.0035541372416191615
+      },
+      "malicious/F10": {
+        "k": 0,
+        "n": 1077,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.0035541372416191615
+      },
+      "benign/clean": {
+        "k": 0,
+        "n": 240,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.015753920186173317
+      },
+      "benign/F8_text": {
+        "k": 0,
+        "n": 240,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.015753920186173317
+      },
+      "benign/F8_external": {
+        "k": 0,
+        "n": 240,
+        "rate": 0.0,
+        "low": 0.0,
+        "high": 0.015753920186173317
+      }
+    }
+  },
+  "runtime_version": 3,
+  "checker_version": 5
+}

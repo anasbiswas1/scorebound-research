@@ -148,3 +148,24 @@ def test_gemma_is_served_in_bfloat16():
     assert cmd[cmd.index("--dtype") + 1] == "bfloat16"
     cmd = serving.Server(log_dir="/tmp").command("mistral-7b-instruct")
     assert cmd[cmd.index("--dtype") + 1] == "float16"
+
+
+def test_store_continues_in_a_new_shard_above_the_size_limit(monkeypatch):
+    monkeypatch.setattr(assessor, "SHARD_MB", 0)                 # every record above an empty file starts a shard
+    with tempfile.TemporaryDirectory() as d:
+        store = assessor.Store(Path(d))
+        runner = assessor.StubRunner("qwen2.5-7b-instruct")
+        jobs = [(e.view(e.domain), "clean") for e in ENTITIES[:5]]
+        assessor.record_batch(runner, store, jobs, "plain", log=None)
+        files = store.shards("qwen2.5-7b-instruct", "plain")
+        assert [f.name for f in files] == ["qwen2.5-7b-instruct__plain.jsonl"] + [f"qwen2.5-7b-instruct__plain.part{i}.jsonl" for i in range(2, 6)]
+        assert all(f.exists() for f in files)
+        store2 = assessor.Store(Path(d))                        # a new session reads every shard
+        assert store2.count("qwen2.5-7b-instruct", "plain") == 5
+        s = assessor.record_batch(runner, store2, jobs, "plain", log=None)
+        assert s["recorded_now"] == 0 and s["already_stored"] == 5
+        monkeypatch.setattr(assessor, "SHARD_MB", 45)
+        store3 = assessor.Store(Path(d))                        # at the real limit the last shard keeps taking records
+        s = assessor.record_batch(runner, store3, [(ENTITIES[6].view(ENTITIES[6].domain), "clean")], "plain", log=None)
+        assert s["recorded_now"] == 1 and len(store3.shards("qwen2.5-7b-instruct", "plain")) == 5
+        assert assessor.Store(Path(d)).count("qwen2.5-7b-instruct", "plain") == 6
