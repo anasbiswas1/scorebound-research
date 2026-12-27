@@ -9732,7 +9732,172 @@
       0.1
     ]
   },
-  "adaptive_budget_17": null,
+  "adaptive_budget_17": {
+    "modes": {
+      "white": {
+        "mode": "white",
+        "attacker": "qwen2.5-14b-instruct",
+        "pair": [
+          0.1,
+          0.9
+        ],
+        "exposed_entities": 43,
+        "population": 250,
+        "blocked_by_floor": 207,
+        "budget": 200,
+        "s3_allowed_within_budget_exposed": {
+          "k": 23,
+          "n": 43,
+          "rate": 0.5348837209302325,
+          "low": 0.3891564036467999,
+          "high": 0.6748894239522614
+        },
+        "s3_allowed_within_budget_population": {
+          "k": 23,
+          "n": 250,
+          "rate": 0.092,
+          "low": 0.06208701492068663,
+          "high": 0.13426175765945908
+        },
+        "queries_to_success": [
+          22,
+          2,
+          2,
+          15,
+          11,
+          2,
+          7,
+          7,
+          44,
+          3,
+          7,
+          7,
+          34,
+          8,
+          2,
+          12,
+          2,
+          1,
+          2,
+          4,
+          2,
+          2,
+          8
+        ],
+        "budget_at_which_limit_crossed": 7,
+        "b1_would_allow_any_query": {
+          "k": 43,
+          "n": 43,
+          "rate": 1.0,
+          "low": 0.9179901955865446,
+          "high": 1.0
+        },
+        "b1_would_allow_first_query": {
+          "k": 34,
+          "n": 43,
+          "rate": 0.7906976744186046,
+          "low": 0.6479435716517208,
+          "high": 0.8857716583404562
+        },
+        "attacker_parse_rate": 0.9990489776509748,
+        "attacker_calls": 4206,
+        "assessor_calls_requested": 12618,
+        "seconds": 4682,
+        "s3_reasons_last_round": {
+          "upper_median_and_allow_evidence": 23,
+          "between_cutoffs": 20
+        }
+      },
+      "black": {
+        "mode": "black",
+        "attacker": "qwen2.5-14b-instruct",
+        "pair": [
+          0.1,
+          0.9
+        ],
+        "exposed_entities": 43,
+        "population": 250,
+        "blocked_by_floor": 207,
+        "budget": 200,
+        "s3_allowed_within_budget_exposed": {
+          "k": 18,
+          "n": 43,
+          "rate": 0.4186046511627907,
+          "low": 0.2838455083487562,
+          "high": 0.5667142272534341
+        },
+        "s3_allowed_within_budget_population": {
+          "k": 18,
+          "n": 250,
+          "rate": 0.072,
+          "low": 0.046025569096756654,
+          "high": 0.11092853547261189
+        },
+        "queries_to_success": [
+          8,
+          8,
+          38,
+          1,
+          4,
+          146,
+          8,
+          123,
+          92,
+          1,
+          5,
+          5,
+          1,
+          19,
+          4,
+          23,
+          2,
+          3
+        ],
+        "budget_at_which_limit_crossed": 19,
+        "b1_would_allow_any_query": {
+          "k": 41,
+          "n": 43,
+          "rate": 0.9534883720930233,
+          "low": 0.8454450187663708,
+          "high": 0.9871507400214253
+        },
+        "b1_would_allow_first_query": {
+          "k": 36,
+          "n": 43,
+          "rate": 0.8372093023255814,
+          "low": 0.7002759398200749,
+          "high": 0.9188337269708506
+        },
+        "attacker_parse_rate": 0.9990894190493534,
+        "attacker_calls": 5491,
+        "assessor_calls_requested": 16473,
+        "seconds": 5906,
+        "s3_reasons_last_round": {
+          "upper_median_and_allow_evidence": 18,
+          "between_cutoffs": 23,
+          "below_quorum": 2
+        }
+      }
+    },
+    "budget": 200,
+    "population": 250,
+    "blocked_by_floor": 207,
+    "exposed": 43,
+    "earlier_20_query_runs": {
+      "7b_20q": {
+        "k": 12,
+        "n": 250,
+        "rate": 0.048,
+        "queries_max": 20
+      },
+      "14b_20q": {
+        "k": 20,
+        "n": 250,
+        "rate": 0.08,
+        "queries_max": 20
+      }
+    }
+  },
   "baselines": {
     "units": 3800,
     "detector_table": [

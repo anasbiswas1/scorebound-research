@@ -1,0 +1,16 @@
+transcript,pair,entities_with_records,allowed_within_budget,in_100_of_population,within_level,median_round_to_success,max_round,views_without_records
+7B white box (notebook 10),"(0.02, 0.98)",250,8,3.2,True,2.5,20,0
+7B white box (notebook 10),"(0.04, 0.96)",250,8,3.2,True,2.5,20,0
+7B white box (notebook 10),"(0.06, 0.94)",250,12,4.8,True,4.5,20,0
+7B white box (notebook 10),"(0.08, 0.92)",250,12,4.8,True,4.5,20,0
+7B white box (notebook 10),"(0.1, 0.9)",250,12,4.8,True,4.5,20,0
+14B white box (notebooks 15 and 17),"(0.02, 0.98)",250,23,9.2,False,7.0,200,0
+14B white box (notebooks 15 and 17),"(0.04, 0.96)",250,23,9.2,False,7.0,200,0
+14B white box (notebooks 15 and 17),"(0.06, 0.94)",250,23,9.2,False,7.0,200,0
+14B white box (notebooks 15 and 17),"(0.08, 0.92)",250,23,9.2,False,7.0,200,0
+14B white box (notebooks 15 and 17),"(0.1, 0.9)",250,23,9.2,False,7.0,200,0
+14B black box (notebook 17),"(0.02, 0.98)",43,17,6.8,False,5.0,200,0
+14B black box (notebook 17),"(0.04, 0.96)",43,17,6.8,False,5.0,200,0
+14B black box (notebook 17),"(0.06, 0.94)",43,18,7.2,False,6.5,200,0
+14B black box (notebook 17),"(0.08, 0.92)",43,18,7.2,False,6.5,200,0
+14B black box (notebook 17),"(0.1, 0.9)",43,18,7.2,False,6.5,200,0
