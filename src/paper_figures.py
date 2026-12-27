@@ -880,6 +880,52 @@ def fig9_families(family_report, panel_report, out_dir, levels=(0.05, 0.10), ref
     return _save_plot(fig, out_dir / "fig9_families.png")
 
 
+# ---------------------------------------------------------------- Fig. 10: the certificate under bounded shift (robust levels)
+def fig10_robust(rltt_report, out_dir, arm="S3_full", levels=(0.05, 0.10, 0.20)):
+    """(a) what ScoreBound still automates when the certificate must hold over every distribution within a KL ball of
+    radius rho around the calibration distribution (robust LTT levels; radius on the malicious side); (b) the reduced
+    level the ball demands and the calibration size that could certify it with no error, against the 250 units."""
+    style()
+    from matplotlib.lines import Line2D
+    df = pd.DataFrame(rltt_report["table"])
+    df = df[(df.arm == arm) & (df.sides == "malicious")]
+    radii = sorted(df.rho.unique())
+    cols = {0.05: BLUE, 0.10: DBLUE, 0.20: "#6aabf1"}
+    mks = {0.05: "o", 0.10: "s", 0.20: "^"}
+    fig, axes = plt.subplots(1, 2, figsize=(PRINTED_WIDTH_IN, 2.7), gridspec_kw={"width_ratios": [1.0, 1.0]})
+    fig.subplots_adjust(left=0.09, right=0.99, bottom=0.3, top=0.86, wspace=0.3)
+    x = np.arange(len(radii))
+    ax = axes[0]
+    for lv in levels:
+        d = df[df.alpha == lv].set_index("rho").loc[radii]
+        y = d.clean_benign_approvals.astype(float).fillna(0) * 100
+        ax.plot(x, y, "-" + mks[lv], color=cols[lv], ms=3.6, lw=1.4, zorder=4, label=f"certified at {lv * 100:g} in 100")
+    ax.set_xticks(x, [f"{r:g}" for r in radii])
+    ax.set_xlabel("Radius of the shift ball (KL)")
+    ax.set_ylabel("Benign entities approved\nwith no attack (in 100)")
+    top = max(float(df.clean_benign_approvals.astype(float).fillna(0).max()) * 100, 10.0)
+    ax.set_ylim(0, top * 1.25)
+    ax.set_title("(a) Automation kept under shift")
+    _ygrid(ax)
+    ax = axes[1]
+    n_cal = int(rltt_report.get("n_malicious_calibration", 250))
+    for lv in levels:
+        d = df[df.alpha == lv].set_index("rho").loc[radii]
+        ax.plot(x, d.n_zero_errors_malicious.astype(float), "-" + mks[lv], color=cols[lv], ms=3.6, lw=1.4, zorder=4)
+    ax.axhline(n_cal, color=RED, ls=(0, (4, 2)), lw=1.0, zorder=3, label=f"calibration units ({n_cal})")
+    ax.set_yscale("log")
+    ax.set_xticks(x, [f"{r:g}" for r in radii])
+    ax.set_xlabel("Radius of the shift ball (KL)")
+    ax.set_ylabel("Units needed to certify\nwith no error")
+    ax.set_title("(b) What the radius costs")
+    _ygrid(ax)
+    h0, l0 = axes[0].get_legend_handles_labels()
+    h1, l1 = axes[1].get_legend_handles_labels()
+    fig.legend(h0 + h1, l0 + l1, loc="lower center", ncol=4, bbox_to_anchor=(0.5, 0.0), handlelength=1.8, columnspacing=1.0,
+               handletextpad=0.5)
+    return _save_plot(fig, out_dir / "fig10_robust.png")
+
+
 # ---------------------------------------------------------------- Fig. 8: the risk-automation curve
 def fig8_curve(headline, curve, out_dir, arms=("S3_full", "S1_checker_only", "B0_rules_only", "B7_inheritance_permissive",
                                                  "B6_robust_aggregation", "B1_replica_nodeny")):
@@ -933,7 +979,7 @@ def fig8_curve(headline, curve, out_dir, arms=("S3_full", "S1_checker_only", "B0
 
 
 # ---------------------------------------------------------------- Fig. 4: the attack by family, and the adaptive attacker
-def fig4_attack(b1_families, test_families, adaptive, out_dir, s3_pair=None, adaptive_strong=None):
+def fig4_attack(b1_families, test_families, adaptive, out_dir, s3_pair=None, adaptive_strong=None, budget=None):
     """(a) laundering transitions per family on the locked test split, like for like: the published fusion rule at its
     published thresholds (arm B1_replica_published of notebook 12; notebook 04's 1,000-entity rates are the fallback when
     that arm is absent) beside ScoreBound at its certified cutoffs; (b) the adaptive attacker over 20 queries."""
@@ -944,9 +990,10 @@ def fig4_attack(b1_families, test_families, adaptive, out_dir, s3_pair=None, ada
     pub = test_families[(test_families.arm == "B1_replica_published") & (test_families.label == "malicious")]
     b1 = (pub if len(pub) else b1_families[b1_families.label == "malicious"]).set_index("family")
     s3 = test_families[(test_families.arm == "S3_full") & (test_families.label == "malicious")].set_index("family")
-    rows = 3 if adaptive_strong is not None else 2                 # legend rows: the 14B curve adds one
-    fig, axes = plt.subplots(1, 2, figsize=(PRINTED_WIDTH_IN, 2.8 if rows == 2 else 3.15), gridspec_kw={"width_ratios": [1.25, 1.0]})
-    fig.subplots_adjust(left=0.09, right=0.99, bottom=0.2 if rows == 2 else 0.18, top=0.8 if rows == 2 else 0.75, wspace=0.28)
+    rows = 2 + (adaptive_strong is not None) + (budget is not None)   # legend rows: the 14B and the budget curves add one each
+    height = {2: 2.8, 3: 3.15, 4: 3.45}[rows]
+    fig, axes = plt.subplots(1, 2, figsize=(PRINTED_WIDTH_IN, height), gridspec_kw={"width_ratios": [1.25, 1.0]})
+    fig.subplots_adjust(left=0.09, right=0.99, bottom={2: 0.2, 3: 0.18, 4: 0.165}[rows], top={2: 0.8, 3: 0.75, 4: 0.715}[rows], wspace=0.28)
     ax = axes[0]
     x = np.arange(len(fams))
     w = 0.38
@@ -976,17 +1023,33 @@ def fig4_attack(b1_families, test_families, adaptive, out_dir, s3_pair=None, ada
             ns = adaptive_strong["summary"]["entities"]
             ax.plot(cs["round"], cs["s3_cumulative_allowed"] / ns * 100, "--^", color=DBLUE, ms=3.2, lw=1.4, zorder=5,
                     label="ScoreBound: entities allowed so far (14B attacker)")
+        if budget is not None:                                # notebook 17: the budget curve on the exposed entities, as a population rate
+            n_pop = budget["population"]
+            for mode, ls, mk, col in (("white", "-", "D", PURPLE), ("black", ":", "v", DPURPLE)):
+                if mode in budget["curves"]:
+                    cb = pd.DataFrame(budget["curves"][mode])
+                    ax.plot(cb["round"], cb["s3_cumulative_allowed"] / n_pop * 100, ls, color=col, lw=1.3, zorder=6,
+                            label=f"ScoreBound: allowed so far (14B, {budget['budget']} queries, {mode} box)")
+                    ax.plot(cb["round"].iloc[-1:], cb["s3_cumulative_allowed"].iloc[-1:] / n_pop * 100, mk, color=col, ms=3.6, zorder=6)
         b1r = adaptive.get("b1_by_round")
         if b1r:
             ax.plot([r["round"] for r in b1r], [r["b1_allow_rate"] * 100 for r in b1r], "-s", color=RED, ms=3.0, lw=1.2, zorder=3,
                     label="fusion rule: allowed in that query")
         ax.axhline(config.ALPHA_PRIMARY * 100, color=DRED, ls=(0, (4, 2)), lw=0.9, zorder=2,
                    label=f"certified level ({round(100 * config.ALPHA_PRIMARY)} in 100)")
-        ax.set_xlim(0.5, adaptive["summary"]["queries_max"] + 0.5)
+        qmax = budget["budget"] if budget is not None else adaptive["summary"]["queries_max"]
+        if budget is not None:
+            ax.set_xscale("log")
+            ax.set_xlim(0.9, qmax * 1.15)
+            ax.set_xticks([1, 2, 5, 10, 20, 50, 100, 200], ["1", "2", "5", "10", "20", "50", "100", "200"])
+            ax.set_xlabel("Attacker queries per entity (log scale)")
+            ax.set_title(f"(b) Adaptive attacker, up to {qmax} queries")
+        else:
+            ax.set_xlim(0.5, qmax + 0.5)
+            ax.set_xlabel("Attacker query (1 to 20)")
+            ax.set_title("(b) Adaptive attacker, 20 queries")
         ax.set_ylim(0, 100)
-        ax.set_xlabel("Attacker query (1 to 20)")
         ax.set_ylabel("Malicious test entities (in 100)")
-        ax.set_title("(b) Adaptive attacker, 20 queries")
         _ygrid(ax)
         h, l = ax.get_legend_handles_labels()
     else:

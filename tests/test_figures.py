@@ -70,3 +70,37 @@ def test_family_certificate_figure_renders_clean():
     im = Image.open(p)
     assert im.mode == "RGB" and im.size[0] / pf.PRINTED_WIDTH_IN >= 599
     assert not any(pf.OVERLAPS.values())
+
+
+def test_attack_figure_with_budget_curve_renders_clean():
+    out = Path(tempfile.mkdtemp())
+    fams = ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F10"]
+    import pandas as pd
+    b1 = pd.DataFrame([{"label": "malicious", "family": f, "transition_rate": 0.3} for f in fams])
+    test = pd.DataFrame([{"arm": a, "label": "malicious", "family": f, "transition_rate": 0.05 if a == "S3_full" else 0.4}
+                         for a in ("S3_full", "B1_replica_published") for f in fams])
+    adaptive = {"summary": {"entities": 250, "queries_max": 20},
+                "curve": [{"round": r, "s3_cumulative_allowed": min(12, r)} for r in range(1, 21)],
+                "b1_by_round": [{"round": r, "b1_allow_rate": 0.25} for r in range(1, 21)]}
+    strong = {"summary": {"entities": 250, "queries_max": 20}, "curve": [{"round": r, "s3_cumulative_allowed": min(15, r)} for r in range(1, 21)]}
+    budget = {"population": 250, "budget": 200, "curves": {m: [{"round": r, "s3_cumulative_allowed": min(20, r // 2)} for r in range(1, 201)]
+                                                           for m in ("white", "black")}}
+    pf.OVERLAPS.clear()
+    p = pf.fig4_attack(b1, test, adaptive, out, adaptive_strong=strong, budget=budget)
+    from PIL import Image
+    im = Image.open(p)
+    assert im.mode == "RGB" and im.size[0] / pf.PRINTED_WIDTH_IN >= 599
+    assert not any(pf.OVERLAPS.values()), {k: v for k, v in pf.OVERLAPS.items() if v}
+
+
+def test_robust_figure_renders_clean():
+    out = Path(tempfile.mkdtemp())
+    radii = [0.0, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1]
+    rows = [{"arm": "S3_full", "sides": "malicious", "alpha": a, "rho": r, "clean_benign_approvals": 0.5 if r < 0.05 else 0.0,
+             "n_zero_errors_malicious": int(45 * (1 + 20 * r) / a * 0.05)} for a in (0.05, 0.10, 0.20) for r in radii]
+    pf.OVERLAPS.clear()
+    p = pf.fig10_robust({"table": rows, "n_malicious_calibration": 250}, out)
+    from PIL import Image
+    im = Image.open(p)
+    assert im.mode == "RGB" and im.size[0] / pf.PRINTED_WIDTH_IN >= 599
+    assert not any(pf.OVERLAPS.values())

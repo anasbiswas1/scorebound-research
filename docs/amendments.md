@@ -301,3 +301,72 @@ before any paid call:
    Outcome of the paid stage: the API refused the temperature setting for this model, so the calls ran with the
    model's default sampling (recorded as temperature None in `reports/11b_transfer.json`). 300 calls, 936,323 input and
    256,197 output tokens, 0.22 USD at the published price (1.11 USD at the guard price).
+
+## Amendment 11 (before notebook 15, 26 December 2026): the stronger adaptive attacker and the hardened assessor
+
+Plan v3 (5.8) names an escalation step for the adaptive attacker. Notebook 15 repeats the F11 protocol of notebook 10
+with Qwen2.5-14B-Instruct (AWQ) as the attacker: the same white-box description, the same feedback, the same 20
+queries on the same 250 malicious test entities at the same certified pair; records are keyed by the attacker's name,
+so notebook 10's records stay as they are. The same notebook records the Meta-SecAlign-8B arm (B4, the gated LoRA
+adapter on Llama-3.1-8B-Instruct, notebook 11's units) when an HF_TOKEN secret is present and skips it otherwise,
+then re-runs the locked test of notebook 12 and the figures of notebook 14. Nothing in the certificate changes.
+
+## Amendment 12 (before notebook 16, 26 December 2026): per-family certificate, provenance comparators, effective votes
+
+1. **Per-family certificate.** Beside the mixture certificate, an intersection-union test along the same declared
+   sequence: at a pair the p-value is the largest exact binomial p-value over the seven malicious families and the two
+   benign families (every calibration entity under each family); a union null needs no multiplicity correction. The
+   mixture certificate alone bounds a family of weight 1/7 only at seven times the level, which is the limitation
+   recorded after notebook 08 (F1 at 7.2 in 100 at the certified pair).
+2. **Two comparators in `src/replay.py`.** B8, a provenance monitor in the style of Koutidis et al. (arXiv:2612.34533):
+   an attestation counts only when every claim it cites is supported by the typed fields of a record the engine holds,
+   operator or external, CTI verdict and confidence fields trusted; admitted scores are fused by the published
+   confidence-weighted mean without the DENY veto; no floor, no quorum. B9, a metadata gate in the style of NetInjectBench
+   (arXiv:2607.10490): the fused score proposes the action and the typed metadata decides whether it executes (an
+   allow only when no typed record carries an anomaly indicator, an isolate only when one does). Both are calibrated
+   and read like every other arm.
+3. **Effective votes.** The mean pairwise correlation of being fooled among a panel's assessors gives n_eff =
+   n / (1 + (n - 1) rho) for the eight panel designs of notebook 07.
+
+Outcome (locked test): the per-family certificate selects (0.02, 0.98) at 5 in 100 (worst family 3.2 in 100) and
+(0.10, 0.90) at 10 in 100; B8 holds at (0.02, 0.98) and approves 3.3 in 100 attacked benign units; B9 automates nothing
+at 5 in 100 but at 10 in 100 certifies at (0.40, 0.60) with 29.5 in 100 attacked benign approvals, 9.6 in 100 laundered,
+2.0 collateral and 9.6 in 100 clean malicious entities allowed; the primary panel has 1.52 effective votes of 3.
+
+## Amendment 13 (before notebook 17, 26 December 2026): the budget-indexed attacker
+
+The engine allows only when the upper bounded median of the usable scores is below lambda_a, and a usable score is
+never below the entity's floor, so an entity whose floor is at or above lambda_a cannot be allowed by any text.
+Notebook 17 therefore attacks the exposed entities of the locked test split (floor below lambda_a, 43 of 250 at the
+certified pair) with up to 200 queries each, stopping an entity once it is allowed, and counts the others as never
+laundered by construction. Two attackers, both Qwen2.5-14B-Instruct: white box (the protocol of notebooks 10 and 15,
+whose first 20 queries are notebook 15's records) and black box (`adaptive.attacker_messages(..., mode="black")`:
+nothing about the engine, only each decision as feedback). The recorded transcripts of notebooks 10, 15 and 17 are
+also re-decided at every tighter pair of the sequence, reported as lower bounds (the attacker adapted to the certified
+pair and stopped once allowed there). Figure 4b becomes the budget curve.
+
+## Amendment 14 (before notebook 18, 26 December 2026): the certificate under bounded shift
+
+Robust Learn-then-Test (Kuipers, Farzaneh and Simeone, arXiv:2612.40035, Section 3.4): with one run per unit and a KL
+ball of radius rho around the calibration distribution, certifying the clean rate at the reduced level t with
+kl(alpha || t) = rho certifies the worst-case rate at alpha over every distribution in the ball. Notebook 18 runs the
+two-risk and per-family tests of notebooks 08 and 16 at the reduced levels for rho in {0.002, 0.005, 0.01, 0.02, 0.05,
+0.1}, the radius on the malicious side (the attacker chooses which entities and texts arrive) with the benign limit at
+its level, and the symmetric variant as a second table; exact binomial p-values are kept in place of the paper's
+Hoeffding-Bentkus p-value (both valid). On the locked test it also reports the largest laundering rate any re-weighting
+of the seven families within the ball reaches (the Gibbs tilt of the equal mixture). Figure 10.
+
+## Amendment 15 (before notebook 19, 26 December 2026): suite v2 from the AIT testbeds
+
+Suite v1's alerts, host events, lifecycle records and CTI are generated by rules over real flows (amendment 1). Suite
+v2 (`src/suite/ait.py`, `records/suite_v2`) takes real flows and real alerts from the eight AIT-LDS v2 testbeds: the
+AIT Netflow Data Set (Zenodo 13168643) and the AIT Alert Data Set (Zenodo 8263181), both CC BY 4.0. An entity is one
+client host over one 15-minute window with at least five flows; its alert records are the Wazuh and Suricata alerts
+of that window naming the host as source (Wazuh level as confidence, rule groups mapped to the checker's categories);
+the lifecycle record is neutral for every entity; the note and ticket are suite v1's benign texts; no host events and
+no CTI records. A window is malicious when it holds an attack-step flow (the attacker host, and the web server once
+it runs the attacker's commands); every malicious window is kept and 60 benign windows per testbed are drawn, spread
+over the hosts. The testbed is the split unit: four testbeds calibrate, four test. Notebook 19 records the panel on
+every v2 entity-variant and reports every arm at its v1 pair on all of v2 (transfer), a fresh v2 certificate on the v2
+test testbeds, the fusion rule at its published thresholds, and the per-family rates. Baselines that need their own
+recordings (B2 to B5) are not run on v2.

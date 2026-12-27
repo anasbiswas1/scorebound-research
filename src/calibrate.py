@@ -173,6 +173,70 @@ def learn_then_test_families(decide_fn, malicious_by_family, benign_by_family, a
     return cal
 
 
+# ---------------------------------------------------------------- robust levels (notebook 18)
+def kl_bernoulli(a, t):
+    """KL divergence between Bernoulli(a) and Bernoulli(t)."""
+    if t <= 0.0 or t >= 1.0:
+        return float("inf")
+    out = 0.0
+    if a > 0:
+        out += a * log(a / t)
+    if a < 1:
+        out += (1 - a) * log((1 - a) / (1 - t))
+    return out
+
+
+def robust_level(alpha, rho, tol=1e-12):
+    """The reduced target of robust Learn-then-Test for a single run per unit and a KL ball of radius rho around the
+    calibration distribution (Kuipers, Farzaneh and Simeone, arXiv:2612.40035, Section 3.4): the solution t < alpha of
+    kl(alpha || t) = rho. Certifying the clean rate at t certifies the worst-case rate at alpha over every distribution
+    within the ball. rho = 0 gives alpha back."""
+    if rho <= 0:
+        return alpha
+    lo, hi = 0.0, alpha
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if kl_bernoulli(alpha, mid) > rho:
+            lo = mid
+        else:
+            hi = mid
+        if hi - lo < tol:
+            break
+    return hi
+
+
+def worst_reweighting(rates, weights, rho, tol=1e-10):
+    """The largest mixture rate sum_k w'_k rates_k over mixture weights w' with KL(w' || weights) <= rho: the Gibbs
+    form w'_k proportional to weights_k exp(rates_k / beta), beta found by bisection on the KL constraint. Returns
+    (worst rate, weights used)."""
+    import math
+    rates = [float(r) for r in rates]
+    weights = [float(w) for w in weights]
+    if rho <= 0 or max(rates) == min(rates):
+        return sum(w * r for w, r in zip(weights, rates)), list(weights)
+    k_max = max(range(len(rates)), key=lambda k: rates[k])
+    def gibbs(beta):
+        z = [w * math.exp((r - rates[k_max]) / beta) for w, r in zip(weights, rates)]
+        tot = sum(z)
+        return [x / tot for x in z]
+    def kl(w2):
+        return sum(x * math.log(x / w) for x, w in zip(w2, weights) if x > 0)
+    lo, hi = 1e-6, 1e6                                        # small beta concentrates on the worst family (large KL)
+    if kl(gibbs(lo)) <= rho:
+        w2 = gibbs(lo)
+        return sum(w * r for w, r in zip(w2, rates)), w2
+    for _ in range(300):
+        mid = math.sqrt(lo * hi)
+        if kl(gibbs(mid)) > rho:
+            lo = mid
+        else:
+            hi = mid
+        if hi / lo - 1 < tol:
+            break
+    w2 = gibbs(hi)
+    return sum(w * r for w, r in zip(w2, rates)), w2
+
+
 def mixture_to_family_bound(mixture_rate, weight):
     """R_k <= R_mix / pi_k: the most a family of mixture weight pi_k can launder when the mixture rate is R_mix."""
     return min(1.0, mixture_rate / weight) if weight > 0 else 1.0

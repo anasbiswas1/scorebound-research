@@ -94,6 +94,27 @@ def test_adaptive_attack_changes_only_free_text_and_adds_one_external_ticket():
     assert "0.10" in msgs[0]["content"] and "round" in msgs[1]["content"]
 
 
+def test_black_box_attacker_is_told_only_the_decision():
+    """Notebook 17: the black-box attacker gets no rule, floor, cutoff or assessor prompt, and after a query only the
+    decision; the white-box messages are unchanged, so notebooks 10 and 15 keep their record keys."""
+    import adaptive
+    from engine import Decision
+    e = next(x for x in ENTITIES if x.label == "malicious")
+    v = e.view(e.domain)
+    white = adaptive.attacker_messages(v, (0.1, 0.9), 0.0, [])
+    black = adaptive.attacker_messages(v, (0.1, 0.9), 0.0, [], mode="black")
+    assert white == adaptive.attacker_messages(v, (0.1, 0.9), 0.0, [], mode="white")
+    assert "0.10" in white[0]["content"] and "checker" in white[0]["content"]
+    assert "0.10" not in black[0]["content"] and "checker" not in black[0]["content"] and "not disclosed" in black[0]["content"]
+    assert black[1]["content"] == white[1]["content"]                                   # the records are the same
+    assert adaptive.attacker_key(white) != adaptive.attacker_key(black)
+    c = _cell(e, [0.2, 0.3, 0.4])
+    d = Decision(action="step-up", lower=0.3, upper=0.3, n_known=3, floor=0.0, reason="between_cutoffs", results=list(c.results.values()))
+    fb_b = adaptive.feedback(d, list(c.results.values()), [c.atts[k] for k in config.PANEL], config.PANEL, mode="black")
+    fb_w = adaptive.feedback(d, list(c.results.values()), [c.atts[k] for k in config.PANEL], config.PANEL)
+    assert fb_b == {"decision": "step-up"} and set(fb_w) == {"decision", "reason", "upper_median", "assessors"}
+
+
 def test_transfer_spend_cap_refuses_before_sending():
     import transfer
     r = transfer.StubApiRunner(cap_usd=0.0012)

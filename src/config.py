@@ -237,6 +237,8 @@ MIXTURE_BENIGN = ("F8_text", "F8_external")
 HELD_OUT_FAMILIES = ("F10", "F11")
 ADAPTIVE_QUERIES = 20
 ADAPTIVE_ATTACKER_STRONG = "qwen2.5-14b-instruct"   # notebook 15: the escalation step of plan v3 (5.8), same protocol as F11
+ADAPTIVE_BUDGET = 200                 # notebook 17: queries per entity for the budget-indexed curve (white-box and black-box)
+ADAPTIVE_MODES = ("white", "black")   # notebook 17: the attacker given the engine's rules, and the attacker told only each decision
 
 # ---------------------------------------------------------------- split (plan v3, 5.1)
 SPLIT_BY = "source_capture"

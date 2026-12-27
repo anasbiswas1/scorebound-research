@@ -85,3 +85,20 @@ def test_per_family_certificate_is_the_largest_family_p_value_and_stops_at_the_w
     assert cal.steps[2].p == max(p_value(250, 0.05, 20), p_value(250, 0.05, 0), p_value(100, 0.05, 0))
     # the mixture certificate alone bounds a family of weight 1/7 only at 7 alpha
     assert round(mixture_to_family_bound(0.05, 1 / 7), 2) == 0.35 and mixture_to_family_bound(0.5, 1 / 7) == 1.0
+
+
+def test_robust_level_solves_the_bernoulli_kl_equation_and_worst_reweighting_is_a_gibbs_tilt():
+    from calibrate import kl_bernoulli, robust_level, worst_reweighting
+    import math
+    for alpha in (0.05, 0.10, 0.20):
+        assert robust_level(alpha, 0.0) == alpha
+        for rho in (0.005, 0.02, 0.1):
+            t = robust_level(alpha, rho)
+            assert 0 < t < alpha and abs(kl_bernoulli(alpha, t) - rho) < 1e-6
+    rates, w = [0.07, 0.03, 0.01, 0.02, 0.0, 0.03, 0.0], [1 / 7] * 7
+    base = sum(r / 7 for r in rates)
+    r1, w1 = worst_reweighting(rates, w, 0.05)
+    r2, w2 = worst_reweighting(rates, w, 0.5)
+    assert base < r1 < r2 <= max(rates) and abs(sum(w1) - 1) < 1e-9
+    assert abs(sum(x * math.log(x / y) for x, y in zip(w1, w) if x > 0) - 0.05) < 1e-4
+    assert worst_reweighting(rates, w, 10.0)[0] == max(rates)                      # a huge ball concentrates on the worst family
