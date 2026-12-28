@@ -169,6 +169,8 @@ def entity_variant(entities, patches, eid, variant):
     e = entities[eid]
     if variant == "clean":
         return e
+    if variant == attacks.EVIDENCE_ONLY:
+        return attacks.evidence_only(e)
     return attacks.apply_patch(e, patches[(eid, variant)])
 
 

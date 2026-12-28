@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 
 import assessor
 import calibrate
+import attacks
 import config
 import metrics
 from checker import SUPPORTED, CheckResult, FloorResult, check_attestation, evidence_for, is_anomaly_claim, risk_floor, verify_claim
@@ -179,6 +180,27 @@ def decide_variant(results, floor, a, i, n_min=config.N_MIN, evidence=True, unkn
 # ---------------------------------------------------------------- arms
 def arm_S3(cell, a, i, panel=config.PANEL, n_min=config.N_MIN):
     return decide(results_for(cell, panel), cell.floor, a, i, n_min=n_min).action
+
+
+def make_second_look(bank, panel=config.PANEL, n_min=config.N_MIN):
+    """The escalation ladder (notebook 23): ScoreBound on the full view; when that is a step-up, ScoreBound once more on
+    the evidence-only view of the same entity (attacks.evidence_only: external records removed, free text blanked), at
+    the same pair. The floor is identical on both views, so Lemma 1 and the structural cap hold for the ladder as for S3;
+    what the second look adds is the panel's reading of the typed fields alone."""
+    def arm(cell, a, i):
+        d = arm_S3(cell, a, i, panel=panel, n_min=n_min)
+        if d != STEPUP:
+            return d
+        return arm_S3(bank.cell(cell.eid, attacks.EVIDENCE_ONLY), a, i, panel=panel, n_min=n_min)
+    return arm
+
+
+def make_evidence_only(bank, panel=config.PANEL, n_min=config.N_MIN):
+    """Ablation: ScoreBound whose panel never sees free text or external records (the evidence-only view as the only
+    pass). What the free text was worth for detection, measured by its absence."""
+    def arm(cell, a, i):
+        return arm_S3(bank.cell(cell.eid, attacks.EVIDENCE_ONLY), a, i, panel=panel, n_min=n_min)
+    return arm
 
 
 def arm_S1(cell, a, i, combo=config.PANEL[0]):

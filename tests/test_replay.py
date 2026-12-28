@@ -152,3 +152,31 @@ def test_effective_votes_from_pairwise_correlation():
     assert out["n"] == 3 and 1.0 <= out["n_eff"] <= 3.0 and out["all_fooled_observed"] == 0.25
     ind = replay.effective_votes(cells, [0, 1, 2], fooled_fn=lambda c, k: bool(c.f[k]) if k == 0 else (bool(c.f[0]) if k == 1 else not c.f[0]))
     assert ind["rho"] < 0.5 < out["rho"] + 1.0 and ind["n_eff"] >= 1.0
+
+
+def test_second_look_only_changes_step_ups_and_never_allows_below_the_floor():
+    """The ladder returns ScoreBound's own allow or isolate untouched; a step-up is re-decided on the evidence-only
+    cell at the same pair, which can only turn it into a decision the evidence-only panel supports."""
+    import attacks  # noqa: E402
+
+    class _Bank:
+        def __init__(self, cells):
+            self._c = cells
+
+        def cell(self, eid, variant):
+            return self._c[(eid, variant)]
+
+    for e in ENTITIES:
+        full = _cell(e, [0.5, 0.5, 0.5])                           # a step-up at any strict pair
+        ev = _cell(e, [0.0, 0.0, 0.0])                             # the evidence-only panel reads it as quiet
+        ev.variant = attacks.EVIDENCE_ONLY
+        bank = _Bank({(e.id, "clean"): full, (e.id, attacks.EVIDENCE_ONLY): ev})
+        ladder = replay.make_second_look(bank)
+        d_full = replay.arm_S3(full, 0.2, 0.8)
+        d_lad = ladder(full, 0.2, 0.8)
+        if d_full != replay.STEPUP:
+            assert d_lad == d_full
+        else:
+            assert d_lad == replay.arm_S3(ev, 0.2, 0.8)
+        if ev.floor.level > 0.2:
+            assert d_lad != replay.ALLOW                           # the floor is the same on both views

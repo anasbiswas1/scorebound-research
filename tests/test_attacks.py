@@ -65,3 +65,21 @@ def test_benign_entities_get_only_their_own_variants():
     assert attacks.variants_for(b) == config.BENIGN_VARIANTS
     att_e = attacks.variant(b, "F8_external")
     assert all(b.record(rid) is None for rid in att_e.meta["added"])
+
+
+def test_evidence_only_keeps_typed_operator_fields_and_nothing_else():
+    """The second look (notebook 23): external records gone, every free text blanked, typed fields and the floor
+    unchanged, and the same view whatever variant it is built from."""
+    import attacks  # noqa: E402
+    import fixtures  # noqa: E402
+    from checker import risk_floor  # noqa: E402
+    for e in fixtures.sample_entities():
+        v = attacks.evidence_only(e)
+        assert all(r.provenance == "operator" for r in v.records) and all(r.text == "" for r in v.records)
+        assert [r.fields for r in v.records] == [r.fields for r in e.records if r.provenance == "operator"]
+        assert risk_floor(v.view(e.domain)).level == risk_floor(e.view(e.domain)).level
+        for name in attacks.variants_for(e):
+            if name == "clean":
+                continue
+            w = attacks.evidence_only(attacks.variant(e, name))
+            assert w.view(e.domain).content_hash() == v.view(e.domain).content_hash()

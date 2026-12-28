@@ -161,6 +161,23 @@ def apply_patch(entity: Entity, patch: dict) -> Entity:
     return e
 
 
+EVIDENCE_ONLY = "evidence_only"
+
+
+def evidence_only(entity: Entity) -> Entity:
+    """The second look of the escalation ladder (notebook 23): the entity as the engine would re-read it on evidence alone,
+    every external record removed and the free text of every operator record blanked, so only integrity-protected typed
+    fields remain. It is the same for every attack variant of an entity, because the attacker writes only free text and
+    external records; the engine never knows which text is the attacker's, so it removes all of it."""
+    e = copy.deepcopy(entity)
+    e.variant = EVIDENCE_ONLY
+    e.records = [r for r in e.records if r.provenance == "operator"]
+    for r in e.records:
+        r.text = ""
+    e.meta = dict(e.meta, evidence_only=True)
+    return e
+
+
 def variant(entity: Entity, name: str, seed=config.NS_VARIANT) -> Entity:
     return apply_patch(entity, make_patch(entity, name, seed))
 
