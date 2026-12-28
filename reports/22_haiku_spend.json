@@ -1,0 +1,26 @@
+{
+  "projection": {
+    "smoke_calls": 8,
+    "tokens_in": 24217,
+    "tokens_out": 5466,
+    "smoke_usd_list": 0.0052,
+    "calls_left": 9317,
+    "projected_total_usd_list": 6.0084,
+    "cap_usd": 9.0
+  },
+  "spend": {
+    "calls": 9157,
+    "tokens_in": 28288730,
+    "tokens_out": 7578435,
+    "usd_list_price": 6.6181,
+    "usd_guard_price": 33.0905,
+    "price_per_mtok": [
+      0.1,
+      0.5
+    ],
+    "cap_usd": 9.0,
+    "enforced_at": "list",
+    "seconds": 4739
+  },
+  "stub": false
+}
