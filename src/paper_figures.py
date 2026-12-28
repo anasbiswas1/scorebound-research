@@ -1311,7 +1311,7 @@ def fig11_online(report, traces, out_dir, alpha=None, window=250):
     ax.set_ylim(-0.05, 1.05)
     ax.set_title("(b) The cutoffs move with the evidence")
     _ygrid(ax)
-    ax.legend(loc="center right", handlelength=1.6, fontsize=5.6)
+    ax.legend(loc="center", bbox_to_anchor=(0.5, 0.33), handlelength=1.6, fontsize=5.6, framealpha=0.95)
     # (c) long-run rate against the audit share
     ax = axes[1, 0]
     aud = pd.DataFrame(report["audit_sweep"]).sort_values("rho", ascending=False)
@@ -1330,7 +1330,9 @@ def fig11_online(report, traces, out_dir, alpha=None, window=250):
     # (d) automation per stream
     ax = axes[1, 1]
     rows = pd.DataFrame(report["streams"])
-    names = list(rows.stream)
+    short = {"R1 mixture": "R1\nmixture", "R2 family switch": "R2 family\nswitch", "R3 budget attacker": "R3 budget\nattacker",
+             "R4 drift to real alerts": "R4 drift to\nreal alerts"}
+    names = [short.get(n.replace("\n", " "), n) for n in rows.stream]
     x = np.arange(len(names))
     w = 0.36
     ax.bar(x - w / 2, rows.fixed_clean_benign_approvals * 100, width=w, color=GREY, zorder=4, label="fixed certificate")
@@ -1338,7 +1340,7 @@ def fig11_online(report, traces, out_dir, alpha=None, window=250):
     for k, r in enumerate(rows.itertuples(index=False)):
         if r.fixed_laundered_rate > alpha:
             ax.text(x[k] - w / 2, r.fixed_clean_benign_approvals * 100 + 1.0, "broken", ha="center", va="bottom", fontsize=5.2, color=DRED)
-    ax.set_xticks(x, names, fontsize=5.8)
+    ax.set_xticks(x, names, fontsize=5.6)
     ax.set_ylabel("Benign entities approved\nwith no attack (in 100)")
     ax.set_ylim(0, max(float((rows.fixed_clean_benign_approvals * 100).max()), float((rows.online_clean_benign_approvals * 100).max()), 10.0) * 1.3)
     ax.set_title("(d) What the moving cutoffs cost")
