@@ -1,0 +1,9 @@
+source,attack_class,n,covered,floor_mean,rules_fired,covered_full
+O-RAN testbed,DDoS,31,0.8387096774193549,0.26129032258064516,"{""failed_connections"": 0.8065, ""scan_pattern"": 0.0323}",0.9354838709677419
+O-RAN testbed,DoS,43,0.8604651162790697,0.4395348837209302,"{""failed_connections"": 0.7442, ""scan_pattern"": 0.6047}",0.9302325581395349
+O-RAN testbed,benign,218,0.027522935779816515,0.015137614678899082,"{""scan_pattern"": 0.0229, ""failed_connections"": 0.0046}",0.0779816513761468
+O-RAN testbed,probe,16,1.0,0.43124999999999997,"{""failed_connections"": 1.0, ""scan_pattern"": 0.4375}",1.0
+O-RAN testbed,web attack,19,0.0,0.0,{},0.7368421052631579
+enterprise capture,benign,182,0.005494505494505495,0.0016483516483516484,"{""failed_connections"": 0.0055}",0.07142857142857142
+enterprise capture,botnet C2,35,0.0,0.0,{},0.9142857142857143
+enterprise capture,brute force,106,0.0,0.0,{},0.8584905660377359

@@ -522,3 +522,20 @@ attacker cannot move), 12.0 in 100 clean benign approvals at the primary level a
 the full view certifies nothing. Reported as Section 6.14 (positive result the evidence-only view; the second look
 reported as not adding automation); the second-look code stays in src/replay.py as an ablation. Figure 13 names the
 view choice instead of the second look.
+
+## Amendment 25 (notebook 20, 28 December 2026): the floor rules on a second 5G testbed
+
+5G-NIDD (Samarakoon et al. 2022; University of Oulu 5G test network, two base stations, ICMP, UDP, SYN and HTTP floods,
+slow-rate DoS, SYN, TCP-connect and UDP scans, benign use) was dropped as a flow source in amendment 1 because Fairdata
+refuses scripted downloads; the per-attack Argus csv files were downloaded by hand into
+`SCOREBOUND_Research/datasets/5g-nidd/`. The suite's flow pipeline is applied to them unchanged (windows of 10 to 40
+consecutive flows, at most 400 windows per file, seeded), each window becomes a UE entity carrying flow records and a
+flow summary and nothing else, and the floor rules decide from those typed fields alone; no rule, level or threshold
+is changed. Reported per attack type and base station: windows, floor coverage (level above zero, which puts the
+entity above every certified allow cutoff), the rules that fired, and the same on benign windows. The like-for-like
+figure on suite v1 is the floor on the flow records alone of the locked test split. Field mapping fixed before the run:
+proto from Proto; duration from Dur; packets from TotPkts; bytes out and in from SrcBytes and DstBytes minus a
+per-packet header allowance (54 B tcp, 42 B udp and icmp) floored at 0, because Argus counts link-layer bytes and the
+suite's Zeek fields count payload; flags from State; dst_port from Dport when present, else 0 (the port rules then
+cannot fire); syn-only = no packet came back, or a tcp flow in state REQ or RST with at most one packet back (the Argus
+reading of Zeek's S0 and REJ). Outputs: `reports/20_nidd_floor.json`, `_windows.csv`, `_v1.csv`. No model call.

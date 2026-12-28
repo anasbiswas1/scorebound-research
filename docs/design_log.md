@@ -54,3 +54,4 @@ Build notes that do not change the plan. Changes to plan v3 are recorded in `ame
   costs of Table 3; committed with the next CPU notebook).
 - Notebook 24 (28 December 2026): Figure 13 and the locked test by O-RAN attack class and entity kind (amendment 24),
   CPU, replay only.
+- Notebook 20 (28 December 2026): the floor rules on 5G-NIDD flows, unchanged (amendment 25); CPU, no model call.
