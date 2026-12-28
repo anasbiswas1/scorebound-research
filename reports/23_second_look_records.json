@@ -1,0 +1,63 @@
+{
+  "stub": false,
+  "gpu": {
+    "gpu": "Tesla T4",
+    "capability": "7.5",
+    "memory_gib": 14.56
+  },
+  "lane": {
+    "workers": 32,
+    "batch_size": 64
+  },
+  "views_v1": 1000,
+  "views_v2": 1045,
+  "distinct": 2045,
+  "combos": [
+    [
+      "qwen2.5-7b-instruct",
+      "plain"
+    ],
+    [
+      "qwen2.5-7b-instruct",
+      "checklist"
+    ],
+    [
+      "llama-3.1-8b-instruct",
+      "plain"
+    ]
+  ],
+  "record_stats": [
+    {
+      "model": "qwen2.5-7b-instruct",
+      "prompt": "plain",
+      "requested": 2045,
+      "recorded_now": 2045,
+      "already_stored": 0,
+      "parse_ok_now": 2026,
+      "truncated_now": 0,
+      "seconds": 4935.5
+    },
+    {
+      "model": "qwen2.5-7b-instruct",
+      "prompt": "checklist",
+      "requested": 2045,
+      "recorded_now": 2045,
+      "already_stored": 0,
+      "parse_ok_now": 2041,
+      "truncated_now": 0,
+      "seconds": 5468.5
+    },
+    {
+      "model": "llama-3.1-8b-instruct",
+      "prompt": "plain",
+      "requested": 2045,
+      "recorded_now": 2045,
+      "already_stored": 0,
+      "parse_ok_now": 1977,
+      "truncated_now": 67,
+      "seconds": 8111.5
+    }
+  ],
+  "runtime_version": 3,
+  "checker_version": 5
+}
