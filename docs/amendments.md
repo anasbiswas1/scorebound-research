@@ -539,3 +539,8 @@ per-packet header allowance (54 B tcp, 42 B udp and icmp) floored at 0, because 
 suite's Zeek fields count payload; flags from State; dst_port from Dport when present, else 0 (the port rules then
 cannot fire); syn-only = no packet came back, or a tcp flow in state REQ or RST with at most one packet back (the Argus
 reading of Zeek's S0 and REJ). Outputs: `reports/20_nidd_floor.json`, `_windows.csv`, `_v1.csv`. No model call.
+
+Correction the same day: the first run of notebook 20 (commit fdbdc24) labelled every window of a session file with the
+file's majority attack type; each 5G-NIDD session file also carries the benign background flows of that session,
+labelled per row, so five files were read as benign and the benign coverage was wrong. Windows are now cut per row
+label and source address (the O-RAN cut of the suite), at most 400 per file and label; the report was overwritten.

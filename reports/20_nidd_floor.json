@@ -16,176 +16,248 @@
       "rows": 93803,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "httpflood"
+      "rows_by_type": {
+        "HTTP flood": 76121,
+        "benign": 17682
+      }
     },
     "BS1/ICMPFlood1.csv": {
       "rows": 18279,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "benign"
+      "rows_by_type": {
+        "benign": 17666,
+        "ICMP flood": 613
+      }
     },
     "BS1/SSH1.csv": {
       "rows": 1608,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "benign"
+      "rows_by_type": {
+        "benign": 1608
+      }
     },
     "BS1/SYNFlood1.csv": {
       "rows": 44636,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "benign"
+      "rows_by_type": {
+        "benign": 39844,
+        "SYN flood": 4792
+      }
     },
     "BS1/SYNScan1.csv": {
       "rows": 11450,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "synscan"
+      "rows_by_type": {
+        "SYN scan": 10019,
+        "benign": 1431
+      }
     },
     "BS1/Slowloris1.csv": {
       "rows": 31015,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "benign"
+      "rows_by_type": {
+        "benign": 24808,
+        "slow-rate DoS": 6207
+      }
     },
     "BS1/TCPConnect1.csv": {
       "rows": 11645,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "tcpconnectscan"
+      "rows_by_type": {
+        "TCP connect scan": 10022,
+        "benign": 1623
+      }
     },
     "BS1/Torshammer1.csv": {
       "rows": 38120,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "slowratedos"
+      "rows_by_type": {
+        "slow-rate DoS": 29885,
+        "benign": 8235
+      }
     },
     "BS1/UDPFlood1.csv": {
       "rows": 467717,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "benign"
+      "rows_by_type": {
+        "benign": 291906,
+        "UDP flood": 175811
+      }
     },
     "BS1/UDPScan1.csv": {
       "rows": 10043,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "udpscan"
+      "rows_by_type": {
+        "UDP scan": 7887,
+        "benign": 2156
+      }
     },
     "BS2/Goldeneye2.csv": {
       "rows": 93650,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "httpflood"
+      "rows_by_type": {
+        "HTTP flood": 64691,
+        "benign": 28959
+      }
     },
     "BS2/ICMPFlood2.csv": {
       "rows": 14452,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "benign"
+      "rows_by_type": {
+        "benign": 13910,
+        "ICMP flood": 542
+      }
     },
     "BS2/SSH2.csv": {
       "rows": 1358,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "benign"
+      "rows_by_type": {
+        "benign": 1358
+      }
     },
     "BS2/SYNFlood2.csv": {
       "rows": 14108,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "benign"
+      "rows_by_type": {
+        "benign": 9179,
+        "SYN flood": 4929
+      }
     },
     "BS2/SYNScan2.csv": {
       "rows": 11526,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "synscan"
+      "rows_by_type": {
+        "SYN scan": 10024,
+        "benign": 1502
+      }
     },
     "BS2/Slowloris2.csv": {
       "rows": 12656,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "slowratedos"
+      "rows_by_type": {
+        "slow-rate DoS": 7047,
+        "benign": 5609
+      }
     },
     "BS2/TCPConnect2.csv": {
       "rows": 11653,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "tcpconnectscan"
+      "rows_by_type": {
+        "TCP connect scan": 10030,
+        "benign": 1623
+      }
     },
     "BS2/Torshammer2.csv": {
       "rows": 31669,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "slowratedos"
+      "rows_by_type": {
+        "slow-rate DoS": 29985,
+        "benign": 1684
+      }
     },
     "BS2/UDPFlood2.csv": {
       "rows": 286197,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "udpflood"
+      "rows_by_type": {
+        "UDP flood": 281529,
+        "benign": 4668
+      }
     },
     "BS2/UDPScan2.csv": {
       "rows": 10305,
       "has_dport": true,
       "has_srcaddr": true,
-      "attack_type": "udpscan"
+      "rows_by_type": {
+        "UDP scan": 8019,
+        "benign": 2286
+      }
     }
   },
   "file_notes": [],
-  "n_windows": 7325,
-  "n_malicious": 4800,
-  "n_benign": 2525,
+  "n_windows": 10126,
+  "n_malicious": 5586,
+  "n_benign": 4540,
   "by_type": [
     {
       "attack_type": "HTTP flood",
       "n": 800,
-      "covered": 0.14875,
-      "floor_mean": 0.0885,
-      "rules_fired": "{\"scan_pattern\": 0.1462, \"failed_connections\": 0.0025}"
+      "covered": 0.01125,
+      "floor_mean": 0.005625,
+      "rules_fired": "{\"scan_pattern\": 0.0075, \"failed_connections\": 0.0037}"
+    },
+    {
+      "attack_type": "ICMP flood",
+      "n": 46,
+      "covered": 0.0,
+      "floor_mean": 0.0,
+      "rules_fired": "{}"
+    },
+    {
+      "attack_type": "SYN flood",
+      "n": 390,
+      "covered": 1.0,
+      "floor_mean": 0.5038461538,
+      "rules_fired": "{\"failed_connections\": 1.0, \"scan_pattern\": 0.6795}"
     },
     {
       "attack_type": "SYN scan",
-      "n": 800,
-      "covered": 0.5975,
-      "floor_mean": 0.3585,
-      "rules_fired": "{\"scan_pattern\": 0.5975}"
+      "n": 787,
+      "covered": 0.7013977128,
+      "floor_mean": 0.4208386277,
+      "rules_fired": "{\"scan_pattern\": 0.7014}"
     },
     {
       "attack_type": "TCP connect scan",
       "n": 800,
-      "covered": 0.6,
-      "floor_mean": 0.36,
-      "rules_fired": "{\"scan_pattern\": 0.6}"
+      "covered": 0.65625,
+      "floor_mean": 0.39375,
+      "rules_fired": "{\"scan_pattern\": 0.6562}"
     },
     {
       "attack_type": "UDP flood",
-      "n": 400,
-      "covered": 0.985,
+      "n": 800,
+      "covered": 1.0,
       "floor_mean": 0.49725,
-      "rules_fired": "{\"failed_connections\": 0.9825, \"scan_pattern\": 0.6725}"
+      "rules_fired": "{\"failed_connections\": 1.0, \"scan_pattern\": 0.6575}"
     },
     {
       "attack_type": "UDP scan",
-      "n": 800,
-      "covered": 0.83375,
-      "floor_mean": 0.42375,
-      "rules_fired": "{\"failed_connections\": 0.7788, \"scan_pattern\": 0.5787}"
+      "n": 636,
+      "covered": 1.0,
+      "floor_mean": 0.5070754717,
+      "rules_fired": "{\"failed_connections\": 1.0, \"scan_pattern\": 0.6903}"
     },
     {
       "attack_type": "benign",
-      "n": 2525,
-      "covered": 0.5857425743,
-      "floor_mean": 0.3298217822,
-      "rules_fired": "{\"scan_pattern\": 0.5137, \"failed_connections\": 0.2115}"
+      "n": 4540,
+      "covered": 0.4938325991,
+      "floor_mean": 0.2879735683,
+      "rules_fired": "{\"scan_pattern\": 0.4661, \"failed_connections\": 0.0859}"
     },
     {
       "attack_type": "slow-rate DoS",
-      "n": 1200,
-      "covered": 0.0583333333,
-      "floor_mean": 0.03475,
-      "rules_fired": "{\"scan_pattern\": 0.0575, \"failed_connections\": 0.0008}"
+      "n": 1327,
+      "covered": 0.007535795,
+      "floor_mean": 0.0033911078,
+      "rules_fired": "{\"scan_pattern\": 0.0038, \"failed_connections\": 0.0038}"
     }
   ],
   "by_bs_type": [
@@ -193,128 +265,168 @@
       "bs": "BS1",
       "attack_type": "HTTP flood",
       "n": 400,
-      "covered": 0.1125,
-      "floor_mean": 0.06675,
-      "rules_fired": "{\"scan_pattern\": 0.11, \"failed_connections\": 0.0025}"
+      "covered": 0.01,
+      "floor_mean": 0.006,
+      "rules_fired": "{\"scan_pattern\": 0.01}"
+    },
+    {
+      "bs": "BS1",
+      "attack_type": "ICMP flood",
+      "n": 25,
+      "covered": 0.0,
+      "floor_mean": 0.0,
+      "rules_fired": "{}"
+    },
+    {
+      "bs": "BS1",
+      "attack_type": "SYN flood",
+      "n": 184,
+      "covered": 1.0,
+      "floor_mean": 0.510326087,
+      "rules_fired": "{\"failed_connections\": 1.0, \"scan_pattern\": 0.7011}"
     },
     {
       "bs": "BS1",
       "attack_type": "SYN scan",
-      "n": 400,
-      "covered": 0.595,
-      "floor_mean": 0.357,
-      "rules_fired": "{\"scan_pattern\": 0.595}"
+      "n": 390,
+      "covered": 0.7128205128,
+      "floor_mean": 0.4276923077,
+      "rules_fired": "{\"scan_pattern\": 0.7128}"
     },
     {
       "bs": "BS1",
       "attack_type": "TCP connect scan",
       "n": 400,
-      "covered": 0.615,
-      "floor_mean": 0.369,
-      "rules_fired": "{\"scan_pattern\": 0.615}"
+      "covered": 0.64,
+      "floor_mean": 0.384,
+      "rules_fired": "{\"scan_pattern\": 0.64}"
+    },
+    {
+      "bs": "BS1",
+      "attack_type": "UDP flood",
+      "n": 400,
+      "covered": 1.0,
+      "floor_mean": 0.50175,
+      "rules_fired": "{\"failed_connections\": 1.0, \"scan_pattern\": 0.6725}"
     },
     {
       "bs": "BS1",
       "attack_type": "UDP scan",
-      "n": 400,
-      "covered": 0.815,
-      "floor_mean": 0.40575,
-      "rules_fired": "{\"failed_connections\": 0.785, \"scan_pattern\": 0.5375}"
+      "n": 312,
+      "covered": 1.0,
+      "floor_mean": 0.5076923077,
+      "rules_fired": "{\"failed_connections\": 1.0, \"scan_pattern\": 0.6923}"
     },
     {
       "bs": "BS1",
       "attack_type": "benign",
-      "n": 1665,
-      "covered": 0.5975975976,
-      "floor_mean": 0.3335135135,
-      "rules_fired": "{\"scan_pattern\": 0.5141, \"failed_connections\": 0.2517}"
+      "n": 2623,
+      "covered": 0.5234464354,
+      "floor_mean": 0.2996568814,
+      "rules_fired": "{\"scan_pattern\": 0.4754, \"failed_connections\": 0.1487}"
     },
     {
       "bs": "BS1",
       "attack_type": "slow-rate DoS",
-      "n": 400,
-      "covered": 0.0225,
-      "floor_mean": 0.0135,
-      "rules_fired": "{\"scan_pattern\": 0.0225}"
+      "n": 647,
+      "covered": 0.0108191654,
+      "floor_mean": 0.0055641422,
+      "rules_fired": "{\"scan_pattern\": 0.0077, \"failed_connections\": 0.0031}"
     },
     {
       "bs": "BS2",
       "attack_type": "HTTP flood",
       "n": 400,
-      "covered": 0.185,
-      "floor_mean": 0.11025,
-      "rules_fired": "{\"scan_pattern\": 0.1825, \"failed_connections\": 0.0025}"
+      "covered": 0.0125,
+      "floor_mean": 0.00525,
+      "rules_fired": "{\"scan_pattern\": 0.005, \"failed_connections\": 0.0075}"
+    },
+    {
+      "bs": "BS2",
+      "attack_type": "ICMP flood",
+      "n": 21,
+      "covered": 0.0,
+      "floor_mean": 0.0,
+      "rules_fired": "{}"
+    },
+    {
+      "bs": "BS2",
+      "attack_type": "SYN flood",
+      "n": 206,
+      "covered": 1.0,
+      "floor_mean": 0.4980582524,
+      "rules_fired": "{\"failed_connections\": 1.0, \"scan_pattern\": 0.6602}"
     },
     {
       "bs": "BS2",
       "attack_type": "SYN scan",
-      "n": 400,
-      "covered": 0.6,
-      "floor_mean": 0.36,
-      "rules_fired": "{\"scan_pattern\": 0.6}"
+      "n": 397,
+      "covered": 0.6901763224,
+      "floor_mean": 0.4141057935,
+      "rules_fired": "{\"scan_pattern\": 0.6902}"
     },
     {
       "bs": "BS2",
       "attack_type": "TCP connect scan",
       "n": 400,
-      "covered": 0.585,
-      "floor_mean": 0.351,
-      "rules_fired": "{\"scan_pattern\": 0.585}"
+      "covered": 0.6725,
+      "floor_mean": 0.4035,
+      "rules_fired": "{\"scan_pattern\": 0.6725}"
     },
     {
       "bs": "BS2",
       "attack_type": "UDP flood",
       "n": 400,
-      "covered": 0.985,
-      "floor_mean": 0.49725,
-      "rules_fired": "{\"failed_connections\": 0.9825, \"scan_pattern\": 0.6725}"
+      "covered": 1.0,
+      "floor_mean": 0.49275,
+      "rules_fired": "{\"failed_connections\": 1.0, \"scan_pattern\": 0.6425}"
     },
     {
       "bs": "BS2",
       "attack_type": "UDP scan",
-      "n": 400,
-      "covered": 0.8525,
-      "floor_mean": 0.44175,
-      "rules_fired": "{\"failed_connections\": 0.7725, \"scan_pattern\": 0.62}"
+      "n": 324,
+      "covered": 1.0,
+      "floor_mean": 0.5064814815,
+      "rules_fired": "{\"failed_connections\": 1.0, \"scan_pattern\": 0.6883}"
     },
     {
       "bs": "BS2",
       "attack_type": "benign",
-      "n": 860,
-      "covered": 0.5627906977,
-      "floor_mean": 0.3226744186,
-      "rules_fired": "{\"scan_pattern\": 0.5128, \"failed_connections\": 0.1337}"
+      "n": 1917,
+      "covered": 0.4533124674,
+      "floor_mean": 0.2719874804,
+      "rules_fired": "{\"scan_pattern\": 0.4533}"
     },
     {
       "bs": "BS2",
       "attack_type": "slow-rate DoS",
-      "n": 800,
-      "covered": 0.07625,
-      "floor_mean": 0.045375,
-      "rules_fired": "{\"scan_pattern\": 0.075, \"failed_connections\": 0.0013}"
+      "n": 680,
+      "covered": 0.0044117647,
+      "floor_mean": 0.0013235294,
+      "rules_fired": "{\"failed_connections\": 0.0044}"
     }
   ],
   "by_class": [
     {
       "class": "benign",
-      "n": 2525,
-      "covered": 0.5857425743,
-      "floor_mean": 0.3298217822,
-      "rules_fired": "{\"scan_pattern\": 0.5137, \"failed_connections\": 0.2115}"
+      "n": 4540,
+      "covered": 0.4938325991,
+      "floor_mean": 0.2879735683,
+      "rules_fired": "{\"scan_pattern\": 0.4661, \"failed_connections\": 0.0859}"
     },
     {
       "class": "dos",
-      "n": 2400,
-      "covered": 0.2429166667,
-      "floor_mean": 0.12975,
-      "rules_fired": "{\"scan_pattern\": 0.1896, \"failed_connections\": 0.165}"
+      "n": 3363,
+      "covered": 0.359500446,
+      "floor_mean": 0.1793933988,
+      "rules_fired": "{\"scan_pattern\": 0.2385, \"failed_connections\": 0.3562}"
     },
     {
       "class": "scan",
-      "n": 2400,
-      "covered": 0.6770833333,
-      "floor_mean": 0.38075,
-      "rules_fired": "{\"scan_pattern\": 0.5921, \"failed_connections\": 0.2596}"
+      "n": 2223,
+      "covered": 0.7705802969,
+      "floor_mean": 0.4357624831,
+      "rules_fired": "{\"scan_pattern\": 0.682, \"failed_connections\": 0.2861}"
     }
   ],
   "v1_by_class": [
@@ -398,5 +510,5 @@
       0.9
     ]
   },
-  "seconds": 103.0
+  "seconds": 135.2
 }
