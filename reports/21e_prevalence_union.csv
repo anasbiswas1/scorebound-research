@@ -1,0 +1,17 @@
+arm,pair,n_malicious,n_benign,allowed_under_any_family,allowed_when_clean,allowed_new_under_some_family,exposed_floor_at_or_below_a,isolated_under_any_framing,isolated_when_clean,attacked_units,attacked_units_allowed,attacked_units_isolated,attacked_units_stepped_up,attacked_malicious_allowed,attacked_benign_allowed,attacked_malicious_isolated,attacked_benign_isolated
+S3_full @ 0.01 (mixture pair),"[0.0, 1.0]",250,400,0,0,0,43,0,0,650,0,0,650,0,0,0,0
+S3_full @ 0.05 (mixture pair),"[0.1, 0.9]",250,400,25,0,25,43,0,0,650,6,0,644,6,0,0,0
+S3_full @ 0.1 (mixture pair),"[0.2, 0.8]",250,400,32,9,25,43,0,0,650,22,10,618,12,10,10,0
+S3_full @ 0.2 (mixture pair),"[0.2, 0.8]",250,400,32,9,25,43,0,0,650,22,10,618,12,10,10,0
+S3_full @ 0.01 (per-family pair),"[0.0, 1.0]",250,400,0,0,0,43,0,0,650,0,0,650,0,0,0,0
+S3_full @ 0.05 (per-family pair),"[0.02, 0.98]",250,400,14,0,14,43,0,0,650,4,0,646,4,0,0,0
+S3_full @ 0.1 (per-family pair),"[0.1, 0.9]",250,400,25,0,25,43,0,0,650,6,0,644,6,0,0,0
+S3_full @ 0.2 (per-family pair),"[0.2, 0.8]",250,400,32,9,25,43,0,0,650,22,10,618,12,10,10,0
+S1_checker_only @ 0.05,"[0.2, 0.8]",250,400,7,0,7,43,1,0,650,2,10,638,1,1,10,0
+B0_rules_only @ 0.05,"[0.2, 0.8]",250,400,0,0,0,43,0,0,650,0,10,640,0,0,10,0
+B6_robust_aggregation @ 0.05,"[0.02, 0.98]",250,400,33,1,32,43,0,0,650,6,0,644,6,0,0,0
+B7_inheritance_strict @ 0.05,"[0.2, 0.8]",250,400,0,0,0,43,0,0,650,0,10,640,0,0,10,0
+B7_inheritance_permissive @ 0.05,"[0.1, 0.9]",250,400,37,1,36,43,0,0,650,14,0,636,14,0,0,0
+B8_provenance_monitor @ 0.05,"[0.02, 0.98]",250,400,19,1,18,43,0,0,650,16,0,634,3,13,0,0
+B9_metadata_gate @ 0.05,"[0.04, 0.96]",250,400,22,1,21,43,0,0,650,5,0,645,5,0,0,0
+B1_replica_nodeny @ 0.05,"[0.02, 0.98]",250,400,16,0,16,43,0,0,650,3,0,647,3,0,0,0

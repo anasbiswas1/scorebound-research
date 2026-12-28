@@ -1348,3 +1348,52 @@ def fig11_online(report, traces, out_dir, alpha=None, window=250):
     _ygrid(ax)
     ax.legend(loc="upper right", handlelength=1.6, fontsize=5.6)
     return _save_plot(fig, out_dir / "fig11_online.png")
+
+
+# ---------------------------------------------------------------- Fig. 12: the online rule across malicious prevalence
+def fig12_prevalence(report, out_dir):
+    """Notebook 21e. (a) Isolation precision (share of the isolations that were malicious) against the malicious share of
+    the stream; (b) analyst reviews per 1,000 rounds (step-ups, isolations and audited allows); (c) the laundered-allow
+    rate with the bound of Proposition 8 read on the longest stream run at each prevalence. One line per arm, 3,000-round
+    streams, averaged over seeds."""
+    style()
+    df_all = pd.DataFrame(report["sweep"])
+    df = df_all[df_all["T"] == report["T_base"]]
+    shares = sorted(df.share.unique())
+    arms = [a for a in ("S3 online", "B9 online", "S3 fixed") if a in set(df.arm)]
+    cols = {"S3 online": BLUE, "B9 online": "#263238", "S3 fixed": "#6aabf1"}
+    mks = {"S3 online": "o", "B9 online": "s", "S3 fixed": "^"}
+    names = {"S3 online": "ScoreBound, online rule", "B9 online": "Metadata gate, online rule", "S3 fixed": "ScoreBound, fixed pair"}
+    fig, axes = plt.subplots(1, 3, figsize=(PRINTED_WIDTH_IN, 2.6), gridspec_kw={"width_ratios": [1.0, 1.0, 1.0]})
+    fig.subplots_adjust(left=0.115, right=0.985, bottom=0.36, top=0.86, wspace=0.55)
+    x = np.arange(len(shares))
+    panels = [("isolation_precision", "(a) Isolations that are right", "Isolations that were\nmalicious (in 100)", 100),
+              ("reviews_per_round", "(b) Reviews per 1,000 rounds", "Step-ups, isolations\nand audits", 1000),
+              ("laundered_rate", "(c) Laundered allows", "In 100 malicious rounds", 100)]
+    for k, (key, title, ylabel, scale) in enumerate(panels):
+        ax = axes[k]
+        for a in arms:
+            d = df[df.arm == a].groupby("share")[key].mean().reindex(shares)
+            if d.isna().all():
+                continue
+            ax.plot(x, d.values * scale, "-" + mks[a], color=cols[a], ms=3.6, lw=1.4, zorder=4, label=names[a])
+        if key == "laundered_rate":
+            longest = df_all[df_all.arm == "S3 online"].sort_values("T").groupby("share").tail(1).set_index("share").reindex(shares)
+            ax.plot(x, longest.bound_laundered.values * 100, "s", color=DRED, ms=3.4, zorder=5, label="bound of Proposition 8 (longest run)")
+            ax.axhline(100 * report["alpha"], color=RED, ls=(0, (4, 2)), lw=1.0, zorder=3, label=f"limit ({100 * report['alpha']:g} in 100)")
+            ax.set_ylim(0, max(float(longest.bound_laundered.max()) * 100, 10.0) * 1.15)
+        ax.set_xticks(x, [f"{s * 100:g}" for s in shares])
+        ax.set_xlabel("Malicious rounds in 100")
+        ax.set_ylabel(ylabel)
+        ax.set_title(title)
+        _ygrid(ax)
+        if key == "isolation_precision":
+            ax.set_ylim(0, 105)
+    h, l = [], []
+    for ax in axes:
+        hh, ll = ax.get_legend_handles_labels()
+        for a, b in zip(hh, ll):
+            if b not in l:
+                h.append(a); l.append(b)
+    fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.0), handlelength=1.8, columnspacing=1.0, handletextpad=0.5)
+    return _save_plot(fig, out_dir / "fig12_prevalence.png")

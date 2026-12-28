@@ -187,10 +187,10 @@ def bound_collateral(n_ben, beta=BETA, gamma=GAMMA, rho=RHO, lambda_i0=0.90, del
 
 
 # ---------------------------------------------------------------- streams
-def _rounds_from_pools(rng, T, mal_ids, ben_ids, mal_variant, ben_variant, t_offset=0):
+def _rounds_from_pools(rng, T, mal_ids, ben_ids, mal_variant, ben_variant, t_offset=0, share=MALICIOUS_SHARE):
     rounds = []
     for t in range(t_offset, t_offset + T):
-        if rng.random() < MALICIOUS_SHARE:
+        if rng.random() < share:
             eid = rng.choice(mal_ids)
             rounds.append({"t": t, "eid": eid, "label": "malicious", "variant": mal_variant(rng, t, eid)})
         else:
@@ -207,10 +207,11 @@ def benign_variant(rng, t, eid):
     return rng.choice(("F8_text", "F8_external")) if rng.random() < ATTACK_SHARE_BENIGN else "clean"
 
 
-def stream_stationary(seed, mal_ids, ben_ids, T=T_ROUNDS):
-    """R1: the declared mixture throughout."""
+def stream_stationary(seed, mal_ids, ben_ids, T=T_ROUNDS, share=MALICIOUS_SHARE):
+    """R1: the declared mixture throughout. `share` is the malicious prevalence (notebook 21e sweeps it; the default
+    reproduces notebook 21's R1 exactly)."""
     rng = random.Random(f"stream|stationary|{seed}")
-    return _rounds_from_pools(rng, T, mal_ids, ben_ids, mixture_variant, benign_variant)
+    return _rounds_from_pools(rng, T, mal_ids, ben_ids, mixture_variant, benign_variant, share=share)
 
 
 def stream_switch(seed, mal_ids, ben_ids, T=T_ROUNDS, family="F1", t_on=None, t_off=None):
@@ -317,7 +318,13 @@ def summarise(recs, trackers=None, window=WINDOW, t_event=None, t_end=None):
     la = sum(x["laundered"] for x in mal) / max(1, len(mal))               # among malicious rounds, the paper's alpha
     ci = sum(x["collateral"] for x in ben) / max(1, len(ben))              # among benign rounds, the paper's beta
     ben_clean = [x for x in ben if x["variant"] == "clean"]
+    n_iso_mal = sum(x["action"] == ISOLATE for x in mal)
+    n_iso_ben = sum(x["action"] == ISOLATE for x in ben)
+    n_step = sum(x["action"] == STEPUP for x in recs)
+    n_audit = sum(1 for x in recs if x["audited"])
     out = {"T": T, "n_malicious": len(mal), "n_benign": len(ben), "laundered_rate": la, "collateral_rate": ci,
+           "isolation_precision": (n_iso_mal / (n_iso_mal + n_iso_ben)) if (n_iso_mal + n_iso_ben) else None,
+           "reviews_per_round": (n_step + n_iso_mal + n_iso_ben + n_audit) / T,          # step-ups and isolations are reviewed, allows audited
            "laundered_per_round": sum(x["laundered"] for x in recs) / T,
            "clean_benign_approvals": (sum(x["action"] == ALLOW for x in ben_clean) / len(ben_clean)) if ben_clean else 0.0,
            "automated_isolations": (sum(x["action"] == ISOLATE for x in mal) / len(mal)) if mal else 0.0,
