@@ -544,3 +544,14 @@ Correction the same day: the first run of notebook 20 (commit fdbdc24) labelled 
 file's majority attack type; each 5G-NIDD session file also carries the benign background flows of that session,
 labelled per row, so five files were read as benign and the benign coverage was wrong. Windows are now cut per row
 label and source address (the O-RAN cut of the suite), at most 400 per file and label; the report was overwritten.
+
+## Amendment 26 (notebook 20b, 28 December 2026): direction and state in the 5G-NIDD flow records
+
+Under the mapping of amendment 25 about seven in ten benign 5G-NIDD flows have no packet back, so the two rules that
+rest on the syn-only reading fire on half the benign windows (notebook 20). Notebook 20b looks at the records: per
+attack type and protocol, the share of flows with no packet back, their Argus State, and whether the reverse 5-tuple
+appears in the same file (a capture point that records the two directions as two flows). It reads the floor on the
+same windows under two further mappings named before the stage ran: B, the Argus tcp state (REQ, or RST with at most
+one packet back; udp and icmp never syn-only), and C, direction pairing (a flow is replied when DstPkts > 0 or the
+reverse 5-tuple appears in the file within 60 s). Mapping A is kept as the pre-registered reading and reported first;
+the paper states which reading each number uses. Outputs: `reports/20b_nidd_mapping.json`, `_by_type.csv`.

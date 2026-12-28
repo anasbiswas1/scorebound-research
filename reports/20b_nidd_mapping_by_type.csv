@@ -1,0 +1,28 @@
+mapping,attack_type,n,covered,floor_mean,rules_fired
+A,HTTP flood,800,0.01125,0.005625,"{""scan_pattern"": 0.0075, ""failed_connections"": 0.0037}"
+A,ICMP flood,46,0.0,0.0,{}
+A,SYN flood,390,1.0,0.5038461538461538,"{""failed_connections"": 1.0, ""scan_pattern"": 0.6795}"
+A,SYN scan,787,0.7013977128335451,0.42083862770012703,"{""scan_pattern"": 0.7014}"
+A,TCP connect scan,800,0.65625,0.39375,"{""scan_pattern"": 0.6562}"
+A,UDP flood,800,1.0,0.49725,"{""failed_connections"": 1.0, ""scan_pattern"": 0.6575}"
+A,UDP scan,636,1.0,0.5070754716981132,"{""failed_connections"": 1.0, ""scan_pattern"": 0.6903}"
+A,benign,4540,0.49383259911894273,0.2879735682819383,"{""scan_pattern"": 0.4661, ""failed_connections"": 0.0859}"
+A,slow-rate DoS,1327,0.007535795026375283,0.003391107761868877,"{""scan_pattern"": 0.0038, ""failed_connections"": 0.0038}"
+B,HTTP flood,800,0.00625,0.002625,"{""scan_pattern"": 0.0025, ""failed_connections"": 0.0037}"
+B,ICMP flood,46,0.0,0.0,{}
+B,SYN flood,390,1.0,0.5038461538461538,"{""failed_connections"": 1.0, ""scan_pattern"": 0.6795}"
+B,SYN scan,787,0.7001270648030495,0.4200762388818297,"{""scan_pattern"": 0.7001}"
+B,TCP connect scan,800,0.655,0.39299999999999996,"{""scan_pattern"": 0.655}"
+B,UDP flood,800,0.0,0.0,{}
+B,UDP scan,636,0.0,0.0,{}
+B,benign,4540,0.018722466960352423,0.011233480176211454,"{""scan_pattern"": 0.0187}"
+B,slow-rate DoS,1327,0.0037678975131876413,0.0011303692539562924,"{""failed_connections"": 0.0038}"
+C,HTTP flood,800,0.0,0.0,{}
+C,ICMP flood,46,0.0,0.0,{}
+C,SYN flood,390,0.14102564102564102,0.07076923076923076,"{""failed_connections"": 0.141, ""scan_pattern"": 0.0949}"
+C,SYN scan,787,0.7001270648030495,0.4200762388818297,"{""scan_pattern"": 0.7001}"
+C,TCP connect scan,800,0.6525,0.39149999999999996,"{""scan_pattern"": 0.6525}"
+C,UDP flood,800,1.0,0.49725,"{""failed_connections"": 1.0, ""scan_pattern"": 0.6575}"
+C,UDP scan,636,1.0,0.5066037735849056,"{""failed_connections"": 1.0, ""scan_pattern"": 0.6887}"
+C,benign,4540,0.3266519823788546,0.18766519823788547,"{""scan_pattern"": 0.2989, ""failed_connections"": 0.0859}"
+C,slow-rate DoS,1327,0.0037678975131876413,0.002260738507912585,"{""scan_pattern"": 0.0038}"
