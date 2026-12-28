@@ -40,3 +40,9 @@ Build notes that do not change the plan. Changes to plan v3 are recorded in `ame
   `API_TRANSFER_MODEL` to `claude-haiku-5-5` with its published prices (amendment 10).
 - Notebook 14 (26 December 2026): `src/paper_figures.py` (Figures 1 to 7 at 600 dpi as PNG and PDF, Tables 1 to 4 as
   csv and tex); the worked examples of Figures 2 and 3 are chosen by fixed rules on the calibration split.
+- Notebooks 21, 21b, 21c (27 and 28 December 2026): the online two-risk control of Part III, CPU replay from the
+  record store (amendment 19). Notebook 22 (28 December 2026): Claude Haiku on both suites, the panel of four and
+  Haiku alone (amendment 20). Notebook 15b (28 December 2026): Meta-SecAlign-8B as B4 on notebook 11's units.
+- Notebook 21d (28 December 2026): Proposition 8(ii) repaired (time-uniform audit brackets, exact overshoots), the
+  bound columns of reports 21, 21b and 21c recomputed in place, segment rates after each event, Figure 11 refreshed
+  (amendment 21). CPU, no model calls.

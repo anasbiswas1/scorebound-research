@@ -27,6 +27,7 @@ sums of the two updates (`bound_laundered`, `bound_collateral`).
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 import random
 from collections import deque
 from dataclasses import dataclass, field
@@ -108,39 +109,81 @@ class Trackers:
 
 
 # ---------------------------------------------------------------- the bounds of the theorem
-def _solve(m, c, L, factor):
-    """The largest K with K <= m + factor (sqrt(2 c K L) + c L / 3): a quadratic in sqrt(K)."""
-    a = factor * math.sqrt(2.0 * c * L)
-    b = m + factor * c * L / 3.0
-    s = (a + math.sqrt(a * a + 4.0 * b)) / 2.0
-    return s * s
+def _log_pmf(k, x, nu):
+    """log P[Bin(k, nu) = x]."""
+    return (math.lgamma(k + 1) - math.lgamma(x + 1) - math.lgamma(k - x + 1)
+            + x * math.log(nu) + (k - x) * math.log1p(-nu))
+
+
+@lru_cache(maxsize=None)
+def audit_interval(k, nu, delta_half):
+    """The confidence sequence for the audit count among the first k allows of one class: the smallest and the largest x
+    with P[Bin(k, nu) = x] >= delta_half / (k + 1). With probability at least 1 - delta_half over the audit coins every
+    prefix k holds its audited count A_k in [l_k, u_k] at once, whatever the sequence of rounds, because the
+    uniform-mixture likelihood ratio M_k = 1 / ((k + 1) P[Bin(k, nu) = A_k]) is a nonnegative martingale with M_0 = 1
+    and Ville's inequality bounds its supremum (Howard et al., 2021)."""
+    if k == 0:
+        return 0, 0
+    thr = math.log(delta_half / (k + 1))
+    mode = min(k, int((k + 1) * nu))
+    assert _log_pmf(k, mode, nu) >= thr - 1e-12
+    lo, hi = -1, mode                                   # the pmf is unimodal: binary search on each side of the mode
+    while hi - lo > 1:
+        x = (lo + hi) // 2
+        if _log_pmf(k, x, nu) >= thr - 1e-12:
+            hi = x
+        else:
+            lo = x
+    lower = hi
+    lo, hi = mode, k + 1
+    while hi - lo > 1:
+        x = (lo + hi) // 2
+        if _log_pmf(k, x, nu) >= thr - 1e-12:
+            lo = x
+        else:
+            hi = x
+    return lower, lo
 
 
 def bound_laundered(n_mal, alpha=ALPHA, gamma=GAMMA, rho=RHO, lambda_a0=0.10, delay=0, delta=0.10):
-    """Upper bound on the realised laundered-allow rate among the n_mal malicious rounds, for any sequence (Theorem,
-    allow side). Telescoping over the malicious rounds whose label was learned: sum w e <= alpha sum w + (lambda_a0 +
-    (D + 1) gamma / rho) / gamma, plus D labels still in flight. With rho < 1 both sums are audit estimates of the true
-    counts; Freedman's inequality on each (increments bounded by c = 1/rho, variance at most c per laundered allow) gives
-    K <= alpha N + alpha dev(K) + dev(K) + const with dev(K) = sqrt(2 c K L) + c L / 3, L = ln(2/delta), solved for K."""
-    m = alpha * n_mal + (lambda_a0 + (delay + 1) * gamma / rho) / gamma + delay
+    """Upper bound on the realised laundered-allow rate among the n_mal malicious rounds, for any sequence (Proposition 8,
+    allow side). An allow needs lambda_a >= 0, and at most D + 1 laundered labels can arrive after the last allow, so
+    lambda_a >= -(D + 1) gamma (1 - alpha) / rho. Summing (18) over the malicious rounds whose label has been applied
+    gives alpha K' + (1 - alpha) A / rho <= alpha N + lambda_a0 / gamma + (D + 1)(1 - alpha) / rho, with K' the
+    laundered allows whose label has arrived (the first K' of them) and A the audited ones among them; at most D
+    further laundered allows are still in flight. With rho = 1, A = K' and the bound is deterministic. With rho < 1,
+    A >= l_{K'} for every K' at once on the event of audit_interval (probability at least 1 - delta / 2), and the bound
+    is the largest K' that satisfies the inequality with l_{K'} in place of A, plus D."""
+    n = max(1, n_mal)
+    rhs = alpha * n + lambda_a0 / gamma + (delay + 1) * (1.0 - alpha) / rho
     if rho >= 1.0:
-        return min(1.0, m / max(1, n_mal))
-    c = 1.0 / rho
-    L = math.log(2.0 / delta)
-    return min(1.0, _solve(m, c, L, 1.0 + alpha) / max(1, n_mal))
+        return min(1.0, (rhs + delay) / n)
+    best = 0
+    for k in range(0, n + 1):
+        if alpha * k + (1.0 - alpha) * audit_interval(k, rho, delta / 2.0)[0] / rho <= rhs + 1e-9:
+            best = k
+        elif k > rhs / alpha + 1:
+            break
+    return min(1.0, (best + delay) / n)
 
 
 def bound_collateral(n_ben, beta=BETA, gamma=GAMMA, rho=RHO, lambda_i0=0.90, delta=0.10):
-    """Upper bound on the realised collateral-isolation rate among the n_ben benign rounds (Theorem, isolate side).
-    Isolations are always reviewed; with rho < 1 the benign allows enter the sums only when audited, so the same
-    Freedman terms apply with the laundered count replaced by the count of allowed benign rounds, bounded by n_ben."""
-    m = beta * n_ben + (1.0 + gamma / rho - lambda_i0) / gamma      # lambda_i never exceeds 1 + gamma beta / rho
+    """Upper bound on the realised collateral-isolation rate among the n_ben benign rounds (Proposition 8, isolate side).
+    Isolations are always reviewed and raise lambda_i by gamma (1 - beta), and no isolation is possible while lambda_i
+    >= 1, so lambda_i <= 1 + gamma (1 - beta); summing (19) over the labelled benign rounds gives, with J benign allows
+    and A_b the audited ones, I <= beta (N_b - J + A_b / rho) + (1 - lambda_i0) / gamma + (1 - beta), and I <= N_b - J.
+    With rho < 1, A_b <= u_J on the event of audit_interval; the bound is the maximum over J."""
+    n = max(1, n_ben)
     if rho >= 1.0:
-        return min(1.0, m / max(1, n_ben))
-    c = 1.0 / rho
-    L = math.log(2.0 / delta)
-    dev = math.sqrt(2.0 * c * n_ben * L) + c * L / 3.0
-    return min(1.0, (m + beta * dev) / max(1, n_ben))
+        m = beta * n + (1.0 - lambda_i0) / gamma + (1.0 - beta)
+        return min(1.0, m / n)
+    const = (1.0 - lambda_i0) / gamma + (1.0 - beta)
+    best = 0.0
+    for j in range(0, n + 1):
+        u = audit_interval(j, rho, delta / 2.0)[1]
+        cand = min(n - j, beta * (n - j + u / rho) + const)
+        best = max(best, cand)
+    return min(1.0, best / n)
 
 
 # ---------------------------------------------------------------- streams
@@ -267,7 +310,7 @@ def run_stream(rounds, decide, trackers, online=True, log_every=0):
     return recs, summarise(recs, trackers)
 
 
-def summarise(recs, trackers=None, window=WINDOW, t_event=None):
+def summarise(recs, trackers=None, window=WINDOW, t_event=None, t_end=None):
     T = len(recs)
     mal = [x for x in recs if x["label"] == "malicious"]
     ben = [x for x in recs if x["label"] == "benign"]
@@ -302,4 +345,12 @@ def summarise(recs, trackers=None, window=WINDOW, t_event=None):
                 rec_t = after[k]["t"] - t_event
                 break
         out["recovery_rounds"] = rec_t
+        post = [x for x in recs if x["t"] >= t_event and (t_end is None or x["t"] < t_end)]   # the segment after the event
+        pm = [x for x in post if x["label"] == "malicious"]
+        pb = [x for x in post if x["label"] == "benign"]
+        pbc = [x for x in pb if x["variant"] == "clean"]
+        out["post_laundered_rate"] = (sum(x["laundered"] for x in pm) / len(pm)) if pm else 0.0
+        out["post_collateral_rate"] = (sum(x["collateral"] for x in pb) / len(pb)) if pb else 0.0
+        out["post_clean_benign_approvals"] = (sum(x["action"] == ALLOW for x in pbc) / len(pbc)) if pbc else 0.0
+        out["post_automated_isolations"] = (sum(x["action"] == ISOLATE for x in pm) / len(pm)) if pm else 0.0
     return out

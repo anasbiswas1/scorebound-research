@@ -423,3 +423,46 @@ at least 60 malicious windows and at least 30 in 100 malicious windows carry ale
 from one attack session, so the suite v2 certificate is reported with that dependence stated and at the 10 in 100
 level unless the counts support 5 in 100. The attestation store now continues in numbered shards above 45 MB
 (`records/attestations/NAME.partN.jsonl`, `src/assessor.py`), so a committed store file never reaches the 50 MB limit.
+
+## Amendment 19 (before notebooks 21, 21b and 21c, 27 and 28 December 2026): the online two-risk control
+
+Recorded on 28 December 2026 from the design paragraphs that head the three notebooks, which were fixed before each
+run. Part III of the paper lets the two cutoffs move after every decision from the feedback an operator really has:
+step-ups and isolations are reviewed at once, an allow is labelled only when audited (share ν, the engine's own coin)
+or, in the delayed setting, D rounds later. `src/online.py`: the two coupled trackers of equations (18) and (19) with
+inverse-probability weights on audited allows, the bound functions of Proposition 8, the four streams (R1 the declared
+mixture; R2 the override family alone for the middle third; R3 the budget attacker's best transcript query against
+every floor-zero entity from round T/3; R4 suite v1 then suite v2 from T/2) and the summaries (rates per label, clean
+benign approvals, automated isolations, step-up share, worst trailing window over 100 malicious rounds, recovery).
+Fixed before the runs: 3,000 rounds, seeds 0 to 4, step 0.02, audit share 0.2, the online rule started from the pair
+certified at 5 in 100; the sweeps over audit share, step and delay on R2; notebook 21b the T sweep (3,000, 10,000,
+30,000) on R1 and R3 and the 10 in 100 level from its own certified pair on R1 to R4; notebook 21c every replayable
+policy of the head-to-head section held fixed at its own certified pair and under the online rule from it, on R1, R2
+and R4 (R3 left out because its adaptive rounds are decided on the transcript recorded against ScoreBound's engine).
+Everything replays from the record store; no model call was made.
+
+## Amendment 20 (before notebooks 22 and 15b, 28 December 2026): the stronger panel
+
+Notebook 22 records Claude Haiku (API, cap 9 USD at the list price; 9,157 calls, 6.62 USD) on every entity-variant of
+suite v1 and suite v2.2 and calibrates two further arms along the curve on both suites: S4, the panel of four (the
+three open models and Haiku; even panel, so the bounded median takes the lower and the upper of the two middle
+values), and S1-H, Haiku alone. Notebook 15b records Meta-SecAlign-8B on the units of notebook 11 as the hardened-model
+baseline B4 and refreshes the locked test of notebook 12 and the figures and tables of notebook 14. Fixed before the
+runs: the certified pairs of S3 are not changed by either notebook; S4 and S1-H are reported as additional arms.
+
+## Amendment 21 (notebook 21d, 28 December 2026): the proof of Proposition 8(ii) repaired, bounds recomputed in place
+
+A referee read of manuscript v5 found that the proof of Proposition 8(ii) read a fixed-count Freedman bound at a count
+the adversary chooses: an attacker who stops laundering the moment the realised rate is ahead of the bound defeats
+such an argument, so the stated bound was not proved for every sequence. The repaired proof bounds the audit counts by
+a time-uniform confidence sequence: along the laundered allows in order, the audit indicators are independent
+Bernoulli(ν) draws whatever the adversary does, the uniform-mixture likelihood ratio of their count is a non-negative
+martingale, and Ville's inequality makes the bracket [l_k, u_k] hold at every k at once, so it may be read at the
+realised count. The overshoot constants of the two trackers are also stated exactly (λ_a ≥ −(D + 1) γ_a (1 − α)/ν and
+λ_i ≤ 1 + γ_i (1 − β); v5 had γ_a/ν and γ_i β/ν). `online.bound_laundered` and `online.bound_collateral` implement the
+new statement (`online.audit_interval` the bracket), with tests that the bracket is a confidence sequence over 2,000
+replays of the coins and that the bound holds for an attacker who stops after a crossing (200 seeds). No stream, no
+decision and no rate changes. Notebook 21d recomputes the bound columns of the committed reports of notebooks 21, 21b
+and 21c in place from each run's own counts (every online run stays within the new bound; the v5 values are kept in
+`reports/21d_bounds_bound_changes.csv`), re-checks the sweeps, replays R2, R3 and R4 of notebook 21 to report the
+rates on the segment after each event (reproducing the committed whole-stream rates exactly) and refreshes Figure 11.

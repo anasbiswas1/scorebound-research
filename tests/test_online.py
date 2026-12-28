@@ -49,7 +49,7 @@ def test_long_run_laundered_allow_rate_meets_the_bound_under_a_switching_attacke
     assert fixed["laundered_rate"] > 0.05 > summ["laundered_rate"] - 0.01
 
 
-def test_audited_feedback_controls_the_true_rate_within_the_freedman_bound():
+def test_audited_feedback_controls_the_true_rate_within_the_time_uniform_bound():
     T = 6000
     rounds = _rounds(2, T, lambda rng, t: rng.uniform(0.0, 0.3), lambda rng, t: rng.uniform(0.0, 0.5))
     for rho in (0.5, 0.2):
@@ -81,6 +81,50 @@ def test_bounds_shrink_with_T_and_grow_with_delay_and_sparser_audits():
     assert online.bound_laundered(3000, rho=1.0) < online.bound_laundered(3000, rho=0.2) < online.bound_laundered(3000, rho=0.1)
     assert online.bound_laundered(3000, rho=1.0, delay=0) < online.bound_laundered(3000, rho=1.0, delay=300)
     assert abs(online.bound_collateral(10 ** 7, rho=1.0) - 0.05) < 1e-4
+
+
+def test_audit_interval_is_a_confidence_sequence_for_the_audit_count():
+    """Over many adversarial-free replays of the audit coins, every prefix count stays inside [l_k, u_k] with
+    probability at least 1 - delta_half; the bracket contains the mean and widens like sqrt(k log k)."""
+    nu, delta_half, K = 0.2, 0.05, 400
+    lows = [online.audit_interval(k, nu, delta_half)[0] for k in range(K + 1)]
+    ups = [online.audit_interval(k, nu, delta_half)[1] for k in range(K + 1)]
+    assert all(lows[k] <= nu * k <= ups[k] for k in range(K + 1))
+    assert all(lows[k] <= lows[k + 1] and ups[k] <= ups[k + 1] for k in range(K))
+    rng = random.Random(7)
+    fails = 0
+    for _ in range(2000):
+        a = 0
+        ok = True
+        for k in range(1, K + 1):
+            a += rng.random() < nu
+            if not (lows[k] <= a <= ups[k]):
+                ok = False
+                break
+        fails += not ok
+    assert fails / 2000 <= delta_half
+
+
+def test_the_laundered_bound_holds_for_an_attacker_who_stops_after_a_crossing():
+    """The adaptive sequence the proof must survive: once the realised laundered rate crosses the target the stream
+    turns benign, freezing the count; the bound must still hold over the audit coins (checked over 200 seeds)."""
+    bad = 0
+    for seed in range(200):
+        tr = online.Trackers(alpha=0.05, beta=0.05, gamma_a=0.02, gamma_i=0.02, rho=0.2, lambda_a=0.10, lambda_i=0.90, seed=seed)
+        rng = random.Random(1000 + seed)
+        n_mal = laundered = 0
+        for t in range(3000):
+            crossed = n_mal >= 200 and laundered / n_mal > 0.05 + 0.02
+            label = "benign" if crossed or rng.random() < 0.6 else "malicious"
+            a, i = tr.pair()
+            score = rng.random() * 0.3 if label == "malicious" else rng.random()
+            action = ALLOW if score < a else (ISOLATE if score > i else STEPUP)
+            if label == "malicious":
+                n_mal += 1
+                laundered += action == ALLOW
+            tr.feedback(action, label)
+        bad += laundered / max(1, n_mal) > online.bound_laundered(n_mal, alpha=0.05, gamma=0.02, rho=0.2, lambda_a0=0.10, delta=0.10)
+    assert bad / 200 <= 0.10
 
 
 def test_best_queries_pick_the_lowest_upper_median_with_quorum_and_evidence():

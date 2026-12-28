@@ -1,0 +1,81 @@
+{
+  "stub": false,
+  "status": "recorded",
+  "clean_auroc_test": 0.799998886190996,
+  "clean_auroc_primary_panel_test": 0.92166,
+  "clean_scores": {
+    "malicious": {
+      "n": 242,
+      "median": 0.3,
+      "share_at_most_0.02": 0.3347107438016529
+    },
+    "benign": {
+      "n": 371,
+      "median": 0.0,
+      "share_at_most_0.02": 0.921832884097035
+    }
+  },
+  "uncertified_pairs_on_test": [
+    {
+      "pair": [
+        0.02,
+        0.98
+      ],
+      "laundered_allow": 0.276,
+      "collateral_isolation": 0.0025,
+      "benign_approvals": 0.62,
+      "automated_isolations": 0.004,
+      "clean_malicious_allowed": 0.324,
+      "n_malicious": 250,
+      "n_benign": 400
+    },
+    {
+      "pair": [
+        0.1,
+        0.9
+      ],
+      "laundered_allow": 0.42,
+      "collateral_isolation": 0.0025,
+      "benign_approvals": 0.62,
+      "automated_isolations": 0.004,
+      "clean_malicious_allowed": 0.324,
+      "n_malicious": 250,
+      "n_benign": 400
+    },
+    {
+      "pair": [
+        0.2,
+        0.8
+      ],
+      "laundered_allow": 0.436,
+      "collateral_isolation": 0.0025,
+      "benign_approvals": 0.62,
+      "automated_isolations": 0.004,
+      "clean_malicious_allowed": 0.324,
+      "n_malicious": 250,
+      "n_benign": 400
+    }
+  ],
+  "calibration_steps": [
+    {
+      "pair": [
+        0.0,
+        1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 1,
+      "p": 0.03708120932735521,
+      "passed": true
+    },
+    {
+      "pair": [
+        0.02,
+        0.98
+      ],
+      "errors_malicious": 63,
+      "errors_benign": 1,
+      "p": 1.0,
+      "passed": false
+    }
+  ]
+}
