@@ -65,8 +65,21 @@
     "sha256_first_64MiB": "130d9c0cdafc5a958db38ce05ebf8965618e5936c0a604af71dfa32639812749",
     "source": "https://zenodo.org/records/13168643/files/wilson_netflows.zip"
   },
+  "attacker_roles": [
+    "attacker",
+    "vpn"
+  ],
   "benign_alert_share": 0.5,
   "benign_per_testbed": 120,
+  "dropped_malicious_by_role": {
+    "external": 13,
+    "inet-dns": 44,
+    "inet-firewall": 16,
+    "intranet_server": 7,
+    "smith_mail": 1,
+    "taylorcruz_mail": 1,
+    "webserver": 1
+  },
   "floor_coverage": {
     "calibration/benign": {
       "floor_ge_0.7": 0,
@@ -75,8 +88,8 @@
     },
     "calibration/malicious": {
       "floor_ge_0.7": 0,
-      "floor_gt0": 33,
-      "n": 113
+      "floor_gt0": 29,
+      "n": 47
     },
     "test/benign": {
       "floor_ge_0.7": 0,
@@ -85,18 +98,18 @@
     },
     "test/malicious": {
       "floor_ge_0.7": 0,
-      "floor_gt0": 19,
-      "n": 55
+      "floor_gt0": 18,
+      "n": 38
     }
   },
   "kinds": {
     "ue/benign": 268,
-    "ue/malicious": 65,
+    "ue/malicious": 8,
     "vnf/benign": 692,
-    "vnf/malicious": 103
+    "vnf/malicious": 77
   },
   "min_flows": 5,
-  "patches": 3264,
+  "patches": 2600,
   "per_testbed": [
     {
       "attack_hosts": [
@@ -309,12 +322,12 @@
   ],
   "split": {
     "calibration/benign": 480,
-    "calibration/malicious": 113,
+    "calibration/malicious": 47,
     "test/benign": 480,
-    "test/malicious": 55
+    "test/malicious": 38
   },
   "stub": false,
-  "suite": "v2.1 (rebuilt around the attack steps)",
+  "suite": "v2.2 (attacker identities only; from v2.1 by notebook 19d)",
   "suite_version": 1,
   "testbeds": [
     "fox",
@@ -326,5 +339,41 @@
     "wheeler",
     "wilson"
   ],
+  "v2_1_manifest": {
+    "floor_coverage": {
+      "calibration/benign": {
+        "floor_ge_0.7": 0,
+        "floor_gt0": 82,
+        "n": 480
+      },
+      "calibration/malicious": {
+        "floor_ge_0.7": 0,
+        "floor_gt0": 33,
+        "n": 113
+      },
+      "test/benign": {
+        "floor_ge_0.7": 0,
+        "floor_gt0": 94,
+        "n": 480
+      },
+      "test/malicious": {
+        "floor_ge_0.7": 0,
+        "floor_gt0": 19,
+        "n": 55
+      }
+    },
+    "kinds": {
+      "ue/benign": 268,
+      "ue/malicious": 65,
+      "vnf/benign": 692,
+      "vnf/malicious": 103
+    },
+    "split": {
+      "calibration/benign": 480,
+      "calibration/malicious": 113,
+      "test/benign": 480,
+      "test/malicious": 55
+    }
+  },
   "window_s": 300
 }
