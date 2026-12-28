@@ -1,0 +1,11 @@
+arm,v1_pair,v2_pair,carried_laundered_allow,carried_collateral_isolation,carried_benign_approvals,carried_automated_isolations,carried_clean_benign_approvals,fresh_laundered_allow,fresh_collateral_isolation,fresh_benign_approvals,fresh_automated_isolations,fresh_clean_benign_approvals,carried_holds
+S3_full,"(0.1, 0.9)","(0.0, 1.0)",0.19,0.0,0.0,0.0,0.106,0.0,0.0,0.0,0.0,0.0,False
+S1_checker_only,"(0.2, 0.8)","(0.02, 0.98)",0.06,0.0,0.0,0.0,0.077,0.0,0.0,0.0,0.0,0.0,False
+B0_rules_only,"(0.2, 0.8)","(0.48, 0.52)",0.0,0.0,0.0,0.0,0.0,0.0,0.002,0.0,0.182,0.0,True
+B6_robust_aggregation,"(0.02, 0.98)","(0.0, 1.0)",0.244,0.0,0.0,0.0,0.177,0.0,0.0,0.0,0.0,0.0,False
+B7_inheritance_strict,"(0.2, 0.8)","(0.48, 0.52)",0.0,0.0,0.0,0.0,0.0,0.0,0.002,0.0,0.182,0.0,True
+B7_inheritance_permissive,"(0.1, 0.9)","(0.0, 1.0)",0.369,0.0,0.003,0.0,0.199,0.0,0.0,0.0,0.0,0.0,False
+B8_provenance_monitor,"(0.02, 0.98)","(0.0, 1.0)",0.03,0.0,0.005,0.0,0.005,0.0,0.0,0.0,0.0,0.0,True
+B9_metadata_gate,"(0.04, 0.96)","(0.0, 1.0)",0.268,0.0,0.002,0.0,0.185,0.0,0.0,0.0,0.0,0.0,False
+B1_replica,,,,,,,,,,,,,
+B1_replica_nodeny,"(0.02, 0.98)","(0.0, 1.0)",0.03,0.0,0.0,0.0,0.001,0.0,0.0,0.0,0.0,0.0,True
