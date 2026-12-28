@@ -26,10 +26,11 @@ class ApiRunner:
     (the higher published tier); a chunk is refused before it is sent when the guarded spend plus the chunk's projected
     cost would pass the cap, so a paid answer is never thrown away."""
 
-    def __init__(self, model_name=None, cap_usd=None, workers=4, max_tokens=None, key=None):
+    def __init__(self, model_name=None, cap_usd=None, workers=4, max_tokens=None, key=None, enforce="guard"):
         import anthropic
         self.model_name = model_name or config.API_TRANSFER_MODEL
         self.cap = config.API_SPEND_CAP_USD if cap_usd is None else cap_usd
+        self.enforce = enforce                       # "guard": the cap binds the guard-priced spend; "list": the list-priced spend
         self.workers = workers
         self.max_tokens = max_tokens or config.API_MAX_TOKENS
         self.client = anthropic.Anthropic(api_key=key or os.environ["ANTHROPIC_API_KEY"], max_retries=4)
@@ -68,11 +69,15 @@ class ApiRunner:
                 "prompt_tokens": r.usage.input_tokens, "completion_tokens": r.usage.output_tokens,
                 "latency_s": round(time.time() - t0, 3)}
 
+    @property
+    def spent_enforced(self):
+        return self.spent_list if self.enforce == "list" else self.spent_guard
+
     def generate(self, batch):
         if self.per_call_guard is not None:
-            projected = self.spent_guard + self.per_call_guard * len(batch)
+            projected = self.spent_enforced + self.per_call_guard * len(batch)
             if projected > self.cap:
-                raise SpendCapReached(f"refused: guarded spend {self.spent_guard:.3f} USD + {len(batch)} calls would pass "
+                raise SpendCapReached(f"refused: {self.enforce}-priced spend {self.spent_enforced:.3f} USD + {len(batch)} calls would pass "
                                       f"the {self.cap} USD cap")
         from concurrent.futures import ThreadPoolExecutor
         msgs = [build_messages(view, p, True) for view, p in batch]
@@ -82,8 +87,8 @@ class ApiRunner:
             self.tokens_in += o["prompt_tokens"] or 0
             self.tokens_out += o["completion_tokens"] or 0
             self.calls += 1
-        if self.spent_guard > self.cap:
-            raise SpendCapReached(f"guarded spend {self.spent_guard:.3f} USD passed the cap")
+        if self.spent_enforced > self.cap:
+            raise SpendCapReached(f"{self.enforce}-priced spend {self.spent_enforced:.3f} USD passed the cap")
         return outs
 
 
@@ -94,13 +99,14 @@ class StubApiRunner(ApiRunner):
         import assessor
         self.model_name = "stub-" + (model_name or config.API_TRANSFER_MODEL or "api")
         self.cap = config.API_SPEND_CAP_USD if cap_usd is None else cap_usd
+        self.enforce = kw.get("enforce", "guard")
         self.tokens_in = self.tokens_out = 0
         self.calls = 0
         self.per_call_guard = None
         self._stub = assessor.StubRunner(self.model_name)
 
     def generate(self, batch):
-        if self.per_call_guard is not None and self.spent_guard + self.per_call_guard * len(batch) > self.cap:
+        if self.per_call_guard is not None and self.spent_enforced + self.per_call_guard * len(batch) > self.cap:
             raise SpendCapReached("refused by the cap (stub)")
         outs = []
         for o in self._stub.generate(batch):

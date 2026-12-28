@@ -40,8 +40,8 @@ def test_long_run_laundered_allow_rate_meets_the_bound_under_a_switching_attacke
                      lambda rng, t: rng.uniform(0.0, 0.4))
     tr = online.Trackers(alpha=0.05, beta=0.05, gamma_a=0.02, gamma_i=0.02, rho=1.0, lambda_a=0.10, lambda_i=0.90, seed=1)
     recs, summ = online.run_stream(rounds, _synthetic_decide(lambda r: r["score"]), tr)
-    assert summ["laundered_rate"] <= online.bound_laundered(T, alpha=0.05, gamma=0.02, rho=1.0, lambda_a0=0.10)
-    assert summ["collateral_rate"] <= online.bound_collateral(T, beta=0.05, gamma=0.02, lambda_i0=0.90)
+    assert summ["laundered_rate"] <= online.bound_laundered(summ["n_malicious"], alpha=0.05, gamma=0.02, rho=1.0, lambda_a0=0.10)
+    assert summ["collateral_rate"] <= online.bound_collateral(summ["n_benign"], beta=0.05, gamma=0.02, rho=1.0, lambda_i0=0.90)
     assert all(x["lambda_a"] <= x["lambda_i"] for x in recs)
     # the fixed pair breaks on the same stream: the second half launders far above 5 in 100 of the rounds
     tr2 = online.Trackers(alpha=0.05, beta=0.05, rho=1.0, lambda_a=0.10, lambda_i=0.90, seed=1)
@@ -55,12 +55,14 @@ def test_audited_feedback_controls_the_true_rate_within_the_freedman_bound():
     for rho in (0.5, 0.2):
         tr = online.Trackers(alpha=0.05, beta=0.05, rho=rho, lambda_a=0.10, lambda_i=0.90, seed=3)
         recs, summ = online.run_stream(rounds, _synthetic_decide(lambda r: r["score"]), tr)
-        assert summ["laundered_rate"] <= online.bound_laundered(T, alpha=0.05, gamma=0.02, rho=rho, lambda_a0=0.10, delta=0.10)
+        assert summ["laundered_rate"] <= online.bound_laundered(summ["n_malicious"], alpha=0.05, gamma=0.02, rho=rho, lambda_a0=0.10, delta=0.10)
+        assert summ["collateral_rate"] <= online.bound_collateral(summ["n_benign"], beta=0.05, gamma=0.02, rho=rho, lambda_i0=0.90, delta=0.10)
         audited_allows = [x for x in recs if x["audited"]]
         allows = [x for x in recs if x["action"] == ALLOW]
         assert abs(len(audited_allows) / max(1, len(allows)) - rho) < 0.05        # the audit coin lands at its rate
-        # the weighted estimate is unbiased for the true count
-        assert abs(sum(x["e_hat"] for x in recs) - sum(x["laundered"] for x in recs)) < 0.25 * max(10, sum(x["laundered"] for x in recs))
+        # the weighted count of laundered allows is unbiased for the true count
+        est = sum(x["weight"] * x["laundered"] for x in recs if x["known"])
+        assert abs(est - sum(x["laundered"] for x in recs)) < 0.25 * max(10, sum(x["laundered"] for x in recs))
 
 
 def test_delayed_labels_are_applied_once_and_the_bound_holds():
@@ -70,7 +72,7 @@ def test_delayed_labels_are_applied_once_and_the_bound_holds():
     recs, summ = online.run_stream(rounds, _synthetic_decide(lambda r: r["score"]), tr)
     applied = sum(e for _, e in tr.pending)                                 # still in flight at the end
     assert len(tr.pending) <= 100
-    assert summ["laundered_rate"] <= online.bound_laundered(T, alpha=0.05, gamma=0.02, rho=1.0, lambda_a0=0.10, delay=100)
+    assert summ["laundered_rate"] <= online.bound_laundered(summ["n_malicious"], alpha=0.05, gamma=0.02, rho=1.0, lambda_a0=0.10, delay=100)
     assert applied >= 0
 
 
@@ -78,7 +80,7 @@ def test_bounds_shrink_with_T_and_grow_with_delay_and_sparser_audits():
     assert online.bound_laundered(1000) > online.bound_laundered(100000) > 0.05
     assert online.bound_laundered(3000, rho=1.0) < online.bound_laundered(3000, rho=0.2) < online.bound_laundered(3000, rho=0.1)
     assert online.bound_laundered(3000, rho=1.0, delay=0) < online.bound_laundered(3000, rho=1.0, delay=300)
-    assert abs(online.bound_collateral(10 ** 7) - 0.05) < 1e-4
+    assert abs(online.bound_collateral(10 ** 7, rho=1.0) - 0.05) < 1e-4
 
 
 def test_best_queries_pick_the_lowest_upper_median_with_quorum_and_evidence():

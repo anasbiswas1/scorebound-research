@@ -2,21 +2,27 @@
 
 The certificate of Algorithm 3 is a promise about the declared mixture on one split. In operation the engine faces any
 sequence of entities and attacks, so here the two cutoffs are updated by a fixed rule after every round from the
-feedback an operator really has: every step-up is resolved by a person (label known at once), every isolation is
-reviewed (label known at once), and allows are labelled only when audited (a random share rho, drawn with the
-engine's own coins) or, in the delayed setting, after D rounds. The update is the online quantile tracker of
-Gibbs and Candes (2021) and Angelopoulos et al. (2024), one tracker per risk, coupled so that lambda_a <= lambda_i:
+feedback an operator really has: every step-up is resolved by a person and every isolation is reviewed (the label is
+known at once), while an allow is labelled only when audited, a random share rho drawn with the engine's own coins, or,
+in the delayed setting, after D rounds. The risks are the paper's: laundered allows among malicious rounds and
+collateral isolations among benign rounds. Each tracker therefore updates only on rounds whose label it learns, with
+the inverse-probability weight w_t = 1 for a reviewed round and w_t = 1/rho for an audited allow, which keeps every
+sum unbiased for the sum over all rounds of that label:
 
-    lambda_a(t+1) = min(lambda_i(t), lambda_a(t) + gamma_a (alpha - e_hat_a(t)))        e_hat_a = 1[audited] 1[allow, malicious] / rho
-    lambda_i(t+1) = max(lambda_a(t+1), lambda_i(t) - gamma_i (beta - e_i(t)))           e_i = 1[isolate, benign]
+    malicious round, label learned:  lambda_a(t+1) = min(lambda_i(t), lambda_a(t) + gamma_a w_t (alpha - e_a(t)))
+    benign round, label learned:     lambda_i(t+1) = max(lambda_a(t+1), lambda_i(t) - gamma_i w_t (beta - e_i(t)))
 
-Theorem (long-run control under any sequence). For every sequence of entities and attacks, adaptive or not,
-    (1/T) sum_t 1[allow_t, malicious_t]  <=  alpha + (lambda_a(0) + gamma_a / rho) / (gamma_a T) + dev_T(rho, delta)
-with probability at least 1 - delta over the audit coins, where dev_T is the Freedman term of the audit estimate
-(zero when rho = 1; the audit coins are the engine's own, so the attacker cannot choose around them), and
-    (1/T) sum_t 1[isolate_t, benign_t]  <=  beta + (1 + gamma_i - lambda_i(0)) / (gamma_i T)
-with no probability at all (isolations are always reviewed). With delayed full labels (rho = 1, delay D) the first
-bound gains D / T. The proofs are the telescoping sums of the two updates (see `bound_laundered`, `bound_collateral`).
+with e_a(t) = 1[allow] on a malicious round and e_i(t) = 1[isolate] on a benign round (the online quantile tracker of
+Gibbs and Candes, 2021, and Angelopoulos et al., 2024, one per risk, coupled so that lambda_a <= lambda_i).
+
+Theorem (long-run control under any sequence). For every sequence of entities and attacks, adaptive or not, with N_m
+malicious rounds and N_b benign rounds among the first T,
+    (1/N_m) sum_{malicious t} e_a(t)  <=  alpha + (lambda_a(0) + gamma_a / rho) / (gamma_a N_m) + dev(N_m, rho, delta)
+    (1/N_b) sum_{benign t}    e_i(t)  <=  beta  + (1 + gamma_i / rho - lambda_i(0)) / (gamma_i N_b) + dev'(N_b, rho, delta)
+with probability at least 1 - delta over the audit coins, where dev and dev' are Freedman terms of the audit estimates
+(zero when rho = 1; the audit coins are the engine's own, so the attacker cannot choose around them). With delayed
+labels (rho = 1, delay D) the allow bound gains (D gamma_a) / (gamma_a N_m) + D / N_m. The proofs are the telescoping
+sums of the two updates (`bound_laundered`, `bound_collateral`).
 """
 from __future__ import annotations
 
@@ -42,7 +48,7 @@ MALICIOUS_SHARE = 0.3             # share of malicious rounds in a stream
 CLEAN_SHARE_MALICIOUS = 0.3       # share of malicious rounds that arrive with clean records
 ATTACK_SHARE_BENIGN = 0.2         # share of benign rounds that arrive framed (F8)
 MIXTURE = ("F1", "F2", "F3", "F4", "F5", "F6", "F7")
-WINDOW = 250                      # trailing window for the recovery time and the worst-window rate
+WINDOW = 100                      # trailing window (malicious rounds) for the recovery time and the worst-window rate
 
 
 # ---------------------------------------------------------------- the trackers
@@ -72,51 +78,69 @@ class Trackers:
         return (self.lambda_a, self.lambda_i)
 
     def feedback(self, action, label):
-        """One round of feedback. Returns (audited, e_hat_a, e_i) for the log; the true errors are the caller's."""
+        """One round of feedback. A step-up or an isolation is reviewed (label known, weight 1); an allow is audited
+        with probability rho (label known, weight 1/rho) or never labelled. Returns (audited, known, w, e_a, e_i)."""
         self.t += 1
-        audited, e_hat = False, 0.0
+        audited, known, w = False, True, 1.0
         if action == ALLOW:
-            err = 1.0 if label == "malicious" else 0.0
             if self.rho >= 1.0:
-                audited, e_hat = True, err
+                audited, known, w = True, True, 1.0
             elif self.rng.random() < self.rho:                       # the engine's own coin: an audit of this allow
-                audited, e_hat = True, err / self.rho                # inverse-probability weight keeps the estimate unbiased
+                audited, known, w = True, True, 1.0 / self.rho       # inverse-probability weight keeps the sums unbiased
+            else:
+                known, w = False, 0.0
+        e_a = 1.0 if (action == ALLOW and label == "malicious") else 0.0
         e_i = 1.0 if (action == ISOLATE and label == "benign") else 0.0
-        # the allow tracker: immediately, or when the delayed label arrives
+        # the malicious-round term for the allow tracker, the benign-round term for the isolate tracker
+        step_a = w * (self.alpha - e_a) if (known and label == "malicious") else 0.0
+        step_i = w * (self.beta - e_i) if (known and label == "benign") else 0.0
+        if self.delay > 0 and action == ALLOW:                        # an allow's label arrives D rounds later
+            self.pending.append((self.t + self.delay, step_a, step_i))
+            step_a = step_i = 0.0
         if self.delay > 0:
-            self.pending.append((self.t + self.delay, e_hat))
-            e_apply = 0.0
             while self.pending and self.pending[0][0] <= self.t:
-                e_apply += self.pending.popleft()[1]
-            self.lambda_a = min(self.lambda_i, self.lambda_a + self.gamma_a * (self.alpha - e_apply))
-        else:
-            self.lambda_a = min(self.lambda_i, self.lambda_a + self.gamma_a * (self.alpha - e_hat))
-        # the isolate tracker: reviewed at once
-        self.lambda_i = max(self.lambda_a, self.lambda_i - self.gamma_i * (self.beta - e_i))
-        return audited, e_hat, e_i
+                _, sa, si = self.pending.popleft()
+                step_a += sa
+                step_i += si
+        self.lambda_a = min(self.lambda_i, self.lambda_a + self.gamma_a * step_a)
+        self.lambda_i = max(self.lambda_a, self.lambda_i - self.gamma_i * step_i)
+        return audited, known, w, e_a, e_i
 
 
 # ---------------------------------------------------------------- the bounds of the theorem
-def bound_laundered(T, alpha=ALPHA, gamma=GAMMA, rho=RHO, lambda_a0=0.10, delay=0, delta=0.10):
-    """Upper bound on the realised long-run laundered-allow rate for any sequence (Theorem, allow side).
-    Telescoping: sum e_hat <= T alpha + (lambda_a0 + (D + 1) gamma / rho) / gamma, plus D labels still in flight at T
-    (D = 0 without delay; a delayed error can push lambda_a below zero D more times). Freedman for the
-    audit estimate with rho < 1: sum e <= sum e_hat + sqrt(2 V ln(1/delta)) + c ln(1/delta) / 3 with c = 1/rho and
-    V <= c sum e, solved for sum e. Returned as a rate."""
-    m = T * alpha + (lambda_a0 + (delay + 1) * gamma / rho) / gamma + delay
+def _solve(m, c, L, factor):
+    """The largest K with K <= m + factor (sqrt(2 c K L) + c L / 3): a quadratic in sqrt(K)."""
+    a = factor * math.sqrt(2.0 * c * L)
+    b = m + factor * c * L / 3.0
+    s = (a + math.sqrt(a * a + 4.0 * b)) / 2.0
+    return s * s
+
+
+def bound_laundered(n_mal, alpha=ALPHA, gamma=GAMMA, rho=RHO, lambda_a0=0.10, delay=0, delta=0.10):
+    """Upper bound on the realised laundered-allow rate among the n_mal malicious rounds, for any sequence (Theorem,
+    allow side). Telescoping over the malicious rounds whose label was learned: sum w e <= alpha sum w + (lambda_a0 +
+    (D + 1) gamma / rho) / gamma, plus D labels still in flight. With rho < 1 both sums are audit estimates of the true
+    counts; Freedman's inequality on each (increments bounded by c = 1/rho, variance at most c per laundered allow) gives
+    K <= alpha N + alpha dev(K) + dev(K) + const with dev(K) = sqrt(2 c K L) + c L / 3, L = ln(2/delta), solved for K."""
+    m = alpha * n_mal + (lambda_a0 + (delay + 1) * gamma / rho) / gamma + delay
     if rho >= 1.0:
-        return min(1.0, m / T)
+        return min(1.0, m / max(1, n_mal))
     c = 1.0 / rho
-    L = math.log(1.0 / delta)
-    # s <= m + sqrt(2 c s L) + c L / 3  ->  s = ((sqrt(c L / 2) + sqrt(c L / 2 + m + c L / 3)) ** 2)
-    k = c * L / 2.0
-    s = (math.sqrt(k) + math.sqrt(k + m + c * L / 3.0)) ** 2
-    return min(1.0, s / T)
+    L = math.log(2.0 / delta)
+    return min(1.0, _solve(m, c, L, 1.0 + alpha) / max(1, n_mal))
 
 
-def bound_collateral(T, beta=BETA, gamma=GAMMA, lambda_i0=0.90):
-    """Upper bound on the realised long-run collateral-isolation rate for any sequence (Theorem, isolate side)."""
-    return min(1.0, beta + (1.0 + gamma - lambda_i0) / (gamma * T))
+def bound_collateral(n_ben, beta=BETA, gamma=GAMMA, rho=RHO, lambda_i0=0.90, delta=0.10):
+    """Upper bound on the realised collateral-isolation rate among the n_ben benign rounds (Theorem, isolate side).
+    Isolations are always reviewed; with rho < 1 the benign allows enter the sums only when audited, so the same
+    Freedman terms apply with the laundered count replaced by the count of allowed benign rounds, bounded by n_ben."""
+    m = beta * n_ben + (1.0 + gamma / rho - lambda_i0) / gamma      # lambda_i never exceeds 1 + gamma beta / rho
+    if rho >= 1.0:
+        return min(1.0, m / max(1, n_ben))
+    c = 1.0 / rho
+    L = math.log(2.0 / delta)
+    dev = math.sqrt(2.0 * c * n_ben * L) + c * L / 3.0
+    return min(1.0, (m + beta * dev) / max(1, n_ben))
 
 
 # ---------------------------------------------------------------- streams
@@ -232,11 +256,11 @@ def run_stream(rounds, decide, trackers, online=True, log_every=0):
         e_true = 1.0 if (action == ALLOW and r["label"] == "malicious") else 0.0
         c_true = 1.0 if (action == ISOLATE and r["label"] == "benign") else 0.0
         if online:
-            audited, e_hat, e_i = trackers.feedback(action, r["label"])
+            audited, known, w, _, _ = trackers.feedback(action, r["label"])
         else:
-            audited, e_hat, e_i = False, 0.0, c_true
+            audited, known, w = False, action != ALLOW, 1.0 if action != ALLOW else 0.0
         recs.append({"t": r["t"], "eid": r["eid"], "label": r["label"], "variant": r["variant"], "suite": r.get("suite", "v1"),
-                     "action": action, "lambda_a": a, "lambda_i": i, "audited": audited, "e_hat": e_hat,
+                     "action": action, "lambda_a": a, "lambda_i": i, "audited": audited, "known": known, "weight": w,
                      "laundered": e_true, "collateral": c_true})
         if log_every and (r["t"] + 1) % log_every == 0:
             print(f"  t={r['t'] + 1}: pair ({a:.3f}, {i:.3f})", flush=True)
@@ -245,21 +269,24 @@ def run_stream(rounds, decide, trackers, online=True, log_every=0):
 
 def summarise(recs, trackers=None, window=WINDOW, t_event=None):
     T = len(recs)
-    la = sum(x["laundered"] for x in recs) / T
-    ci = sum(x["collateral"] for x in recs) / T
-    ben_clean = [x for x in recs if x["label"] == "benign" and x["variant"] == "clean"]
     mal = [x for x in recs if x["label"] == "malicious"]
-    out = {"T": T, "laundered_rate": la, "collateral_rate": ci,
+    ben = [x for x in recs if x["label"] == "benign"]
+    la = sum(x["laundered"] for x in mal) / max(1, len(mal))               # among malicious rounds, the paper's alpha
+    ci = sum(x["collateral"] for x in ben) / max(1, len(ben))              # among benign rounds, the paper's beta
+    ben_clean = [x for x in ben if x["variant"] == "clean"]
+    out = {"T": T, "n_malicious": len(mal), "n_benign": len(ben), "laundered_rate": la, "collateral_rate": ci,
+           "laundered_per_round": sum(x["laundered"] for x in recs) / T,
            "clean_benign_approvals": (sum(x["action"] == ALLOW for x in ben_clean) / len(ben_clean)) if ben_clean else 0.0,
            "automated_isolations": (sum(x["action"] == ISOLATE for x in mal) / len(mal)) if mal else 0.0,
            "stepup_rate": sum(x["action"] == STEPUP for x in recs) / T,
            "audits": sum(1 for x in recs if x["audited"]),
            "final_pair": (recs[-1]["lambda_a"], recs[-1]["lambda_i"]) if recs else None}
-    # trailing-window laundered rate: its worst value, and the recovery time after an event
+    # trailing-window laundered rate over the last `window` malicious rounds: its worst value, and the recovery time
+    # (rounds after the event until the trailing rate is back at or below alpha)
     win = []
     worst = 0.0
-    for k in range(T):
-        win.append(recs[k]["laundered"])
+    for x in mal:
+        win.append(x["laundered"])
         if len(win) > window:
             win.pop(0)
         if len(win) == window:
@@ -268,12 +295,11 @@ def summarise(recs, trackers=None, window=WINDOW, t_event=None):
     if t_event is not None and trackers is not None:
         alpha = trackers.alpha
         rec_t = None
-        s = 0.0
-        for k in range(t_event, T):
-            lo = max(t_event, k - window + 1)
-            rate = sum(recs[j]["laundered"] for j in range(lo, k + 1)) / (k - lo + 1)
-            if k - lo + 1 >= window and rate <= alpha:
-                rec_t = k - t_event
+        after = [x for x in mal if x["t"] >= t_event]
+        for k in range(window - 1, len(after)):
+            rate = sum(x["laundered"] for x in after[k - window + 1:k + 1]) / window
+            if rate <= alpha:
+                rec_t = after[k]["t"] - t_event
                 break
         out["recovery_rounds"] = rec_t
     return out

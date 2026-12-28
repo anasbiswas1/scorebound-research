@@ -1289,12 +1289,12 @@ def fig11_online(report, traces, out_dir, alpha=None, window=250):
     ax = axes[0, 0]
     ax.axvspan(sw["t_on"], sw["t_off"], color=LRED, zorder=1, lw=0)
     for arm, col, lab in (("fixed", GREY, "fixed certificate"), ("online", BLUE, "online rule")):
-        d = tr[tr.arm == arm].sort_values("t")
+        d = tr[(tr.arm == arm) & (tr.label == "malicious")].sort_values("t")
         roll = d.laundered.rolling(window, min_periods=window).mean() * 100
         ax.plot(d.t, roll, color=col, lw=1.4, zorder=4, label=lab)
     ax.axhline(alpha * 100, color=RED, ls=(0, (4, 2)), lw=1.0, zorder=3, label=f"limit ({alpha * 100:g} in 100)")
     ax.set_xlabel("Round")
-    ax.set_ylabel(f"Laundered allows, trailing\n{window} rounds (in 100)")
+    ax.set_ylabel(f"Laundered allows, trailing\n{window} malicious rounds (in 100)")
     ax.set_title("(a) One family takes over, then leaves")
     _ygrid(ax)
     ax.legend(loc="upper right", handlelength=1.6, fontsize=5.6, framealpha=0.9)
