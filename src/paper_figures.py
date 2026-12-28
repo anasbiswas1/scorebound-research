@@ -1303,8 +1303,8 @@ def fig11_online(report, traces, out_dir, alpha=None, window=250):
     ax = axes[0, 1]
     ax.axvspan(sw["t_on"], sw["t_off"], color=LRED, zorder=1, lw=0)
     d = tr[tr.arm == "online"].sort_values("t")
-    ax.plot(d.t, d.lambda_a, color=BLUE, lw=1.4, zorder=4, label="allow cutoff λ_a")
-    ax.plot(d.t, d.lambda_i, color=DGREEN, lw=1.4, zorder=4, label="isolate cutoff λ_i")
+    ax.plot(d.t, d.lambda_a, color=BLUE, lw=1.4, zorder=4, label="allow cutoff λₐ")
+    ax.plot(d.t, d.lambda_i, color=DGREEN, lw=1.4, zorder=4, label="isolate cutoff λᵢ")
     ax.axhline(sw["fixed_pair"][0], color=GREY, ls=(0, (2, 2)), lw=0.9, zorder=3)
     ax.axhline(sw["fixed_pair"][1], color=GREY, ls=(0, (2, 2)), lw=0.9, zorder=3, label="fixed certificate")
     ax.set_xlabel("Round")
@@ -1397,3 +1397,108 @@ def fig12_prevalence(report, out_dir):
                 h.append(a); l.append(b)
     fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.0), handlelength=1.8, columnspacing=1.0, handletextpad=0.5)
     return _save_plot(fig, out_dir / "fig12_prevalence.png")
+
+
+# ---------------------------------------------------------------- Fig. 13: ScoreBound in the 6G zero-trust control loops
+def fig13_6g_loops(out_dir, checker_ms=None, model_s=None, audit_share=None):
+    """Where the engine sits in an O-RAN based 6G network, by time scale: the floor rules in the near-real-time loop, the
+    assessor panel (on the full or the evidence-only view), the checker and the certified cutoffs in the non-real-time loop (an rApp), and the
+    person, the audits and the online update at the service management and orchestration layer; the NIST SP 800-207 role
+    of each band in the margin. Costs are the measured ones (Table 3) when given."""
+    checker_ms = 0.3 if checker_ms is None else checker_ms
+    model_s = 0.2 if model_s is None else model_s
+    audit_share = config.ONLINE_RHO if audit_share is None else audit_share
+    H1, H2, H3, GAP = 15.0, 24.0, 16.0, 2.2
+    total = 0.5 + H1 + GAP + H2 + GAP + H3 + 0.5 + 3.4 + 0.5
+    fig, ax, ymax = _canvas(WIDTH * total / 100.0)
+    T1 = ymax - 0.5
+    B1 = T1 - H1
+    T2 = B1 - GAP
+    B2 = T2 - H2
+    T3 = B2 - GAP
+    B3 = T3 - H3
+    XL, XR = 12.5, 69.5
+    TFS = 5.8
+
+    def margin(y0, y1, role, scale, color):
+        _rbox(ax, (0.5, y0), XL - 1.5, y1 - y0, "#f7f7f7", ec=LGREY, lw=0.6, r=0.6, z=0)
+        _txt(ax, 0.5 + (XL - 1.5) / 2, (y0 + y1) / 2 + 1.6, role, fs=5.0, color=color, weight="bold")
+        _txt(ax, 0.5 + (XL - 1.5) / 2, (y0 + y1) / 2 - 1.6, scale, fs=5.0, color=MUTED, style="italic")
+
+    # ---- band 1: near-real-time loop, the deterministic part
+    _panel(ax, XL, XR, B1, T1, "1", "Near-real-time loop: the floor and the enforcement points", LGREEN, GREEN, fs=TFS)
+    margin(B1, T1, "Enforcement point\n(NIST SP 800-207)", "10 ms to 1 s\n(near-RT RIC)", DGREEN)
+    y = (B1 + T1) / 2 - 1.2
+    _table(ax, XL + 4.2, y, w=3.0, h=2.8, color=GREEN)
+    _seal(ax, XL + 5.4, y - 1.2, r=0.6, color=GREEN, z=9)
+    _txt(ax, XL + 6.6, y + 1.3, "typed telemetry", fs=5.0, color=DGREEN, weight="bold", ha="left", va="top")
+    _txt(ax, XL + 6.6, y - 0.2, "flows, alerts, host\nevents, lifecycle", fs=5.0, ha="left", va="top")
+    _arr(ax, (XL + 16.4, y), (XL + 18.6, y), color=GREEN, lw=0.9)
+    _pill(ax, XL + 24.6, y, f"floor rules ρ(e)\n{checker_ms:.1f} ms per entity", w=12.0, h=4.4, fc=WHITE, ec=GREEN, fs=5.0, color=DGREEN, weight="bold")
+    _arr(ax, (XL + 30.6, y), (XL + 32.8, y), color=GREEN, lw=0.9)
+    _pill(ax, XL + 39.0, y, "isolate on a fired rule,\nnever allow", w=12.4, h=4.4, fc=LGREEN, ec=GREEN, fs=5.0, color=DGREEN)
+    _arr(ax, (XL + 45.2, y), (XL + 47.2, y), color=GREEN, lw=0.9)
+    _server(ax, XL + 48.6, y + 0.2, w=2.4, h=2.6, color=GREEN)
+    _txt(ax, XL + 50.4, y + 1.9, "RIC, core\nand O-Cloud\nenforce", fs=5.0, ha="left", va="top")
+    _txt(ax, (XL + XR) / 2, B1 + 1.6, "holds against any attacker: the attacker never writes a typed field (Lemma 1, Proposition 3)",
+         fs=5.0, color=DGREEN, style="italic")
+
+    # ---- band 2: non-real-time loop, the engine
+    _panel(ax, XL, XR, B2, T2, "2", "Non-real-time loop: the ScoreBound engine as an rApp", LBLUE, BLUE, fs=TFS)
+    margin(B2, T2, "Policy engine and\nadministrator", "seconds\n(non-RT RIC)", DBLUE)
+    ytop = T2 - 6.0
+    ym = ytop - 5.6
+    for k, (lab, icon) in enumerate((("RAN", "tower"), ("Core", "server"), ("Security", "server"))):
+        yy = ytop - 5.6 * k
+        if icon == "tower":
+            _tower(ax, XL + 2.6, yy + 0.2, s=0.75, color=CYAN, z=6)
+        else:
+            _server(ax, XL + 2.6, yy, w=2.0, h=2.3, color=CYAN, z=6)
+        _txt(ax, XL + 4.3, yy + 0.9, f"{lab}\nview", fs=5.0, color=DCYAN, weight="bold", ha="left", va="top")
+        _arr(ax, (XL + 8.8, yy), (XL + 11.0, yy), color=CYAN, lw=0.8)
+    _rbox(ax, (XL + 11.0, ym - 6.4), 10.0, 12.8, WHITE, ec=BLUE, lw=0.8, r=0.5, z=3)
+    for k, lab in enumerate(("7B", "7B", "8B")):
+        _chip(ax, XL + 13.2, ym + 3.4 - 3.4 * k, s=2.2, color=DBLUE, label=lab, fs=5.0)
+    _txt(ax, XL + 15.0, ym + 4.6, "assessor\npanel", fs=5.0, color=DBLUE, weight="bold", ha="left", va="top")
+    _txt(ax, XL + 15.0, ym - 0.2, f"{model_s:.1f} s per\ncall; full or\nevidence-\nonly view", fs=5.0, ha="left", va="top")
+    _arr(ax, (XL + 21.0, ym), (XL + 22.8, ym), color=BLUE, lw=0.9)
+    _rbox(ax, (XL + 22.8, ym - 6.4), 11.2, 12.8, WHITE, ec=GREEN, lw=0.8, r=0.5, z=3)
+    _glass(ax, XL + 25.0, ym + 3.8, r=0.8, color=GREEN)
+    _txt(ax, XL + 26.6, ym + 4.8, "checker", fs=5.0, color=DGREEN, weight="bold", ha="left", va="top")
+    _txt(ax, XL + 23.4, ym + 1.6, "every claim against\na typed field;\nunknown votes count\nas the floor and 1", fs=5.0, ha="left", va="top")
+    _txt(ax, XL + 23.4, ym - 4.6, f"{checker_ms:.1f} ms", fs=5.0, color=DGREEN, ha="left", va="top")
+    _arr(ax, (XL + 34.0, ym), (XL + 36.0, ym), color=BLUE, lw=0.9)
+    _rbox(ax, (XL + 36.0, ym - 6.4), 10.6, 12.8, WHITE, ec=BLUE, lw=0.8, r=0.5, z=3)
+    _txt(ax, XL + 36.7, ym + 5.6, "certified cutoffs", fs=5.0, color=DBLUE, weight="bold", ha="left", va="top")
+    _rangebar(ax, XL + 37.0, ym + 1.6, 8.6, 0.0, 1.0, 0.10, 0.90, h=1.1)
+    _txt(ax, XL + 37.0, ym - 0.2, "λₐ", fs=5.0, color=DBLUE, ha="left", va="top")
+    _txt(ax, XL + 45.6, ym - 0.2, "λᵢ", fs=5.0, color=DRED, ha="right", va="top")
+    _pill(ax, XL + 38.9, ym - 4.0, "allow", w=4.4, h=2.0, fc=LGREEN, ec=GREEN, fs=5.0, color=DGREEN, weight="bold")
+    _pill(ax, XL + 43.8, ym - 4.0, "isolate", w=4.6, h=2.0, fc=LRED, ec=RED, fs=5.0, color=DRED, weight="bold")
+    _arr(ax, (XL + 46.6, ym), (XL + 48.4, ym), color=BLUE, lw=0.9)
+    _rbox(ax, (XL + 48.4, ym - 6.4), 8.2, 12.8, WHITE, ec=AMBER, lw=0.8, r=0.5, z=3)
+    _txt(ax, XL + 49.1, ym + 5.6, "step-up", fs=5.0, color=DAMBER, weight="bold", ha="left", va="top")
+    _txt(ax, XL + 49.1, ym + 3.6, "to a person,\nwith the\nchecked\nattestation\nand the fired\nrules", fs=5.0, ha="left", va="top")
+    _txt(ax, (XL + XR) / 2, B2 + 1.6, "attestations are forwarded between domains and re-checked, never inherited (Section 4.6)",
+         fs=5.0, color=DBLUE, style="italic")
+
+    # ---- band 3: the people
+    _panel(ax, XL, XR, B3, T3, "3", "Orchestration loop: people, audits and the online update", LAMBER, AMBER, fs=TFS)
+    margin(B3, T3, "Continuous\ndiagnostics", "minutes to hours\n(SMO, operators)", DAMBER)
+    y = (B3 + T3) / 2 - 1.0
+    _person(ax, XL + 3.6, y - 1.0, s=0.75, color=AMBER, z=6)
+    _txt(ax, XL + 6.0, y + 1.6, "analyst resolves\nevery step-up", fs=5.0, ha="left", va="top")
+    _txt(ax, XL + 16.0, y + 1.6, f"audits {int(round(audit_share * 100))} in 100\nallows", fs=5.0, ha="left", va="top")
+    _arr(ax, (XL + 23.4, y), (XL + 25.4, y), color=AMBER, lw=0.9)
+    _pill(ax, XL + 32.6, y, "labels move the cutoffs\n(Algorithm 5, Prop. 8)", w=14.4, h=4.4, fc=WHITE, ec=AMBER, fs=5.0, color=DAMBER, weight="bold")
+    _arr(ax, (XL + 39.8, y), (XL + 41.8, y), color=AMBER, lw=0.9)
+    _page(ax, XL + 43.2, y + 0.2, w=2.4, h=3.0, ec=SLATE, lines=4)
+    _txt(ax, XL + 45.0, y + 1.9, "record store: every\ncall replayed, every\ndecision auditable", fs=5.0, ha="left", va="top")
+    _txt(ax, (XL + XR) / 2, B3 + 1.6, "the long-run promise holds for any sequence of entities, labels and records (Proposition 8)",
+         fs=5.0, color=DAMBER, style="italic")
+    _arr(ax, (XR - 2.0, B2), (XR - 2.0, T3), color=AMBER, lw=0.9, ms=6)
+    _arr(ax, (XL + 2.0, T3), (XL + 2.0, B2), color=AMBER, lw=0.9, ms=6)
+    _arr(ax, (XL + 2.0, T2), (XL + 2.0, B1), color=GREEN, lw=0.9, ms=6)
+    _key(ax, [(0.8, "box", LGREEN, "deterministic: holds against any attacker"), (27.5, "box", LBLUE, "statistical: certified on a draw"),
+              (49.5, "box", LAMBER, "online: holds for any sequence")], y=2.4, fs=5.0, h=3.0)
+    return _finish_canvas(fig, ax, out_dir / "fig13_6g_loops.png")

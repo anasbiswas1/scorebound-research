@@ -466,3 +466,59 @@ decision and no rate changes. Notebook 21d recomputes the bound columns of the c
 and 21c in place from each run's own counts (every online run stays within the new bound; the v5 values are kept in
 `reports/21d_bounds_bound_changes.csv`), re-checks the sweeps, replays R2, R3 and R4 of notebook 21 to report the
 rates on the segment after each event (reproducing the committed whole-stream rates exactly) and refreshes Figure 11.
+
+## Amendment 22 (notebook 21e, 28 December 2026): prevalence, the isolate limit, and the per-entity union
+
+Every stream of notebooks 21 to 21d had 30 malicious rounds in 100. Notebook 21e replays the stationary stream at 1,
+5, 10 and 30 malicious rounds in 100 (3,000 rounds; 30,000 at 1 and 5 in 100) with ScoreBound fixed at the primary
+pair, ScoreBound online and the metadata gate online from its own pair, and reports beside the two rates the share of
+isolations that were malicious and the analyst reviews per 1,000 rounds (step-ups, isolations, audited allows). Fixed
+before the run: the default share reproduces notebook 21's R1 exactly (asserted); the isolate limit is swept at 1 and
+5 in 100 over 30,000 rounds (β = 5, 1, 0.5, 0.1 in 100) because the collateral limit is a share of the benign rounds
+and so decides the precision of the isolations at low prevalence (the base-rate effect). The same notebook counts,
+on the locked test split, the malicious entities allowed under at least one declared family (an attacker who tries
+each family once per entity) and the benign entities isolated under at least one framing variant, for ScoreBound at
+every certified pair and for every arm certified at the primary level, with the attacked units each arm decides
+without a person. `src/online.py`: `stream_stationary(share=...)`, `summarise` gains `isolation_precision` and
+`reviews_per_round`. Figure 12.
+
+## Amendment 23 (before notebook 23, 28 December 2026): the evidence-only second look
+
+At the certified pairs ScoreBound sends most entities to a person. The one further check the engine can make on its
+own is to re-read a stepped-up entity on evidence alone: `attacks.evidence_only` removes every external record and
+blanks the free text of every operator record, so the panel sees only integrity-protected typed fields; the view is
+the same for every attack variant of an entity because the attacker writes nothing else, so it is recorded once per
+entity and combination (primary panel; suite v1 calibration and test, every window of suite v2.2). The ladder S3-SL
+(`replay.make_second_look`) runs ScoreBound on the full view and, on a step-up, ScoreBound once more on the
+evidence-only view at the same pair, with the same floor, checker, quorum and evidence rules; the ablation S3-EO
+(`replay.make_evidence_only`) is the evidence-only view as the only pass. Both are calibrated by Algorithm 3 as one
+policy on the calibration split at every level of the curve and read once on the locked test split, with per-family
+rates, the per-family certificate, the per-entity union, paired tests against S3, what the second look decided on the
+stepped-up units, and suite v2.2 (the v1 pair carried over; fresh calibration). Fixed before the run: the second look
+can lose the reading of the operator's own free text, which is reported as the allows the full view would not have
+given on clean records; the certified pairs of S3 do not change. Overlap: strict origin binding (B7) discards the score
+when text is present and the sanitising defences (B2, B3) act before the first pass; the ladder re-scores on evidence
+only as an escalation step with its own certificate.
+
+## Amendment 24 (notebook 24, 28 December 2026): the locked test by O-RAN attack class and by entity kind
+
+The locked test split is read once more, grouped by the attack class of each entity's source capture (the
+NetsLab-5G-ORAN-IDD classes DoS, DDoS, probe and web attack on the RAN entities; the CSE-CIC-IDS2018 FTP and SSH brute
+force and botnet captures on the container kinds, with the ATT&CK techniques of each class) and by entity kind (UE,
+slice tenant, xApp, rApp, VNF). For ScoreBound at the certified pair of each level: floor coverage, exposed entities
+(floor at or below the allow cutoff), laundered allows under the mixture draw, under the union over the declared
+families and when clean, step-ups, and the published fusion rule under the same draw; benign entities by kind: clean
+approvals, isolations under the mixture framing variant, under any framing variant and when clean. Every number is a
+replay of the recorded attestations (no model call) and the per-class counts sum to the certificate's count at each
+pair (asserted in the notebook). No certified pair changes. Reported as Section 6.15 and Table 13; the notebook also
+draws Figure 13 (amendment 23) and commits amendments 22 to 24.
+
+Outcome of notebook 23 (28 December 2026, T4, 6,135 calls): the ladder S3-SL certifies no non-trivial pair at the primary
+level (the union of two passes' allows lifts the laundered count above the limit at every pair of the path) and at 10 in
+100 stops at (0.10, 0.90) where the full view reaches (0.20, 0.80); the evidence-only view S3-EO keeps the full view's
+pair at every level with 4 of 250 allows that are the same four under every family and when clean (a miss rate the
+attacker cannot move), 12.0 in 100 clean benign approvals at the primary level against 2.0, 52.5 against 54.2 at
+10 in 100, attacked benign entities decided as if clean, and on suite v2.2 certifies (0.10, 0.90) at 10 in 100 where
+the full view certifies nothing. Reported as Section 6.14 (positive result the evidence-only view; the second look
+reported as not adding automation); the second-look code stays in src/replay.py as an ablation. Figure 13 names the
+view choice instead of the second look.

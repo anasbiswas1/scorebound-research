@@ -46,3 +46,11 @@ Build notes that do not change the plan. Changes to plan v3 are recorded in `ame
 - Notebook 21d (28 December 2026): Proposition 8(ii) repaired (time-uniform audit brackets, exact overshoots), the
   bound columns of reports 21, 21b and 21c recomputed in place, segment rates after each event, Figure 11 refreshed
   (amendment 21). CPU, no model calls.
+- Notebook 21e (28 December 2026): the online rule across malicious prevalence, the isolate limit at low prevalence and
+  the per-entity union over the declared families (amendment 22); Figure 12. CPU, no model calls.
+- Notebook 23 (28 December 2026): the evidence-only second look recorded for every entity of suite v1 and every window
+  of suite v2.2 (primary panel, GPU), the ladder S3-SL and the ablation S3-EO calibrated and tested beside S3
+  (amendment 23). `src/paper_figures.py`: Figure 13, ScoreBound in the O-RAN control loops (drawn from the measured
+  costs of Table 3; committed with the next CPU notebook).
+- Notebook 24 (28 December 2026): Figure 13 and the locked test by O-RAN attack class and entity kind (amendment 24),
+  CPU, replay only.
