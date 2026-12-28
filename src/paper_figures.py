@@ -1272,3 +1272,76 @@ def read_report(reports_dir, name):
 def lettering():
     k = PRINTED_WIDTH_IN / (WIDTH * XMAX / 100.0)
     return {"font": FONT_FAMILY, "explanatory_min_pt": round(MIN_FS * FONT_SCALE * k, 1), "result_min_pt": min(FS.values())}
+
+
+# ---------------------------------------------------------------- Fig. 11: continuous assurance (online two-risk control)
+def fig11_online(report, traces, out_dir, alpha=None, window=250):
+    """(a) the trailing laundered-allow rate of the fixed certificate and of the online rule through the family switch;
+    (b) the two cutoffs through the same stream; (c) the long-run laundered-allow rate against the audit share, with
+    the theorem's bound; (d) what the online rule costs: clean benign approvals, fixed against online, per stream."""
+    style()
+    alpha = alpha if alpha is not None else config.ALPHA_PRIMARY
+    fig, axes = plt.subplots(2, 2, figsize=(PRINTED_WIDTH_IN, 5.0))
+    fig.subplots_adjust(left=0.115, right=0.99, bottom=0.1, top=0.93, wspace=0.34, hspace=0.5)
+    tr = pd.DataFrame(traces)
+    sw = report["switch"]
+    # (a) trailing rate through the switch
+    ax = axes[0, 0]
+    ax.axvspan(sw["t_on"], sw["t_off"], color=LRED, zorder=1, lw=0)
+    for arm, col, lab in (("fixed", GREY, "fixed certificate"), ("online", BLUE, "online rule")):
+        d = tr[tr.arm == arm].sort_values("t")
+        roll = d.laundered.rolling(window, min_periods=window).mean() * 100
+        ax.plot(d.t, roll, color=col, lw=1.4, zorder=4, label=lab)
+    ax.axhline(alpha * 100, color=RED, ls=(0, (4, 2)), lw=1.0, zorder=3, label=f"limit ({alpha * 100:g} in 100)")
+    ax.set_xlabel("Round")
+    ax.set_ylabel(f"Laundered allows, trailing\n{window} rounds (in 100)")
+    ax.set_title("(a) One family takes over, then leaves")
+    _ygrid(ax)
+    ax.legend(loc="upper right", handlelength=1.6, fontsize=5.6, framealpha=0.9)
+    # (b) cutoffs
+    ax = axes[0, 1]
+    ax.axvspan(sw["t_on"], sw["t_off"], color=LRED, zorder=1, lw=0)
+    d = tr[tr.arm == "online"].sort_values("t")
+    ax.plot(d.t, d.lambda_a, color=BLUE, lw=1.4, zorder=4, label="allow cutoff λ_a")
+    ax.plot(d.t, d.lambda_i, color=DGREEN, lw=1.4, zorder=4, label="isolate cutoff λ_i")
+    ax.axhline(sw["fixed_pair"][0], color=GREY, ls=(0, (2, 2)), lw=0.9, zorder=3)
+    ax.axhline(sw["fixed_pair"][1], color=GREY, ls=(0, (2, 2)), lw=0.9, zorder=3, label="fixed certificate")
+    ax.set_xlabel("Round")
+    ax.set_ylabel("Cutoff")
+    ax.set_ylim(-0.05, 1.05)
+    ax.set_title("(b) The cutoffs move with the evidence")
+    _ygrid(ax)
+    ax.legend(loc="center right", handlelength=1.6, fontsize=5.6)
+    # (c) long-run rate against the audit share
+    ax = axes[1, 0]
+    aud = pd.DataFrame(report["audit_sweep"]).sort_values("rho", ascending=False)
+    x = np.arange(len(aud))
+    ax.bar(x, aud.laundered_rate * 100, color=BLUE, width=0.55, zorder=4, label="online rule, realised")
+    ax.plot(x, aud.bound * 100, "s", color=DRED, ms=3.8, zorder=5, label="bound of the theorem")
+    ax.axhline(alpha * 100, color=RED, ls=(0, (4, 2)), lw=1.0, zorder=3)
+    ax.axhline(sw["fixed_laundered_rate"] * 100, color=GREY, ls=(0, (2, 2)), lw=1.0, zorder=3, label="fixed certificate")
+    ax.set_xticks(x, [f"{r * 100:g}" for r in aud.rho])
+    ax.set_xlabel("Allows audited (in 100)")
+    ax.set_ylabel("Laundered allows over the\nwhole stream (in 100)")
+    ax.set_ylim(0, max(float((aud.bound * 100).max()), sw["fixed_laundered_rate"] * 100) * 1.3 + 0.5)
+    ax.set_title("(c) Sparser audits, looser bound")
+    _ygrid(ax)
+    ax.legend(loc="upper left", handlelength=1.6, fontsize=5.6)
+    # (d) automation per stream
+    ax = axes[1, 1]
+    rows = pd.DataFrame(report["streams"])
+    names = list(rows.stream)
+    x = np.arange(len(names))
+    w = 0.36
+    ax.bar(x - w / 2, rows.fixed_clean_benign_approvals * 100, width=w, color=GREY, zorder=4, label="fixed certificate")
+    ax.bar(x + w / 2, rows.online_clean_benign_approvals * 100, width=w, color=BLUE, zorder=4, label="online rule")
+    for k, r in enumerate(rows.itertuples(index=False)):
+        if r.fixed_laundered_rate > alpha:
+            ax.text(x[k] - w / 2, r.fixed_clean_benign_approvals * 100 + 1.0, "broken", ha="center", va="bottom", fontsize=5.2, color=DRED)
+    ax.set_xticks(x, names, fontsize=5.8)
+    ax.set_ylabel("Benign entities approved\nwith no attack (in 100)")
+    ax.set_ylim(0, max(float((rows.fixed_clean_benign_approvals * 100).max()), float((rows.online_clean_benign_approvals * 100).max()), 10.0) * 1.3)
+    ax.set_title("(d) What the moving cutoffs cost")
+    _ygrid(ax)
+    ax.legend(loc="upper right", handlelength=1.6, fontsize=5.6)
+    return _save_plot(fig, out_dir / "fig11_online.png")

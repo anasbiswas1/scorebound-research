@@ -279,3 +279,9 @@ NS_ADAPTIVE = 505
 NS_ABLATION = 606
 
 FIGURE_DPI = 600
+
+# ---------------------------------------------------------------- online two-risk control (notebook 21; src/online.py)
+ONLINE_T = 3000                          # rounds per stream
+ONLINE_SEEDS = (0, 1, 2, 3, 4)
+ONLINE_GAMMA = 0.02                      # primary step size; sensitivity over (0.005, 0.02, 0.05)
+ONLINE_RHO = 0.2                         # primary audit share of allows; sensitivity over (1.0, 0.5, 0.2, 0.1)
