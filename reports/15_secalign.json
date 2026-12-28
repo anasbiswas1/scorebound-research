@@ -1,13 +1,20 @@
 {
   "stub": false,
   "gpu": {
-    "gpu": "NVIDIA A100-SXM4-40GB",
-    "capability": "8.0",
-    "memory_gib": 39.49
+    "gpu": "NVIDIA L4",
+    "capability": "8.9",
+    "memory_gib": 22.03
   },
   "units": 3800,
   "secalign": {
-    "status": "skipped: no HF_TOKEN secret on this account (the adapter is gated); add the secret and rerun this stage"
+    "status": "recorded",
+    "adapter_rank": 64,
+    "model": "meta-secalign-8b",
+    "prompt": "secalign",
+    "requested": 3800,
+    "recorded_now": 3706,
+    "already_stored": 94,
+    "seconds": 3273.5
   },
   "runtime_version": 3,
   "checker_version": 5
