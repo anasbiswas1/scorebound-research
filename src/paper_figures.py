@@ -765,9 +765,10 @@ def fig7_equal_risk(headline, out_dir, alpha=None):
     df = _arm_rows(headline)
     n = len(df)
     y = np.arange(n)[::-1]
-    fig, axes = plt.subplots(1, 3, figsize=(PRINTED_WIDTH_IN, 0.36 * n + 1.5), sharey=True,
+    height = 0.36 * n + 1.5
+    fig, axes = plt.subplots(1, 3, figsize=(PRINTED_WIDTH_IN, height), sharey=True,
                              gridspec_kw={"width_ratios": [1.0, 1.0, 1.55]})
-    fig.subplots_adjust(left=0.27, right=0.99, bottom=0.26, top=0.88, wspace=0.12)
+    fig.subplots_adjust(left=0.27, right=0.99, bottom=1.25 / height, top=1.0 - 0.55 / height, wspace=0.12)
     band = y[df.arm.tolist().index("S3_full")]
     for ax in axes:
         ax.axhspan(band - 0.5, band + 0.5, color=BAND, zorder=0, lw=0)
