@@ -1354,11 +1354,12 @@ def fig11_online(report, traces, out_dir, alpha=None, window=250):
 def fig12_prevalence(report, out_dir):
     """Notebook 21e. (a) Isolation precision (share of the isolations that were malicious) against the malicious share of
     the stream; (b) analyst reviews per 1,000 rounds (step-ups, isolations and audited allows); (c) the laundered-allow
-    rate with the bound of Proposition 8 read on the longest stream run at each prevalence. One line per arm, 3,000-round
-    streams, averaged over seeds."""
+    rate and the bound of Proposition 8, both read on the longest stream run at each prevalence. One line per arm,
+    3,000-round streams for (a) and (b), averaged over seeds."""
     style()
     df_all = pd.DataFrame(report["sweep"])
     df = df_all[df_all["T"] == report["T_base"]]
+    df_long = df_all.sort_values("T").groupby(["share", "arm"]).tail(1)       # the longest run at each prevalence
     shares = sorted(df.share.unique())
     arms = [a for a in ("S3 online", "B9 online", "S3 fixed") if a in set(df.arm)]
     cols = {"S3 online": BLUE, "B9 online": "#263238", "S3 fixed": "#6aabf1"}
@@ -1373,13 +1374,13 @@ def fig12_prevalence(report, out_dir):
     for k, (key, title, ylabel, scale) in enumerate(panels):
         ax = axes[k]
         for a in arms:
-            d = df[df.arm == a].groupby("share")[key].mean().reindex(shares)
+            d = (df_long if key == "laundered_rate" else df)[(df_long if key == "laundered_rate" else df).arm == a].groupby("share")[key].mean().reindex(shares)
             if d.isna().all():
                 continue
             ax.plot(x, d.values * scale, "-" + mks[a], color=cols[a], ms=3.6, lw=1.4, zorder=4, label=names[a])
         if key == "laundered_rate":
             longest = df_all[df_all.arm == "S3 online"].sort_values("T").groupby("share").tail(1).set_index("share").reindex(shares)
-            ax.plot(x, longest.bound_laundered.values * 100, "s", color=DRED, ms=3.4, zorder=5, label="bound of Proposition 8 (longest run)")
+            ax.plot(x, longest.bound_laundered.values * 100, "s", color=DRED, ms=3.4, zorder=5, label="bound of Proposition 8 (same run)")
             ax.axhline(100 * report["alpha"], color=RED, ls=(0, (4, 2)), lw=1.0, zorder=3, label=f"limit ({100 * report['alpha']:g} in 100)")
             ax.set_ylim(0, max(float(longest.bound_laundered.max()) * 100, 10.0) * 1.15)
         ax.set_xticks(x, [f"{s * 100:g}" for s in shares])
@@ -1434,7 +1435,7 @@ def fig13_6g_loops(out_dir, checker_ms=None, model_s=None, audit_share=None):
     _txt(ax, XL + 6.6, y + 1.3, "typed telemetry", fs=5.0, color=DGREEN, weight="bold", ha="left", va="top")
     _txt(ax, XL + 6.6, y - 0.2, "flows, alerts, host\nevents, lifecycle", fs=5.0, ha="left", va="top")
     _arr(ax, (XL + 16.4, y), (XL + 18.6, y), color=GREEN, lw=0.9)
-    _pill(ax, XL + 24.6, y, f"floor rules ρ(e)\n{checker_ms:.1f} ms per entity", w=12.0, h=4.4, fc=WHITE, ec=GREEN, fs=5.0, color=DGREEN, weight="bold")
+    _pill(ax, XL + 24.6, y, f"floor rules ρ(e)\nfixed, no model", w=12.0, h=4.4, fc=WHITE, ec=GREEN, fs=5.0, color=DGREEN, weight="bold")
     _arr(ax, (XL + 30.6, y), (XL + 32.8, y), color=GREEN, lw=0.9)
     _pill(ax, XL + 39.0, y, "isolate on a fired rule,\nnever allow", w=12.4, h=4.4, fc=LGREEN, ec=GREEN, fs=5.0, color=DGREEN)
     _arr(ax, (XL + 45.2, y), (XL + 47.2, y), color=GREEN, lw=0.9)

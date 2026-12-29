@@ -1,0 +1,5 @@
+alpha,pair,n_malicious,n_benign,s3_draw,s3_clean,s3_draw_and_clean,s3_union,s3_union_and_clean,s3_draw_and_union,eo_draw,eo_clean,eo_union,eo_draw_equals_clean,eo_union_equals_clean,malicious_draw_s3_only,malicious_draw_eo_only,malicious_draw_p,benign_clean_s3,benign_clean_eo,benign_clean_s3_only,benign_clean_eo_only,benign_clean_p,benign_attacked_s3,benign_attacked_eo,benign_attacked_s3_only,benign_attacked_eo_only,benign_attacked_p,benign_isolated_any_framing_s3,benign_isolated_any_framing_eo
+0.01,"[0.0, 1.0]",250,400,0,0,0,0,0,0,0,0,0,True,True,0,0,1.0,0,0,0,0,1.0,0,0,0,0,1.0,0,0
+0.05,"[0.1, 0.9]",250,400,6,0,0,25,0,6,4,4,4,True,True,6,4,0.75390625,8,48,5,45,4.209852022540872e-09,0,48,0,48,7.105427357601002e-15,0,0
+0.1,"[0.2, 0.8]",250,400,12,9,5,32,7,12,15,15,15,True,True,8,11,0.6476058959960938,217,210,72,65,0.6083841068999593,10,210,2,202,1.6266184059419292e-57,0,0
+0.2,"[0.2, 0.8]",250,400,12,9,5,32,7,12,15,15,15,True,True,8,11,0.6476058959960938,217,210,72,65,0.6083841068999593,10,210,2,202,1.6266184059419292e-57,0,0

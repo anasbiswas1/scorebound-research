@@ -555,3 +555,25 @@ same windows under two further mappings named before the stage ran: B, the Argus
 one packet back; udp and icmp never syn-only), and C, direction pairing (a flow is replied when DstPkts > 0 or the
 reverse 5-tuple appears in the file within 60 s). Mapping A is kept as the pre-registered reading and reported first;
 the paper states which reading each number uses. Outputs: `reports/20b_nidd_mapping.json`, `_by_type.csv`.
+
+## Amendment 27 (notebook 26, 29 December 2026): paired counts, the union-loss certificate, simple models on the typed fields
+
+Three additions after the review of manuscript v9, all replays of the recorded attestations on CPU, no model call.
+(1) Exact per-entity counts on the locked test split for ScoreBound at the certified pair of each level: the malicious
+entities allowed under the mixture draw, when clean and under at least one declared family, with every intersection;
+the evidence-only view against the full view on the same units (clean and attacked, both sides) as discordant counts for
+the exact McNemar test; and the floor rules' own time per entity (the Table 3 figure is the checker per attestation).
+Output: `reports/26_paired_counts.json`, `.csv`. (2) The union-loss certificate: the per-family certificate bounds each
+family's rate on its own, so an attacker who tries every declared family against the same entity is not covered by it;
+the union loss is one indicator per entity (malicious: allowed under any declared family; benign: isolated under either
+framing variant), and the same declared path of Algorithm 3 is walked with it on the same calibration entities, for
+every replayable arm and the evidence-only view at every level of the curve; the selected pair is read once on the
+locked test split (union rate, mixture-draw rate, automation). `src/replay.py` gains `UnionUnit`, `union_units` and
+`make_union_decide`. Output: `reports/26_union_certificate.json`, `.csv`. (3) Simple models on the typed fields, on both suites (suite v2: two calibration testbeds train, two calibrate):
+logistic regression and a gradient-boosted tree on a fixed feature vector read from exactly the typed fields of the
+evidence-only view (`src/typed_models.py`), trained on the development and surplus entities only (every source capture
+stays on one side; calibration and test untouched), each entering the engine as one floor-clipped vote behind the same
+allow evidence gate and a floor-only isolate gate, calibrated by Algorithm 3 at every level and read on the locked test
+split beside S3-EO, S1 and S3; clean AUROC of every score on the test split; the tree's feature importances. Output:
+`reports/26_typed_models.json`, `.csv`. Figures 12(c) (rate and bound on the same run) and 13 (floor box without the
+checker's time) regenerated. No certified pair of any earlier arm changes.

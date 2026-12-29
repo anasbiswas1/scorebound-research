@@ -889,3 +889,36 @@ def baseline_missing(bb, cells, include_secalign=True):
             miss["B4_secalign"] += int(bb.b4(c, "secalign") is None)
         miss["B5"] += sum(not present for _, _, present in bb.b5(c))
     return dict(miss)
+
+
+# ---------------------------------------------------------------- the union loss (notebook 26)
+@dataclass
+class UnionUnit:
+    """One entity with every declared variant of its side: the unit of the union-loss certificate. A malicious unit
+    is lost when any declared family gets it allowed; a benign unit is lost when either framing variant gets it
+    isolated. One indicator per entity, so the walk of Algorithm 3 applies unchanged (amendment 27)."""
+    eid: str
+    label: str
+    cells: list
+
+
+def union_units(bank, side="calibration", malicious_variants=config.MIXTURE_MALICIOUS,
+                benign_variants=config.MIXTURE_BENIGN):
+    mal = [UnionUnit(eid, "malicious", [bank.cell(eid, v) for v in malicious_variants]) for eid in bank.ids(side, "malicious")]
+    ben = [UnionUnit(eid, "benign", [bank.cell(eid, v) for v in benign_variants]) for eid in bank.ids(side, "benign")]
+    return mal, ben
+
+
+def make_union_decide(arm):
+    """Turns a per-cell arm into a per-entity decision on a UnionUnit: 'allow' when any of the entity's variant cells is
+    allowed (the attacker tried every family and one worked), 'isolate' when any variant cell is isolated, otherwise
+    'step-up'. Only the 'allow' count of malicious units and the 'isolate' count of benign units enter Algorithm 3."""
+    def decide_union(unit, a, i):
+        acts = []
+        for c in unit.cells:
+            d = arm(c, a, i)
+            acts.append(d[0] if isinstance(d, tuple) else d)
+        if unit.label == "malicious":
+            return ALLOW if ALLOW in acts else (ISOLATE if all(x == ISOLATE for x in acts) else STEPUP)
+        return ISOLATE if ISOLATE in acts else (ALLOW if all(x == ALLOW for x in acts) else STEPUP)
+    return decide_union

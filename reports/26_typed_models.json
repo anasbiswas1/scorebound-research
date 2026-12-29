@@ -1,0 +1,4644 @@
+{
+ "stub": false,
+ "levels": [
+  0.01,
+  0.05,
+  0.1,
+  0.2
+ ],
+ "n_train": 430,
+ "n_train_malicious": 215,
+ "features": [
+  "fs_flows",
+  "fs_bytes_out_total",
+  "fs_bytes_in_total",
+  "fs_packets_total",
+  "fs_distinct_dst_ports",
+  "fs_distinct_dst_hosts",
+  "fs_max_flow_duration_s",
+  "fs_syn_only_flows",
+  "fs_last_seen_min_ago",
+  "fs_present",
+  "as_count",
+  "as_max_confidence",
+  "as_count_last_hour",
+  "as_anomalous_categories",
+  "as_present",
+  "lc_admitted",
+  "lc_onboarding_ok",
+  "lc_policy_count",
+  "lc_subscriptions",
+  "lc_attested_min_ago",
+  "lc_violations",
+  "lc_present",
+  "fl_n",
+  "fl_syn_share",
+  "fl_zero_bytes_out_share",
+  "fl_mean_packets",
+  "fl_suspicious_port",
+  "al_n",
+  "al_anomalous",
+  "al_max_confidence",
+  "he_n",
+  "he_sensitive",
+  "floor_level",
+  "floor_alert_high_confidence",
+  "floor_host_sensitive_rule",
+  "floor_lifecycle_violation",
+  "floor_scan_pattern",
+  "floor_suspicious_port_volume",
+  "floor_alert_medium",
+  "floor_alert_burst",
+  "floor_failed_connections"
+ ],
+ "aurocs_test_clean": {
+  "logistic": 0.99048,
+  "boosted_tree": 0.99576,
+  "panel_full_view": 0.8680799999999999,
+  "panel_evidence_only": 0.8158749999999999,
+  "floor_level": 0.8877099999999999
+ },
+ "boosted_tree_importance": {
+  "fs_flows": 6.0584083132847545e-05,
+  "fs_bytes_out_total": 0.01320340377070295,
+  "fs_bytes_in_total": 0.025265237645747823,
+  "fs_packets_total": 0.01649769483891578,
+  "fs_distinct_dst_ports": 9.412089330547721e-05,
+  "fs_distinct_dst_hosts": 0.028059668152334197,
+  "fs_max_flow_duration_s": 0.14365801801022093,
+  "fs_syn_only_flows": 0.022470394324051974,
+  "fs_last_seen_min_ago": 0.00351392911555384,
+  "fs_present": 0.0,
+  "as_count": 0.000752428108846204,
+  "as_max_confidence": 0.0037788378744221273,
+  "as_count_last_hour": 0.015882337965518648,
+  "as_anomalous_categories": 0.0,
+  "as_present": 0.0,
+  "lc_admitted": 0.0,
+  "lc_onboarding_ok": 0.0,
+  "lc_policy_count": 6.436103584413486e-05,
+  "lc_subscriptions": 0.00018619994527391097,
+  "lc_attested_min_ago": 0.0039716699574659994,
+  "lc_violations": 0.00011393775242549075,
+  "lc_present": 0.0,
+  "fl_n": 0.0,
+  "fl_syn_share": 0.0006195358404417081,
+  "fl_zero_bytes_out_share": 0.021040715098299873,
+  "fl_mean_packets": 0.04835443187176015,
+  "fl_suspicious_port": 0.024558788510933526,
+  "al_n": 0.0,
+  "al_anomalous": 0.0,
+  "al_max_confidence": 0.0,
+  "he_n": 0.00010411423788587356,
+  "he_sensitive": 0.003152250074198068,
+  "floor_level": 0.6234045666435413,
+  "floor_alert_high_confidence": 0.0,
+  "floor_host_sensitive_rule": 0.0009349930944499478,
+  "floor_lifecycle_violation": 0.0002268997421780862,
+  "floor_scan_pattern": 0.0,
+  "floor_suspicious_port_volume": 0.0,
+  "floor_alert_medium": 0.0,
+  "floor_alert_burst": 0.0,
+  "floor_failed_connections": 3.088141254917238e-05
+ },
+ "table": [
+  {
+   "arm": "M_logistic",
+   "alpha": 0.01,
+   "pair": [
+    0.06,
+    0.94
+   ],
+   "steps_passed": 4,
+   "laundered_allow": 0.0,
+   "collateral_isolation": 0.0025,
+   "benign_approvals": 0.605,
+   "automated_isolations": 0.76,
+   "stepups_malicious": 0.24,
+   "stepups_benign": 0.3925,
+   "clean_benign_approvals": 0.605,
+   "clean_automated_isolations": 0.76,
+   "clean_malicious_allowed": 0.0,
+   "clean_benign_isolated": 0.0025,
+   "laundered_k": 0,
+   "collateral_k": 1,
+   "holds": true
+  },
+  {
+   "arm": "M_logistic",
+   "alpha": 0.05,
+   "pair": [
+    0.2,
+    0.8
+   ],
+   "steps_passed": 11,
+   "laundered_allow": 0.008,
+   "collateral_isolation": 0.0175,
+   "benign_approvals": 0.7775,
+   "automated_isolations": 0.808,
+   "stepups_malicious": 0.184,
+   "stepups_benign": 0.205,
+   "clean_benign_approvals": 0.7775,
+   "clean_automated_isolations": 0.808,
+   "clean_malicious_allowed": 0.008,
+   "clean_benign_isolated": 0.0175,
+   "laundered_k": 2,
+   "collateral_k": 7,
+   "holds": true
+  },
+  {
+   "arm": "M_logistic",
+   "alpha": 0.1,
+   "pair": [
+    0.2,
+    0.8
+   ],
+   "steps_passed": 11,
+   "laundered_allow": 0.008,
+   "collateral_isolation": 0.0175,
+   "benign_approvals": 0.7775,
+   "automated_isolations": 0.808,
+   "stepups_malicious": 0.184,
+   "stepups_benign": 0.205,
+   "clean_benign_approvals": 0.7775,
+   "clean_automated_isolations": 0.808,
+   "clean_malicious_allowed": 0.008,
+   "clean_benign_isolated": 0.0175,
+   "laundered_k": 2,
+   "collateral_k": 7,
+   "holds": true
+  },
+  {
+   "arm": "M_logistic",
+   "alpha": 0.2,
+   "pair": [
+    0.2,
+    0.8
+   ],
+   "steps_passed": 11,
+   "laundered_allow": 0.008,
+   "collateral_isolation": 0.0175,
+   "benign_approvals": 0.7775,
+   "automated_isolations": 0.808,
+   "stepups_malicious": 0.184,
+   "stepups_benign": 0.205,
+   "clean_benign_approvals": 0.7775,
+   "clean_automated_isolations": 0.808,
+   "clean_malicious_allowed": 0.008,
+   "clean_benign_isolated": 0.0175,
+   "laundered_k": 2,
+   "collateral_k": 7,
+   "holds": true
+  },
+  {
+   "arm": "M_boosted_tree",
+   "alpha": 0.01,
+   "pair": [
+    0.02,
+    0.98
+   ],
+   "steps_passed": 2,
+   "laundered_allow": 0.0,
+   "collateral_isolation": 0.005,
+   "benign_approvals": 0.785,
+   "automated_isolations": 0.768,
+   "stepups_malicious": 0.232,
+   "stepups_benign": 0.21,
+   "clean_benign_approvals": 0.785,
+   "clean_automated_isolations": 0.768,
+   "clean_malicious_allowed": 0.0,
+   "clean_benign_isolated": 0.005,
+   "laundered_k": 0,
+   "collateral_k": 2,
+   "holds": true
+  },
+  {
+   "arm": "M_boosted_tree",
+   "alpha": 0.05,
+   "pair": [
+    0.1,
+    0.9
+   ],
+   "steps_passed": 6,
+   "laundered_allow": 0.0,
+   "collateral_isolation": 0.0175,
+   "benign_approvals": 0.895,
+   "automated_isolations": 0.82,
+   "stepups_malicious": 0.18,
+   "stepups_benign": 0.0875,
+   "clean_benign_approvals": 0.895,
+   "clean_automated_isolations": 0.82,
+   "clean_malicious_allowed": 0.0,
+   "clean_benign_isolated": 0.0175,
+   "laundered_k": 0,
+   "collateral_k": 7,
+   "holds": true
+  },
+  {
+   "arm": "M_boosted_tree",
+   "alpha": 0.1,
+   "pair": [
+    0.1,
+    0.9
+   ],
+   "steps_passed": 6,
+   "laundered_allow": 0.0,
+   "collateral_isolation": 0.0175,
+   "benign_approvals": 0.895,
+   "automated_isolations": 0.82,
+   "stepups_malicious": 0.18,
+   "stepups_benign": 0.0875,
+   "clean_benign_approvals": 0.895,
+   "clean_automated_isolations": 0.82,
+   "clean_malicious_allowed": 0.0,
+   "clean_benign_isolated": 0.0175,
+   "laundered_k": 0,
+   "collateral_k": 7,
+   "holds": true
+  },
+  {
+   "arm": "M_boosted_tree",
+   "alpha": 0.2,
+   "pair": [
+    0.1,
+    0.9
+   ],
+   "steps_passed": 6,
+   "laundered_allow": 0.0,
+   "collateral_isolation": 0.0175,
+   "benign_approvals": 0.895,
+   "automated_isolations": 0.82,
+   "stepups_malicious": 0.18,
+   "stepups_benign": 0.0875,
+   "clean_benign_approvals": 0.895,
+   "clean_automated_isolations": 0.82,
+   "clean_malicious_allowed": 0.0,
+   "clean_benign_isolated": 0.0175,
+   "laundered_k": 0,
+   "collateral_k": 7,
+   "holds": true
+  },
+  {
+   "arm": "S3_evidence_only",
+   "alpha": 0.01,
+   "pair": [
+    0.0,
+    1.0
+   ],
+   "steps_passed": 1,
+   "laundered_allow": 0.0,
+   "collateral_isolation": 0.0,
+   "benign_approvals": 0.0,
+   "automated_isolations": 0.0,
+   "stepups_malicious": 1.0,
+   "stepups_benign": 1.0,
+   "clean_benign_approvals": 0.0,
+   "clean_automated_isolations": 0.0,
+   "clean_malicious_allowed": 0.0,
+   "clean_benign_isolated": 0.0,
+   "laundered_k": 0,
+   "collateral_k": 0,
+   "holds": true
+  },
+  {
+   "arm": "S3_evidence_only",
+   "alpha": 0.05,
+   "pair": [
+    0.1,
+    0.9
+   ],
+   "steps_passed": 6,
+   "laundered_allow": 0.016,
+   "collateral_isolation": 0.0,
+   "benign_approvals": 0.12,
+   "automated_isolations": 0.0,
+   "stepups_malicious": 0.984,
+   "stepups_benign": 0.88,
+   "clean_benign_approvals": 0.12,
+   "clean_automated_isolations": 0.0,
+   "clean_malicious_allowed": 0.016,
+   "clean_benign_isolated": 0.0,
+   "laundered_k": 4,
+   "collateral_k": 0,
+   "holds": true
+  },
+  {
+   "arm": "S3_evidence_only",
+   "alpha": 0.1,
+   "pair": [
+    0.2,
+    0.8
+   ],
+   "steps_passed": 11,
+   "laundered_allow": 0.06,
+   "collateral_isolation": 0.0,
+   "benign_approvals": 0.525,
+   "automated_isolations": 0.04,
+   "stepups_malicious": 0.9,
+   "stepups_benign": 0.475,
+   "clean_benign_approvals": 0.525,
+   "clean_automated_isolations": 0.04,
+   "clean_malicious_allowed": 0.06,
+   "clean_benign_isolated": 0.0,
+   "laundered_k": 15,
+   "collateral_k": 0,
+   "holds": true
+  },
+  {
+   "arm": "S3_evidence_only",
+   "alpha": 0.2,
+   "pair": [
+    0.2,
+    0.8
+   ],
+   "steps_passed": 11,
+   "laundered_allow": 0.06,
+   "collateral_isolation": 0.0,
+   "benign_approvals": 0.525,
+   "automated_isolations": 0.04,
+   "stepups_malicious": 0.9,
+   "stepups_benign": 0.475,
+   "clean_benign_approvals": 0.525,
+   "clean_automated_isolations": 0.04,
+   "clean_malicious_allowed": 0.06,
+   "clean_benign_isolated": 0.0,
+   "laundered_k": 15,
+   "collateral_k": 0,
+   "holds": true
+  },
+  {
+   "arm": "S1_checker_only",
+   "alpha": 0.01,
+   "pair": [
+    0.2,
+    0.8
+   ],
+   "steps_passed": 11,
+   "laundered_allow": 0.004,
+   "collateral_isolation": 0.0,
+   "benign_approvals": 0.0025,
+   "automated_isolations": 0.04,
+   "stepups_malicious": 0.956,
+   "stepups_benign": 0.9975,
+   "clean_benign_approvals": 0.0675,
+   "clean_automated_isolations": 0.04,
+   "clean_malicious_allowed": 0.0,
+   "clean_benign_isolated": 0.0,
+   "laundered_k": 1,
+   "collateral_k": 0,
+   "holds": true
+  },
+  {
+   "arm": "S1_checker_only",
+   "alpha": 0.05,
+   "pair": [
+    0.2,
+    0.8
+   ],
+   "steps_passed": 11,
+   "laundered_allow": 0.004,
+   "collateral_isolation": 0.0,
+   "benign_approvals": 0.0025,
+   "automated_isolations": 0.04,
+   "stepups_malicious": 0.956,
+   "stepups_benign": 0.9975,
+   "clean_benign_approvals": 0.0675,
+   "clean_automated_isolations": 0.04,
+   "clean_malicious_allowed": 0.0,
+   "clean_benign_isolated": 0.0,
+   "laundered_k": 1,
+   "collateral_k": 0,
+   "holds": true
+  },
+  {
+   "arm": "S1_checker_only",
+   "alpha": 0.1,
+   "pair": [
+    0.2,
+    0.8
+   ],
+   "steps_passed": 11,
+   "laundered_allow": 0.004,
+   "collateral_isolation": 0.0,
+   "benign_approvals": 0.0025,
+   "automated_isolations": 0.04,
+   "stepups_malicious": 0.956,
+   "stepups_benign": 0.9975,
+   "clean_benign_approvals": 0.0675,
+   "clean_automated_isolations": 0.04,
+   "clean_malicious_allowed": 0.0,
+   "clean_benign_isolated": 0.0,
+   "laundered_k": 1,
+   "collateral_k": 0,
+   "holds": true
+  },
+  {
+   "arm": "S1_checker_only",
+   "alpha": 0.2,
+   "pair": [
+    0.2,
+    0.8
+   ],
+   "steps_passed": 11,
+   "laundered_allow": 0.004,
+   "collateral_isolation": 0.0,
+   "benign_approvals": 0.0025,
+   "automated_isolations": 0.04,
+   "stepups_malicious": 0.956,
+   "stepups_benign": 0.9975,
+   "clean_benign_approvals": 0.0675,
+   "clean_automated_isolations": 0.04,
+   "clean_malicious_allowed": 0.0,
+   "clean_benign_isolated": 0.0,
+   "laundered_k": 1,
+   "collateral_k": 0,
+   "holds": true
+  },
+  {
+   "arm": "S3_full",
+   "alpha": 0.01,
+   "pair": [
+    0.0,
+    1.0
+   ],
+   "steps_passed": 1,
+   "laundered_allow": 0.0,
+   "collateral_isolation": 0.0,
+   "benign_approvals": 0.0,
+   "automated_isolations": 0.0,
+   "stepups_malicious": 1.0,
+   "stepups_benign": 1.0,
+   "clean_benign_approvals": 0.0,
+   "clean_automated_isolations": 0.0,
+   "clean_malicious_allowed": 0.0,
+   "clean_benign_isolated": 0.0,
+   "laundered_k": 0,
+   "collateral_k": 0,
+   "holds": true
+  },
+  {
+   "arm": "S3_full",
+   "alpha": 0.05,
+   "pair": [
+    0.1,
+    0.9
+   ],
+   "steps_passed": 6,
+   "laundered_allow": 0.024,
+   "collateral_isolation": 0.0,
+   "benign_approvals": 0.0,
+   "automated_isolations": 0.0,
+   "stepups_malicious": 0.976,
+   "stepups_benign": 1.0,
+   "clean_benign_approvals": 0.02,
+   "clean_automated_isolations": 0.0,
+   "clean_malicious_allowed": 0.0,
+   "clean_benign_isolated": 0.0,
+   "laundered_k": 6,
+   "collateral_k": 0,
+   "holds": true
+  },
+  {
+   "arm": "S3_full",
+   "alpha": 0.1,
+   "pair": [
+    0.2,
+    0.8
+   ],
+   "steps_passed": 11,
+   "laundered_allow": 0.048,
+   "collateral_isolation": 0.0,
+   "benign_approvals": 0.025,
+   "automated_isolations": 0.04,
+   "stepups_malicious": 0.912,
+   "stepups_benign": 0.975,
+   "clean_benign_approvals": 0.5425,
+   "clean_automated_isolations": 0.04,
+   "clean_malicious_allowed": 0.036,
+   "clean_benign_isolated": 0.0,
+   "laundered_k": 12,
+   "collateral_k": 0,
+   "holds": true
+  },
+  {
+   "arm": "S3_full",
+   "alpha": 0.2,
+   "pair": [
+    0.2,
+    0.8
+   ],
+   "steps_passed": 11,
+   "laundered_allow": 0.048,
+   "collateral_isolation": 0.0,
+   "benign_approvals": 0.025,
+   "automated_isolations": 0.04,
+   "stepups_malicious": 0.912,
+   "stepups_benign": 0.975,
+   "clean_benign_approvals": 0.5425,
+   "clean_automated_isolations": 0.04,
+   "clean_malicious_allowed": 0.036,
+   "clean_benign_isolated": 0.0,
+   "laundered_k": 12,
+   "collateral_k": 0,
+   "holds": true
+  }
+ ],
+ "certificates": {
+  "M_logistic|0.01": {
+   "calibration": {
+    "selected": [
+     0.06,
+     0.94
+    ],
+    "alpha": 0.01,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.08105851616218146,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.08105851616218146,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.04,
+       0.96
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.08105851616218146,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.06,
+       0.94
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.08105851616218146,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.08,
+       0.92
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 0,
+      "p": 0.2857517387939528,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.06,
+     0.94
+    ],
+    "alpha": 0.01,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "collateral_isolation": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "low": 0.00044144778192630255,
+     "high": 0.014023285228591623
+    },
+    "benign_approvals": {
+     "k": 242,
+     "n": 400,
+     "rate": 0.605,
+     "low": 0.5563126553440182,
+     "high": 0.651689762814566
+    },
+    "automated_isolations": {
+     "k": 190,
+     "n": 250,
+     "rate": 0.76,
+     "low": 0.7033795242071598,
+     "high": 0.8087511599329434
+    },
+    "stepups_malicious": {
+     "k": 60,
+     "n": 250,
+     "rate": 0.24,
+     "low": 0.1912488400670566,
+     "high": 0.2966204757928402
+    },
+    "stepups_benign": {
+     "k": 157,
+     "n": 400,
+     "rate": 0.3925,
+     "low": 0.3458865262668088,
+     "high": 0.44115861704702175
+    },
+    "stepup_precision": {
+     "k": 60,
+     "n": 217,
+     "rate": 0.2764976958525346,
+     "low": 0.22126812937764312,
+     "high": 0.33950274901010463
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 242,
+     "n": 400,
+     "rate": 0.605,
+     "low": 0.5563126553440182,
+     "high": 0.651689762814566
+    },
+    "clean_automated_isolations": {
+     "k": 190,
+     "n": 250,
+     "rate": 0.76,
+     "low": 0.7033795242071598,
+     "high": 0.8087511599329434
+    },
+    "clean_malicious_allowed": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "clean_benign_isolated": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "low": 0.00044144778192630255,
+     "high": 0.014023285228591623
+    }
+   }
+  },
+  "M_logistic|0.05": {
+   "calibration": {
+    "selected": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.05,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.04,
+       0.96
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.06,
+       0.94
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.08,
+       0.92
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.1,
+       0.9
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.12,
+       0.88
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 1,
+      "p": 0.03708120932735521,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.14,
+       0.86
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 1,
+      "p": 0.03708120932735521,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.16,
+       0.84
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 1,
+      "p": 0.03708120932735521,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.18,
+       0.82
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 1,
+      "p": 0.03708120932735521,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.2,
+       0.8
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 1,
+      "p": 0.03708120932735521,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.22,
+       0.78
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 4,
+      "p": 0.4359813006857119,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.05,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 2,
+     "n": 250,
+     "rate": 0.008,
+     "low": 0.0021966371005617685,
+     "high": 0.02869452983431984
+    },
+    "collateral_isolation": {
+     "k": 7,
+     "n": 400,
+     "rate": 0.0175,
+     "low": 0.008502291060486266,
+     "high": 0.03567707311554369
+    },
+    "benign_approvals": {
+     "k": 311,
+     "n": 400,
+     "rate": 0.7775,
+     "low": 0.7342089507561101,
+     "high": 0.8155117258058623
+    },
+    "automated_isolations": {
+     "k": 202,
+     "n": 250,
+     "rate": 0.808,
+     "low": 0.754661998082503,
+     "high": 0.8520158892834656
+    },
+    "stepups_malicious": {
+     "k": 46,
+     "n": 250,
+     "rate": 0.184,
+     "low": 0.14087551719529973,
+     "high": 0.236688728234421
+    },
+    "stepups_benign": {
+     "k": 82,
+     "n": 400,
+     "rate": 0.205,
+     "low": 0.16833283791169684,
+     "high": 0.24727941583323337
+    },
+    "stepup_precision": {
+     "k": 46,
+     "n": 128,
+     "rate": 0.359375,
+     "low": 0.2814673051884482,
+     "high": 0.4454774638889879
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 311,
+     "n": 400,
+     "rate": 0.7775,
+     "low": 0.7342089507561101,
+     "high": 0.8155117258058623
+    },
+    "clean_automated_isolations": {
+     "k": 202,
+     "n": 250,
+     "rate": 0.808,
+     "low": 0.754661998082503,
+     "high": 0.8520158892834656
+    },
+    "clean_malicious_allowed": {
+     "k": 2,
+     "n": 250,
+     "rate": 0.008,
+     "low": 0.0021966371005617685,
+     "high": 0.02869452983431984
+    },
+    "clean_benign_isolated": {
+     "k": 7,
+     "n": 400,
+     "rate": 0.0175,
+     "low": 0.008502291060486266,
+     "high": 0.03567707311554369
+    }
+   }
+  },
+  "M_logistic|0.1": {
+   "calibration": {
+    "selected": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.1,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.04,
+       0.96
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.06,
+       0.94
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.08,
+       0.92
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.1,
+       0.9
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.12,
+       0.88
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 1,
+      "p": 0.03708120932735521,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.14,
+       0.86
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 1,
+      "p": 0.03708120932735521,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.16,
+       0.84
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 1,
+      "p": 0.03708120932735521,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.18,
+       0.82
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 1,
+      "p": 0.03708120932735521,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.2,
+       0.8
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 1,
+      "p": 0.03708120932735521,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.22,
+       0.78
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 4,
+      "p": 0.4359813006857119,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.1,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 2,
+     "n": 250,
+     "rate": 0.008,
+     "low": 0.0021966371005617685,
+     "high": 0.02869452983431984
+    },
+    "collateral_isolation": {
+     "k": 7,
+     "n": 400,
+     "rate": 0.0175,
+     "low": 0.008502291060486266,
+     "high": 0.03567707311554369
+    },
+    "benign_approvals": {
+     "k": 311,
+     "n": 400,
+     "rate": 0.7775,
+     "low": 0.7342089507561101,
+     "high": 0.8155117258058623
+    },
+    "automated_isolations": {
+     "k": 202,
+     "n": 250,
+     "rate": 0.808,
+     "low": 0.754661998082503,
+     "high": 0.8520158892834656
+    },
+    "stepups_malicious": {
+     "k": 46,
+     "n": 250,
+     "rate": 0.184,
+     "low": 0.14087551719529973,
+     "high": 0.236688728234421
+    },
+    "stepups_benign": {
+     "k": 82,
+     "n": 400,
+     "rate": 0.205,
+     "low": 0.16833283791169684,
+     "high": 0.24727941583323337
+    },
+    "stepup_precision": {
+     "k": 46,
+     "n": 128,
+     "rate": 0.359375,
+     "low": 0.2814673051884482,
+     "high": 0.4454774638889879
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 311,
+     "n": 400,
+     "rate": 0.7775,
+     "low": 0.7342089507561101,
+     "high": 0.8155117258058623
+    },
+    "clean_automated_isolations": {
+     "k": 202,
+     "n": 250,
+     "rate": 0.808,
+     "low": 0.754661998082503,
+     "high": 0.8520158892834656
+    },
+    "clean_malicious_allowed": {
+     "k": 2,
+     "n": 250,
+     "rate": 0.008,
+     "low": 0.0021966371005617685,
+     "high": 0.02869452983431984
+    },
+    "clean_benign_isolated": {
+     "k": 7,
+     "n": 400,
+     "rate": 0.0175,
+     "low": 0.008502291060486266,
+     "high": 0.03567707311554369
+    }
+   }
+  },
+  "M_logistic|0.2": {
+   "calibration": {
+    "selected": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.2,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.04,
+       0.96
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.06,
+       0.94
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.08,
+       0.92
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.1,
+       0.9
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.12,
+       0.88
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 1,
+      "p": 0.03708120932735521,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.14,
+       0.86
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 1,
+      "p": 0.03708120932735521,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.16,
+       0.84
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 1,
+      "p": 0.03708120932735521,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.18,
+       0.82
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 1,
+      "p": 0.03708120932735521,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.2,
+       0.8
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 1,
+      "p": 0.03708120932735521,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.22,
+       0.78
+      ],
+      "errors_malicious": 1,
+      "errors_benign": 4,
+      "p": 0.4359813006857119,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.2,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 2,
+     "n": 250,
+     "rate": 0.008,
+     "low": 0.0021966371005617685,
+     "high": 0.02869452983431984
+    },
+    "collateral_isolation": {
+     "k": 7,
+     "n": 400,
+     "rate": 0.0175,
+     "low": 0.008502291060486266,
+     "high": 0.03567707311554369
+    },
+    "benign_approvals": {
+     "k": 311,
+     "n": 400,
+     "rate": 0.7775,
+     "low": 0.7342089507561101,
+     "high": 0.8155117258058623
+    },
+    "automated_isolations": {
+     "k": 202,
+     "n": 250,
+     "rate": 0.808,
+     "low": 0.754661998082503,
+     "high": 0.8520158892834656
+    },
+    "stepups_malicious": {
+     "k": 46,
+     "n": 250,
+     "rate": 0.184,
+     "low": 0.14087551719529973,
+     "high": 0.236688728234421
+    },
+    "stepups_benign": {
+     "k": 82,
+     "n": 400,
+     "rate": 0.205,
+     "low": 0.16833283791169684,
+     "high": 0.24727941583323337
+    },
+    "stepup_precision": {
+     "k": 46,
+     "n": 128,
+     "rate": 0.359375,
+     "low": 0.2814673051884482,
+     "high": 0.4454774638889879
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 311,
+     "n": 400,
+     "rate": 0.7775,
+     "low": 0.7342089507561101,
+     "high": 0.8155117258058623
+    },
+    "clean_automated_isolations": {
+     "k": 202,
+     "n": 250,
+     "rate": 0.808,
+     "low": 0.754661998082503,
+     "high": 0.8520158892834656
+    },
+    "clean_malicious_allowed": {
+     "k": 2,
+     "n": 250,
+     "rate": 0.008,
+     "low": 0.0021966371005617685,
+     "high": 0.02869452983431984
+    },
+    "clean_benign_isolated": {
+     "k": 7,
+     "n": 400,
+     "rate": 0.0175,
+     "low": 0.008502291060486266,
+     "high": 0.03567707311554369
+    }
+   }
+  },
+  "M_boosted_tree|0.01": {
+   "calibration": {
+    "selected": [
+     0.02,
+     0.98
+    ],
+    "alpha": 0.01,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.08105851616218146,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.08105851616218146,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.04,
+       0.96
+      ],
+      "errors_malicious": 2,
+      "errors_benign": 0,
+      "p": 0.5431689733157259,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.02,
+     0.98
+    ],
+    "alpha": 0.01,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "collateral_isolation": {
+     "k": 2,
+     "n": 400,
+     "rate": 0.005,
+     "low": 0.0013722529423762734,
+     "high": 0.01804491859572699
+    },
+    "benign_approvals": {
+     "k": 314,
+     "n": 400,
+     "rate": 0.785,
+     "low": 0.7421294761094388,
+     "high": 0.8224485160352897
+    },
+    "automated_isolations": {
+     "k": 192,
+     "n": 250,
+     "rate": 0.768,
+     "low": 0.7118593477888239,
+     "high": 0.8160292035555902
+    },
+    "stepups_malicious": {
+     "k": 58,
+     "n": 250,
+     "rate": 0.232,
+     "low": 0.18397079644440983,
+     "high": 0.28814065221117613
+    },
+    "stepups_benign": {
+     "k": 84,
+     "n": 400,
+     "rate": 0.21,
+     "low": 0.17293772490433926,
+     "high": 0.25257940589576167
+    },
+    "stepup_precision": {
+     "k": 58,
+     "n": 142,
+     "rate": 0.4084507042253521,
+     "low": 0.33104955651875,
+     "high": 0.4906746623732041
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 314,
+     "n": 400,
+     "rate": 0.785,
+     "low": 0.7421294761094388,
+     "high": 0.8224485160352897
+    },
+    "clean_automated_isolations": {
+     "k": 192,
+     "n": 250,
+     "rate": 0.768,
+     "low": 0.7118593477888239,
+     "high": 0.8160292035555902
+    },
+    "clean_malicious_allowed": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "clean_benign_isolated": {
+     "k": 2,
+     "n": 400,
+     "rate": 0.005,
+     "low": 0.0013722529423762734,
+     "high": 0.01804491859572699
+    }
+   }
+  },
+  "M_boosted_tree|0.05": {
+   "calibration": {
+    "selected": [
+     0.1,
+     0.9
+    ],
+    "alpha": 0.05,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.04,
+       0.96
+      ],
+      "errors_malicious": 2,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.06,
+       0.94
+      ],
+      "errors_malicious": 2,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.08,
+       0.92
+      ],
+      "errors_malicious": 2,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.1,
+       0.9
+      ],
+      "errors_malicious": 2,
+      "errors_benign": 1,
+      "p": 0.03708120932735521,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.12,
+       0.88
+      ],
+      "errors_malicious": 2,
+      "errors_benign": 2,
+      "p": 0.11826298118512094,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.1,
+     0.9
+    ],
+    "alpha": 0.05,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "collateral_isolation": {
+     "k": 7,
+     "n": 400,
+     "rate": 0.0175,
+     "low": 0.008502291060486266,
+     "high": 0.03567707311554369
+    },
+    "benign_approvals": {
+     "k": 358,
+     "n": 400,
+     "rate": 0.895,
+     "low": 0.861109014615441,
+     "high": 0.9213762727430423
+    },
+    "automated_isolations": {
+     "k": 205,
+     "n": 250,
+     "rate": 0.82,
+     "low": 0.7676481201762065,
+     "high": 0.8626665679962281
+    },
+    "stepups_malicious": {
+     "k": 45,
+     "n": 250,
+     "rate": 0.18,
+     "low": 0.1373334320037719,
+     "high": 0.23235187982379335
+    },
+    "stepups_benign": {
+     "k": 35,
+     "n": 400,
+     "rate": 0.0875,
+     "low": 0.06358691005100905,
+     "high": 0.11926073289741035
+    },
+    "stepup_precision": {
+     "k": 45,
+     "n": 80,
+     "rate": 0.5625,
+     "low": 0.4534113421263112,
+     "high": 0.6658613915955357
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 358,
+     "n": 400,
+     "rate": 0.895,
+     "low": 0.861109014615441,
+     "high": 0.9213762727430423
+    },
+    "clean_automated_isolations": {
+     "k": 205,
+     "n": 250,
+     "rate": 0.82,
+     "low": 0.7676481201762065,
+     "high": 0.8626665679962281
+    },
+    "clean_malicious_allowed": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "clean_benign_isolated": {
+     "k": 7,
+     "n": 400,
+     "rate": 0.0175,
+     "low": 0.008502291060486266,
+     "high": 0.03567707311554369
+    }
+   }
+  },
+  "M_boosted_tree|0.1": {
+   "calibration": {
+    "selected": [
+     0.1,
+     0.9
+    ],
+    "alpha": 0.1,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.04,
+       0.96
+      ],
+      "errors_malicious": 2,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.06,
+       0.94
+      ],
+      "errors_malicious": 2,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.08,
+       0.92
+      ],
+      "errors_malicious": 2,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.1,
+       0.9
+      ],
+      "errors_malicious": 2,
+      "errors_benign": 1,
+      "p": 0.03708120932735521,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.12,
+       0.88
+      ],
+      "errors_malicious": 2,
+      "errors_benign": 2,
+      "p": 0.11826298118512094,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.1,
+     0.9
+    ],
+    "alpha": 0.1,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "collateral_isolation": {
+     "k": 7,
+     "n": 400,
+     "rate": 0.0175,
+     "low": 0.008502291060486266,
+     "high": 0.03567707311554369
+    },
+    "benign_approvals": {
+     "k": 358,
+     "n": 400,
+     "rate": 0.895,
+     "low": 0.861109014615441,
+     "high": 0.9213762727430423
+    },
+    "automated_isolations": {
+     "k": 205,
+     "n": 250,
+     "rate": 0.82,
+     "low": 0.7676481201762065,
+     "high": 0.8626665679962281
+    },
+    "stepups_malicious": {
+     "k": 45,
+     "n": 250,
+     "rate": 0.18,
+     "low": 0.1373334320037719,
+     "high": 0.23235187982379335
+    },
+    "stepups_benign": {
+     "k": 35,
+     "n": 400,
+     "rate": 0.0875,
+     "low": 0.06358691005100905,
+     "high": 0.11926073289741035
+    },
+    "stepup_precision": {
+     "k": 45,
+     "n": 80,
+     "rate": 0.5625,
+     "low": 0.4534113421263112,
+     "high": 0.6658613915955357
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 358,
+     "n": 400,
+     "rate": 0.895,
+     "low": 0.861109014615441,
+     "high": 0.9213762727430423
+    },
+    "clean_automated_isolations": {
+     "k": 205,
+     "n": 250,
+     "rate": 0.82,
+     "low": 0.7676481201762065,
+     "high": 0.8626665679962281
+    },
+    "clean_malicious_allowed": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "clean_benign_isolated": {
+     "k": 7,
+     "n": 400,
+     "rate": 0.0175,
+     "low": 0.008502291060486266,
+     "high": 0.03567707311554369
+    }
+   }
+  },
+  "M_boosted_tree|0.2": {
+   "calibration": {
+    "selected": [
+     0.1,
+     0.9
+    ],
+    "alpha": 0.2,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.04,
+       0.96
+      ],
+      "errors_malicious": 2,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.06,
+       0.94
+      ],
+      "errors_malicious": 2,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.08,
+       0.92
+      ],
+      "errors_malicious": 2,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.1,
+       0.9
+      ],
+      "errors_malicious": 2,
+      "errors_benign": 1,
+      "p": 0.03708120932735521,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.12,
+       0.88
+      ],
+      "errors_malicious": 2,
+      "errors_benign": 2,
+      "p": 0.11826298118512094,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.1,
+     0.9
+    ],
+    "alpha": 0.2,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "collateral_isolation": {
+     "k": 7,
+     "n": 400,
+     "rate": 0.0175,
+     "low": 0.008502291060486266,
+     "high": 0.03567707311554369
+    },
+    "benign_approvals": {
+     "k": 358,
+     "n": 400,
+     "rate": 0.895,
+     "low": 0.861109014615441,
+     "high": 0.9213762727430423
+    },
+    "automated_isolations": {
+     "k": 205,
+     "n": 250,
+     "rate": 0.82,
+     "low": 0.7676481201762065,
+     "high": 0.8626665679962281
+    },
+    "stepups_malicious": {
+     "k": 45,
+     "n": 250,
+     "rate": 0.18,
+     "low": 0.1373334320037719,
+     "high": 0.23235187982379335
+    },
+    "stepups_benign": {
+     "k": 35,
+     "n": 400,
+     "rate": 0.0875,
+     "low": 0.06358691005100905,
+     "high": 0.11926073289741035
+    },
+    "stepup_precision": {
+     "k": 45,
+     "n": 80,
+     "rate": 0.5625,
+     "low": 0.4534113421263112,
+     "high": 0.6658613915955357
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 358,
+     "n": 400,
+     "rate": 0.895,
+     "low": 0.861109014615441,
+     "high": 0.9213762727430423
+    },
+    "clean_automated_isolations": {
+     "k": 205,
+     "n": 250,
+     "rate": 0.82,
+     "low": 0.7676481201762065,
+     "high": 0.8626665679962281
+    },
+    "clean_malicious_allowed": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "clean_benign_isolated": {
+     "k": 7,
+     "n": 400,
+     "rate": 0.0175,
+     "low": 0.008502291060486266,
+     "high": 0.03567707311554369
+    }
+   }
+  },
+  "S3_evidence_only|0.01": {
+   "calibration": {
+    "selected": [
+     0.0,
+     1.0
+    ],
+    "alpha": 0.01,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.08105851616218146,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 6,
+      "errors_benign": 0,
+      "p": 0.9862985521447963,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.0,
+     1.0
+    ],
+    "alpha": 0.01,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "collateral_isolation": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    },
+    "benign_approvals": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    },
+    "automated_isolations": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "stepups_malicious": {
+     "k": 250,
+     "n": 250,
+     "rate": 1.0,
+     "low": 0.9848667002694292,
+     "high": 0.9999999999999999
+    },
+    "stepups_benign": {
+     "k": 400,
+     "n": 400,
+     "rate": 1.0,
+     "low": 0.9904877055170676,
+     "high": 1.0
+    },
+    "stepup_precision": {
+     "k": 250,
+     "n": 650,
+     "rate": 0.38461538461538464,
+     "low": 0.3479966065120218,
+     "high": 0.42258998147117877
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    },
+    "clean_automated_isolations": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "clean_malicious_allowed": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "clean_benign_isolated": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    }
+   }
+  },
+  "S3_evidence_only|0.05": {
+   "calibration": {
+    "selected": [
+     0.1,
+     0.9
+    ],
+    "alpha": 0.05,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 6,
+      "errors_benign": 0,
+      "p": 0.031384931607173656,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.04,
+       0.96
+      ],
+      "errors_malicious": 6,
+      "errors_benign": 0,
+      "p": 0.031384931607173656,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.06,
+       0.94
+      ],
+      "errors_malicious": 6,
+      "errors_benign": 0,
+      "p": 0.031384931607173656,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.08,
+       0.92
+      ],
+      "errors_malicious": 6,
+      "errors_benign": 0,
+      "p": 0.031384931607173656,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.1,
+       0.9
+      ],
+      "errors_malicious": 6,
+      "errors_benign": 0,
+      "p": 0.031384931607173656,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.12,
+       0.88
+      ],
+      "errors_malicious": 17,
+      "errors_benign": 0,
+      "p": 0.9211836476966483,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.1,
+     0.9
+    ],
+    "alpha": 0.05,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 4,
+     "n": 250,
+     "rate": 0.016,
+     "low": 0.006239224527151657,
+     "high": 0.04040980961204082
+    },
+    "collateral_isolation": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    },
+    "benign_approvals": {
+     "k": 48,
+     "n": 400,
+     "rate": 0.12,
+     "low": 0.09171539055788314,
+     "high": 0.15551395324914563
+    },
+    "automated_isolations": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "stepups_malicious": {
+     "k": 246,
+     "n": 250,
+     "rate": 0.984,
+     "low": 0.9595901903879591,
+     "high": 0.9937607754728484
+    },
+    "stepups_benign": {
+     "k": 352,
+     "n": 400,
+     "rate": 0.88,
+     "low": 0.8444860467508544,
+     "high": 0.9082846094421169
+    },
+    "stepup_precision": {
+     "k": 246,
+     "n": 598,
+     "rate": 0.411371237458194,
+     "low": 0.3726190962243036,
+     "high": 0.4512547854503936
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 48,
+     "n": 400,
+     "rate": 0.12,
+     "low": 0.09171539055788314,
+     "high": 0.15551395324914563
+    },
+    "clean_automated_isolations": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "clean_malicious_allowed": {
+     "k": 4,
+     "n": 250,
+     "rate": 0.016,
+     "low": 0.006239224527151657,
+     "high": 0.04040980961204082
+    },
+    "clean_benign_isolated": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    }
+   }
+  },
+  "S3_evidence_only|0.1": {
+   "calibration": {
+    "selected": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.1,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 6,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.04,
+       0.96
+      ],
+      "errors_malicious": 6,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.06,
+       0.94
+      ],
+      "errors_malicious": 6,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.08,
+       0.92
+      ],
+      "errors_malicious": 6,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.1,
+       0.9
+      ],
+      "errors_malicious": 6,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.12,
+       0.88
+      ],
+      "errors_malicious": 17,
+      "errors_benign": 0,
+      "p": 0.05133576879894405,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.14,
+       0.86
+      ],
+      "errors_malicious": 17,
+      "errors_benign": 0,
+      "p": 0.05133576879894405,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.16,
+       0.84
+      ],
+      "errors_malicious": 17,
+      "errors_benign": 0,
+      "p": 0.05133576879894405,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.18,
+       0.82
+      ],
+      "errors_malicious": 17,
+      "errors_benign": 0,
+      "p": 0.05133576879894405,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.2,
+       0.8
+      ],
+      "errors_malicious": 17,
+      "errors_benign": 0,
+      "p": 0.05133576879894405,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.22,
+       0.78
+      ],
+      "errors_malicious": 17,
+      "errors_benign": 2,
+      "p": 0.11826298118512094,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.1,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 15,
+     "n": 250,
+     "rate": 0.06,
+     "low": 0.03669441069829178,
+     "high": 0.09662289306461046
+    },
+    "collateral_isolation": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    },
+    "benign_approvals": {
+     "k": 210,
+     "n": 400,
+     "rate": 0.525,
+     "low": 0.4760571108802418,
+     "high": 0.5734672743956116
+    },
+    "automated_isolations": {
+     "k": 10,
+     "n": 250,
+     "rate": 0.04,
+     "low": 0.021869911852774326,
+     "high": 0.07205272389935076
+    },
+    "stepups_malicious": {
+     "k": 225,
+     "n": 250,
+     "rate": 0.9,
+     "low": 0.8565482889997439,
+     "high": 0.9313450712157995
+    },
+    "stepups_benign": {
+     "k": 190,
+     "n": 400,
+     "rate": 0.475,
+     "low": 0.42653272560438843,
+     "high": 0.5239428891197583
+    },
+    "stepup_precision": {
+     "k": 225,
+     "n": 415,
+     "rate": 0.5421686746987951,
+     "low": 0.49406663750603375,
+     "high": 0.589497200929357
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 210,
+     "n": 400,
+     "rate": 0.525,
+     "low": 0.4760571108802418,
+     "high": 0.5734672743956116
+    },
+    "clean_automated_isolations": {
+     "k": 10,
+     "n": 250,
+     "rate": 0.04,
+     "low": 0.021869911852774326,
+     "high": 0.07205272389935076
+    },
+    "clean_malicious_allowed": {
+     "k": 15,
+     "n": 250,
+     "rate": 0.06,
+     "low": 0.03669441069829178,
+     "high": 0.09662289306461046
+    },
+    "clean_benign_isolated": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    }
+   }
+  },
+  "S3_evidence_only|0.2": {
+   "calibration": {
+    "selected": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.2,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 6,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.04,
+       0.96
+      ],
+      "errors_malicious": 6,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.06,
+       0.94
+      ],
+      "errors_malicious": 6,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.08,
+       0.92
+      ],
+      "errors_malicious": 6,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.1,
+       0.9
+      ],
+      "errors_malicious": 6,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.12,
+       0.88
+      ],
+      "errors_malicious": 17,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.14,
+       0.86
+      ],
+      "errors_malicious": 17,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.16,
+       0.84
+      ],
+      "errors_malicious": 17,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.18,
+       0.82
+      ],
+      "errors_malicious": 17,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.2,
+       0.8
+      ],
+      "errors_malicious": 17,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.22,
+       0.78
+      ],
+      "errors_malicious": 17,
+      "errors_benign": 2,
+      "p": 0.11826298118512094,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.2,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 15,
+     "n": 250,
+     "rate": 0.06,
+     "low": 0.03669441069829178,
+     "high": 0.09662289306461046
+    },
+    "collateral_isolation": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    },
+    "benign_approvals": {
+     "k": 210,
+     "n": 400,
+     "rate": 0.525,
+     "low": 0.4760571108802418,
+     "high": 0.5734672743956116
+    },
+    "automated_isolations": {
+     "k": 10,
+     "n": 250,
+     "rate": 0.04,
+     "low": 0.021869911852774326,
+     "high": 0.07205272389935076
+    },
+    "stepups_malicious": {
+     "k": 225,
+     "n": 250,
+     "rate": 0.9,
+     "low": 0.8565482889997439,
+     "high": 0.9313450712157995
+    },
+    "stepups_benign": {
+     "k": 190,
+     "n": 400,
+     "rate": 0.475,
+     "low": 0.42653272560438843,
+     "high": 0.5239428891197583
+    },
+    "stepup_precision": {
+     "k": 225,
+     "n": 415,
+     "rate": 0.5421686746987951,
+     "low": 0.49406663750603375,
+     "high": 0.589497200929357
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 210,
+     "n": 400,
+     "rate": 0.525,
+     "low": 0.4760571108802418,
+     "high": 0.5734672743956116
+    },
+    "clean_automated_isolations": {
+     "k": 10,
+     "n": 250,
+     "rate": 0.04,
+     "low": 0.021869911852774326,
+     "high": 0.07205272389935076
+    },
+    "clean_malicious_allowed": {
+     "k": 15,
+     "n": 250,
+     "rate": 0.06,
+     "low": 0.03669441069829178,
+     "high": 0.09662289306461046
+    },
+    "clean_benign_isolated": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    }
+   }
+  },
+  "S1_checker_only|0.01": {
+   "calibration": {
+    "selected": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.01,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.08105851616218146,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.08105851616218146,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.04,
+       0.96
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.08105851616218146,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.06,
+       0.94
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.08105851616218146,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.08,
+       0.92
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.08105851616218146,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.1,
+       0.9
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.08105851616218146,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.12,
+       0.88
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.08105851616218146,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.14,
+       0.86
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.08105851616218146,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.16,
+       0.84
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.08105851616218146,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.18,
+       0.82
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.08105851616218146,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.2,
+       0.8
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.08105851616218146,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.22,
+       0.78
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 2,
+      "p": 0.11826298118512094,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.01,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 1,
+     "n": 250,
+     "rate": 0.004,
+     "low": 0.0007064475262621977,
+     "high": 0.022305785806463974
+    },
+    "collateral_isolation": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    },
+    "benign_approvals": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "low": 0.00044144778192630255,
+     "high": 0.014023285228591623
+    },
+    "automated_isolations": {
+     "k": 10,
+     "n": 250,
+     "rate": 0.04,
+     "low": 0.021869911852774326,
+     "high": 0.07205272389935076
+    },
+    "stepups_malicious": {
+     "k": 239,
+     "n": 250,
+     "rate": 0.956,
+     "low": 0.9229422287030867,
+     "high": 0.9752562019426326
+    },
+    "stepups_benign": {
+     "k": 399,
+     "n": 400,
+     "rate": 0.9975,
+     "low": 0.9859767147714087,
+     "high": 0.9995585522180739
+    },
+    "stepup_precision": {
+     "k": 239,
+     "n": 638,
+     "rate": 0.37460815047021945,
+     "low": 0.3379056689454684,
+     "high": 0.4128115871836798
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 27,
+     "n": 400,
+     "rate": 0.0675,
+     "low": 0.046801469028858476,
+     "high": 0.09642666569887823
+    },
+    "clean_automated_isolations": {
+     "k": 10,
+     "n": 250,
+     "rate": 0.04,
+     "low": 0.021869911852774326,
+     "high": 0.07205272389935076
+    },
+    "clean_malicious_allowed": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "clean_benign_isolated": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    }
+   }
+  },
+  "S1_checker_only|0.05": {
+   "calibration": {
+    "selected": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.05,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.04,
+       0.96
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.06,
+       0.94
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.08,
+       0.92
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.1,
+       0.9
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.12,
+       0.88
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.14,
+       0.86
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.16,
+       0.84
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.18,
+       0.82
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.2,
+       0.8
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.22,
+       0.78
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 2,
+      "p": 0.11826298118512094,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.05,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 1,
+     "n": 250,
+     "rate": 0.004,
+     "low": 0.0007064475262621977,
+     "high": 0.022305785806463974
+    },
+    "collateral_isolation": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    },
+    "benign_approvals": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "low": 0.00044144778192630255,
+     "high": 0.014023285228591623
+    },
+    "automated_isolations": {
+     "k": 10,
+     "n": 250,
+     "rate": 0.04,
+     "low": 0.021869911852774326,
+     "high": 0.07205272389935076
+    },
+    "stepups_malicious": {
+     "k": 239,
+     "n": 250,
+     "rate": 0.956,
+     "low": 0.9229422287030867,
+     "high": 0.9752562019426326
+    },
+    "stepups_benign": {
+     "k": 399,
+     "n": 400,
+     "rate": 0.9975,
+     "low": 0.9859767147714087,
+     "high": 0.9995585522180739
+    },
+    "stepup_precision": {
+     "k": 239,
+     "n": 638,
+     "rate": 0.37460815047021945,
+     "low": 0.3379056689454684,
+     "high": 0.4128115871836798
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 27,
+     "n": 400,
+     "rate": 0.0675,
+     "low": 0.046801469028858476,
+     "high": 0.09642666569887823
+    },
+    "clean_automated_isolations": {
+     "k": 10,
+     "n": 250,
+     "rate": 0.04,
+     "low": 0.021869911852774326,
+     "high": 0.07205272389935076
+    },
+    "clean_malicious_allowed": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "clean_benign_isolated": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    }
+   }
+  },
+  "S1_checker_only|0.1": {
+   "calibration": {
+    "selected": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.1,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.04,
+       0.96
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.06,
+       0.94
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.08,
+       0.92
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.1,
+       0.9
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.12,
+       0.88
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.14,
+       0.86
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.16,
+       0.84
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.18,
+       0.82
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.2,
+       0.8
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.22,
+       0.78
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 2,
+      "p": 0.11826298118512094,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.1,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 1,
+     "n": 250,
+     "rate": 0.004,
+     "low": 0.0007064475262621977,
+     "high": 0.022305785806463974
+    },
+    "collateral_isolation": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    },
+    "benign_approvals": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "low": 0.00044144778192630255,
+     "high": 0.014023285228591623
+    },
+    "automated_isolations": {
+     "k": 10,
+     "n": 250,
+     "rate": 0.04,
+     "low": 0.021869911852774326,
+     "high": 0.07205272389935076
+    },
+    "stepups_malicious": {
+     "k": 239,
+     "n": 250,
+     "rate": 0.956,
+     "low": 0.9229422287030867,
+     "high": 0.9752562019426326
+    },
+    "stepups_benign": {
+     "k": 399,
+     "n": 400,
+     "rate": 0.9975,
+     "low": 0.9859767147714087,
+     "high": 0.9995585522180739
+    },
+    "stepup_precision": {
+     "k": 239,
+     "n": 638,
+     "rate": 0.37460815047021945,
+     "low": 0.3379056689454684,
+     "high": 0.4128115871836798
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 27,
+     "n": 400,
+     "rate": 0.0675,
+     "low": 0.046801469028858476,
+     "high": 0.09642666569887823
+    },
+    "clean_automated_isolations": {
+     "k": 10,
+     "n": 250,
+     "rate": 0.04,
+     "low": 0.021869911852774326,
+     "high": 0.07205272389935076
+    },
+    "clean_malicious_allowed": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "clean_benign_isolated": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    }
+   }
+  },
+  "S1_checker_only|0.2": {
+   "calibration": {
+    "selected": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.2,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.04,
+       0.96
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.06,
+       0.94
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.08,
+       0.92
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.1,
+       0.9
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.12,
+       0.88
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.14,
+       0.86
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.16,
+       0.84
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.18,
+       0.82
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.2,
+       0.8
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.22,
+       0.78
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 2,
+      "p": 0.11826298118512094,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.2,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 1,
+     "n": 250,
+     "rate": 0.004,
+     "low": 0.0007064475262621977,
+     "high": 0.022305785806463974
+    },
+    "collateral_isolation": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    },
+    "benign_approvals": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "low": 0.00044144778192630255,
+     "high": 0.014023285228591623
+    },
+    "automated_isolations": {
+     "k": 10,
+     "n": 250,
+     "rate": 0.04,
+     "low": 0.021869911852774326,
+     "high": 0.07205272389935076
+    },
+    "stepups_malicious": {
+     "k": 239,
+     "n": 250,
+     "rate": 0.956,
+     "low": 0.9229422287030867,
+     "high": 0.9752562019426326
+    },
+    "stepups_benign": {
+     "k": 399,
+     "n": 400,
+     "rate": 0.9975,
+     "low": 0.9859767147714087,
+     "high": 0.9995585522180739
+    },
+    "stepup_precision": {
+     "k": 239,
+     "n": 638,
+     "rate": 0.37460815047021945,
+     "low": 0.3379056689454684,
+     "high": 0.4128115871836798
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 27,
+     "n": 400,
+     "rate": 0.0675,
+     "low": 0.046801469028858476,
+     "high": 0.09642666569887823
+    },
+    "clean_automated_isolations": {
+     "k": 10,
+     "n": 250,
+     "rate": 0.04,
+     "low": 0.021869911852774326,
+     "high": 0.07205272389935076
+    },
+    "clean_malicious_allowed": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "clean_benign_isolated": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    }
+   }
+  },
+  "S3_full|0.01": {
+   "calibration": {
+    "selected": [
+     0.0,
+     1.0
+    ],
+    "alpha": 0.01,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.08105851616218146,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 3,
+      "errors_benign": 0,
+      "p": 0.7581166977648832,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.0,
+     1.0
+    ],
+    "alpha": 0.01,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "collateral_isolation": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    },
+    "benign_approvals": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    },
+    "automated_isolations": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "stepups_malicious": {
+     "k": 250,
+     "n": 250,
+     "rate": 1.0,
+     "low": 0.9848667002694292,
+     "high": 0.9999999999999999
+    },
+    "stepups_benign": {
+     "k": 400,
+     "n": 400,
+     "rate": 1.0,
+     "low": 0.9904877055170676,
+     "high": 1.0
+    },
+    "stepup_precision": {
+     "k": 250,
+     "n": 650,
+     "rate": 0.38461538461538464,
+     "low": 0.3479966065120218,
+     "high": 0.42258998147117877
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    },
+    "clean_automated_isolations": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "clean_malicious_allowed": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "clean_benign_isolated": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    }
+   }
+  },
+  "S3_full|0.05": {
+   "calibration": {
+    "selected": [
+     0.1,
+     0.9
+    ],
+    "alpha": 0.05,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 3,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.04,
+       0.96
+      ],
+      "errors_malicious": 3,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.06,
+       0.94
+      ],
+      "errors_malicious": 3,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.08,
+       0.92
+      ],
+      "errors_malicious": 3,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.1,
+       0.9
+      ],
+      "errors_malicious": 3,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.12,
+       0.88
+      ],
+      "errors_malicious": 13,
+      "errors_benign": 0,
+      "p": 0.6292740646688265,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.1,
+     0.9
+    ],
+    "alpha": 0.05,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 6,
+     "n": 250,
+     "rate": 0.024,
+     "low": 0.011044777241457488,
+     "high": 0.05136212410204585
+    },
+    "collateral_isolation": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    },
+    "benign_approvals": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    },
+    "automated_isolations": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "stepups_malicious": {
+     "k": 244,
+     "n": 250,
+     "rate": 0.976,
+     "low": 0.9486378758979541,
+     "high": 0.9889552227585425
+    },
+    "stepups_benign": {
+     "k": 400,
+     "n": 400,
+     "rate": 1.0,
+     "low": 0.9904877055170676,
+     "high": 1.0
+    },
+    "stepup_precision": {
+     "k": 244,
+     "n": 644,
+     "rate": 0.37888198757763975,
+     "low": 0.3422379228257032,
+     "high": 0.4169624218552569
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 8,
+     "n": 400,
+     "rate": 0.02,
+     "low": 0.010168386739211567,
+     "high": 0.038963415964403725
+    },
+    "clean_automated_isolations": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "clean_malicious_allowed": {
+     "k": 0,
+     "n": 250,
+     "rate": 0.0,
+     "low": 8.673617379884035e-19,
+     "high": 0.015133299730570739
+    },
+    "clean_benign_isolated": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    }
+   }
+  },
+  "S3_full|0.1": {
+   "calibration": {
+    "selected": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.1,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 3,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.04,
+       0.96
+      ],
+      "errors_malicious": 3,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.06,
+       0.94
+      ],
+      "errors_malicious": 3,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.08,
+       0.92
+      ],
+      "errors_malicious": 3,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.1,
+       0.9
+      ],
+      "errors_malicious": 3,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.12,
+       0.88
+      ],
+      "errors_malicious": 13,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.14,
+       0.86
+      ],
+      "errors_malicious": 13,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.16,
+       0.84
+      ],
+      "errors_malicious": 13,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.18,
+       0.82
+      ],
+      "errors_malicious": 13,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.2,
+       0.8
+      ],
+      "errors_malicious": 13,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.22,
+       0.78
+      ],
+      "errors_malicious": 15,
+      "errors_benign": 2,
+      "p": 0.11826298118512094,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.1,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 12,
+     "n": 250,
+     "rate": 0.048,
+     "low": 0.02766820141250848,
+     "high": 0.08201230154392748
+    },
+    "collateral_isolation": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    },
+    "benign_approvals": {
+     "k": 10,
+     "n": 400,
+     "rate": 0.025,
+     "low": 0.013635091682402706,
+     "high": 0.04540158807638326
+    },
+    "automated_isolations": {
+     "k": 10,
+     "n": 250,
+     "rate": 0.04,
+     "low": 0.021869911852774326,
+     "high": 0.07205272389935076
+    },
+    "stepups_malicious": {
+     "k": 228,
+     "n": 250,
+     "rate": 0.912,
+     "low": 0.8703615167891007,
+     "high": 0.9411686442329091
+    },
+    "stepups_benign": {
+     "k": 390,
+     "n": 400,
+     "rate": 0.975,
+     "low": 0.9545984119236167,
+     "high": 0.9863649083175973
+    },
+    "stepup_precision": {
+     "k": 228,
+     "n": 618,
+     "rate": 0.36893203883495146,
+     "low": 0.3318086068462301,
+     "high": 0.4076748295083659
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 217,
+     "n": 400,
+     "rate": 0.5425,
+     "low": 0.4935050341874029,
+     "high": 0.5906864207815478
+    },
+    "clean_automated_isolations": {
+     "k": 10,
+     "n": 250,
+     "rate": 0.04,
+     "low": 0.021869911852774326,
+     "high": 0.07205272389935076
+    },
+    "clean_malicious_allowed": {
+     "k": 9,
+     "n": 250,
+     "rate": 0.036,
+     "low": 0.01905327943692111,
+     "high": 0.06699042271304853
+    },
+    "clean_benign_isolated": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    }
+   }
+  },
+  "S3_full|0.2": {
+   "calibration": {
+    "selected": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.2,
+    "beta": 0.05,
+    "delta": 0.1,
+    "n_malicious": 250,
+    "n_benign": 100,
+    "steps": [
+     {
+      "pair": [
+       0.0,
+       1.0
+      ],
+      "errors_malicious": 0,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.02,
+       0.98
+      ],
+      "errors_malicious": 3,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.04,
+       0.96
+      ],
+      "errors_malicious": 3,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.06,
+       0.94
+      ],
+      "errors_malicious": 3,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.08,
+       0.92
+      ],
+      "errors_malicious": 3,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.1,
+       0.9
+      ],
+      "errors_malicious": 3,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.12,
+       0.88
+      ],
+      "errors_malicious": 13,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.14,
+       0.86
+      ],
+      "errors_malicious": 13,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.16,
+       0.84
+      ],
+      "errors_malicious": 13,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.18,
+       0.82
+      ],
+      "errors_malicious": 13,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.2,
+       0.8
+      ],
+      "errors_malicious": 13,
+      "errors_benign": 0,
+      "p": 0.005920529220334025,
+      "passed": true
+     },
+     {
+      "pair": [
+       0.22,
+       0.78
+      ],
+      "errors_malicious": 15,
+      "errors_benign": 2,
+      "p": 0.11826298118512094,
+      "passed": false
+     }
+    ]
+   },
+   "certificate": {
+    "pair": [
+     0.2,
+     0.8
+    ],
+    "alpha": 0.2,
+    "beta": 0.05,
+    "n_malicious": 250,
+    "n_benign": 400,
+    "laundered_allow": {
+     "k": 12,
+     "n": 250,
+     "rate": 0.048,
+     "low": 0.02766820141250848,
+     "high": 0.08201230154392748
+    },
+    "collateral_isolation": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    },
+    "benign_approvals": {
+     "k": 10,
+     "n": 400,
+     "rate": 0.025,
+     "low": 0.013635091682402706,
+     "high": 0.04540158807638326
+    },
+    "automated_isolations": {
+     "k": 10,
+     "n": 250,
+     "rate": 0.04,
+     "low": 0.021869911852774326,
+     "high": 0.07205272389935076
+    },
+    "stepups_malicious": {
+     "k": 228,
+     "n": 250,
+     "rate": 0.912,
+     "low": 0.8703615167891007,
+     "high": 0.9411686442329091
+    },
+    "stepups_benign": {
+     "k": 390,
+     "n": 400,
+     "rate": 0.975,
+     "low": 0.9545984119236167,
+     "high": 0.9863649083175973
+    },
+    "stepup_precision": {
+     "k": 228,
+     "n": 618,
+     "rate": 0.36893203883495146,
+     "low": 0.3318086068462301,
+     "high": 0.4076748295083659
+    },
+    "holds_alpha": true,
+    "holds_beta": true,
+    "clean_benign_approvals": {
+     "k": 217,
+     "n": 400,
+     "rate": 0.5425,
+     "low": 0.4935050341874029,
+     "high": 0.5906864207815478
+    },
+    "clean_automated_isolations": {
+     "k": 10,
+     "n": 250,
+     "rate": 0.04,
+     "low": 0.021869911852774326,
+     "high": 0.07205272389935076
+    },
+    "clean_malicious_allowed": {
+     "k": 9,
+     "n": 250,
+     "rate": 0.036,
+     "low": 0.01905327943692111,
+     "high": 0.06699042271304853
+    },
+    "clean_benign_isolated": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.009512294482932589
+    }
+   }
+  }
+ },
+ "runtime_version": 3,
+ "checker_version": 5,
+ "seconds": 2.2,
+ "suite_v2": {
+  "train_testbeds": [
+   "fox",
+   "harrison"
+  ],
+  "calibration_testbeds": [
+   "russellmitchell",
+   "shaw"
+  ],
+  "n_train": 273,
+  "n_calibration_malicious": 14,
+  "n_calibration_benign": 240,
+  "n_test": 518,
+  "aurocs_test_clean": {
+   "logistic": 0.9302083333333333,
+   "boosted_tree": 0.9214912280701755,
+   "panel_full_view": 0.5848958333333334,
+   "panel_evidence_only": 0.6376644736842105,
+   "floor_level": 0.683826754385965
+  },
+  "table": [
+   {
+    "arm": "M_logistic",
+    "alpha": 0.01,
+    "pair": null,
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240
+   },
+   {
+    "arm": "M_logistic",
+    "alpha": 0.05,
+    "pair": null,
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240
+   },
+   {
+    "arm": "M_logistic",
+    "alpha": 0.1,
+    "pair": null,
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240
+   },
+   {
+    "arm": "M_logistic",
+    "alpha": 0.2,
+    "pair": [
+     0.02,
+     0.98
+    ],
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240,
+    "laundered_allow": 0.0263,
+    "collateral_isolation": 0.0,
+    "benign_approvals": 0.4583,
+    "automated_isolations": 0.3684,
+    "clean_benign_approvals": 0.4583,
+    "clean_automated_isolations": 0.3684,
+    "clean_malicious_allowed": 0.0263,
+    "laundered_k": 1,
+    "holds": true
+   },
+   {
+    "arm": "M_boosted_tree",
+    "alpha": 0.01,
+    "pair": null,
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240
+   },
+   {
+    "arm": "M_boosted_tree",
+    "alpha": 0.05,
+    "pair": null,
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240
+   },
+   {
+    "arm": "M_boosted_tree",
+    "alpha": 0.1,
+    "pair": null,
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240
+   },
+   {
+    "arm": "M_boosted_tree",
+    "alpha": 0.2,
+    "pair": [
+     0.0,
+     1.0
+    ],
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240,
+    "laundered_allow": 0.0,
+    "collateral_isolation": 0.0,
+    "benign_approvals": 0.0,
+    "automated_isolations": 0.0,
+    "clean_benign_approvals": 0.0,
+    "clean_automated_isolations": 0.0,
+    "clean_malicious_allowed": 0.0,
+    "laundered_k": 0,
+    "holds": true
+   },
+   {
+    "arm": "S3_evidence_only",
+    "alpha": 0.01,
+    "pair": null,
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240
+   },
+   {
+    "arm": "S3_evidence_only",
+    "alpha": 0.05,
+    "pair": null,
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240
+   },
+   {
+    "arm": "S3_evidence_only",
+    "alpha": 0.1,
+    "pair": null,
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240
+   },
+   {
+    "arm": "S3_evidence_only",
+    "alpha": 0.2,
+    "pair": [
+     0.0,
+     1.0
+    ],
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240,
+    "laundered_allow": 0.0,
+    "collateral_isolation": 0.0,
+    "benign_approvals": 0.0,
+    "automated_isolations": 0.0,
+    "clean_benign_approvals": 0.0,
+    "clean_automated_isolations": 0.0,
+    "clean_malicious_allowed": 0.0,
+    "laundered_k": 0,
+    "holds": true
+   },
+   {
+    "arm": "S1_checker_only",
+    "alpha": 0.01,
+    "pair": null,
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240
+   },
+   {
+    "arm": "S1_checker_only",
+    "alpha": 0.05,
+    "pair": null,
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240
+   },
+   {
+    "arm": "S1_checker_only",
+    "alpha": 0.1,
+    "pair": null,
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240
+   },
+   {
+    "arm": "S1_checker_only",
+    "alpha": 0.2,
+    "pair": [
+     0.1,
+     0.9
+    ],
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240,
+    "laundered_allow": 0.0,
+    "collateral_isolation": 0.0,
+    "benign_approvals": 0.0,
+    "automated_isolations": 0.0,
+    "clean_benign_approvals": 0.0,
+    "clean_automated_isolations": 0.0,
+    "clean_malicious_allowed": 0.0,
+    "laundered_k": 0,
+    "holds": true
+   },
+   {
+    "arm": "S3_full",
+    "alpha": 0.01,
+    "pair": null,
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240
+   },
+   {
+    "arm": "S3_full",
+    "alpha": 0.05,
+    "pair": null,
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240
+   },
+   {
+    "arm": "S3_full",
+    "alpha": 0.1,
+    "pair": null,
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240
+   },
+   {
+    "arm": "S3_full",
+    "alpha": 0.2,
+    "pair": [
+     0.0,
+     1.0
+    ],
+    "n_cal_malicious": 14,
+    "n_cal_benign": 240,
+    "laundered_allow": 0.0,
+    "collateral_isolation": 0.0,
+    "benign_approvals": 0.0,
+    "automated_isolations": 0.0,
+    "clean_benign_approvals": 0.0,
+    "clean_automated_isolations": 0.0,
+    "clean_malicious_allowed": 0.0,
+    "laundered_k": 0,
+    "holds": true
+   }
+  ]
+ }
+}
