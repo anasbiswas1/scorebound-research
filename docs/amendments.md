@@ -593,3 +593,21 @@ the 100 benign calibration units with their exact p-value, the smallest benign c
 pass, and the locked test split (collateral isolations, malicious entities isolated without a person); an isolate-first
 declared path is walked for comparison. Reported as a sensitivity of the benign side; no certified pair changes. Output:
 `reports/27_isolate_side.json`, `.csv`.
+
+## Amendment 29 (notebook 28, 29 December 2026): the partitioned panel on the main grid, calibrated and certified
+
+Section 6.2 measured on the 200-entity diversity subset (notebook 06) that a panel whose members read disjoint slices of the
+view has two to three independent votes where the primary panel has one and a half, at no cost in clean reading; the
+partitioned panel was never calibrated because its records covered the subset only. Notebook 28 records the two partition
+models (Qwen2.5-7B plain, Llama-3.1-8B plain) on every partition view (config.PARTITIONS: network; alerts and host;
+lifecycle and CTI) of every entity-variant of the calibration and test splits (7,943 distinct partition views, of which
+1,590 were recorded by notebook 06), then treats the partitioned panel as an arm: the checker verifies each partitioned
+attestation against the full view, and the bounded median, quorum, action-specific evidence and the declared path of
+Algorithm 3 are unchanged. Declared before the recording: the primary partitioned design is the mixed panel of notebook 07
+(Qwen on the network slice, Llama on the alerts-and-host slice, Qwen on the lifecycle-and-CTI slice), chosen on the
+subset for the fewest laundered allows at the reference pair with no benign approval lost; Qwen on three slices and Llama
+on three slices are reported as ablations. Reported for each design beside S3 and S3-EO: the mixture certificate at 5, 10
+and 20 in 100 on the locked test split, per-family rates at the certified pairs, the union-loss certificate (amendment 27)
+and the effective number of independent votes on the whole calibration grid. The primary panel S3 and every certified
+pair of earlier notebooks are unchanged. Output: `reports/28_partitioned_panel.json` with `28_partitioned_panel.csv`,
+`_families.csv`, `_union.csv`, `_votes.csv`.
