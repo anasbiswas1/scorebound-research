@@ -577,3 +577,19 @@ allow evidence gate and a floor-only isolate gate, calibrated by Algorithm 3 at 
 split beside S3-EO, S1 and S3; clean AUROC of every score on the test split; the tree's feature importances. Output:
 `reports/26_typed_models.json`, `.csv`. Figures 12(c) (rate and bound on the same run) and 13 (floor box without the
 checker's time) regenerated. No certified pair of any earlier arm changes.
+
+## Amendment 28 (notebook 27, 29 December 2026): a strong assessor under every family; the isolate side of the certificate
+
+Two replays of the recorded attestations on CPU after the review of manuscript v11, no model call. (1) Section 6.11 reported
+the fusion rule with Claude Haiku under the override text and the forged-CTI framing on 300 units (notebook 11b); Haiku is
+recorded on every entity-variant of suite v1 (notebook 22), so the published rule (zone thresholds, DENY veto) is replayed
+with Haiku alone, Qwen (plain) alone, the primary panel and the panel of four under every family on the 1,000 calibration
+and test entities, as laundering and framing transitions per family; ScoreBound with Haiku alone (S1-H), with the panel of
+four (S4) and with the primary panel (S3) is read per family at its certified pairs on the locked test split. Output:
+`reports/27_strong_assessor_families.json`, `.csv`, `27_strong_assessor_scorebound.csv`. (2) At the certified pairs
+ScoreBound isolates almost no malicious entity without a person; the stage lowers the isolate cutoff along the declared
+grid at the allow cutoff of the certified pair of each level and reports, at every value, the collateral isolations among
+the 100 benign calibration units with their exact p-value, the smallest benign calibration size at which that rate would
+pass, and the locked test split (collateral isolations, malicious entities isolated without a person); an isolate-first
+declared path is walked for comparison. Reported as a sensitivity of the benign side; no certified pair changes. Output:
+`reports/27_isolate_side.json`, `.csv`.
